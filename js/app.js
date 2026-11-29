@@ -776,3 +776,51 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
+/* =========================================================================
+   KOSZYK WIDOCZNY WYŁĄCZNIE W ZAKŁADCE SKLEP v45.1
+   ========================================================================= */
+(function restrictCartToStoreOnly() {
+  const isStoreActive = () => {
+    const navEl = document.getElementById('mainNav');
+    if (!navEl || navEl.style.display === 'none') return false;
+    const activeBtn = navEl.querySelector('button.active');
+    return !!(activeBtn && activeBtn.dataset.tab === 'sklep');
+  };
+
+  const syncCartVisibility = () => {
+    const showCart = isStoreActive();
+    const fab = document.getElementById('tgnFloatingCartBtn');
+    if (fab) fab.style.display = showCart ? 'flex' : 'none';
+
+    const headerCart = document.querySelector('#headerRightInfo span[onclick*="openCartDrawer"]');
+    if (headerCart) headerCart.style.display = showCart ? 'inline-block' : 'none';
+  };
+
+  if (window.StoreComponent && typeof window.StoreComponent.syncGlobalCartDrawer === 'function') {
+    const _origSyncCart = window.StoreComponent.syncGlobalCartDrawer;
+    window.StoreComponent.syncGlobalCartDrawer = function() {
+      _origSyncCart();
+      syncCartVisibility();
+    };
+  }
+
+  if (window.auth && typeof window.auth.updateHeaderBar === 'function') {
+    const _origUpdateHeader = window.auth.updateHeaderBar;
+    window.auth.updateHeaderBar = function() {
+      _origUpdateHeader();
+      syncCartVisibility();
+    };
+  }
+
+  if (window.app && typeof window.app.switchTab === 'function') {
+    const _origSwitchTab = window.app.switchTab;
+    window.app.switchTab = function(tabName) {
+      _origSwitchTab(tabName);
+      syncCartVisibility();
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(syncCartVisibility, 50);
+  });
+})();
