@@ -1,23 +1,24 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v44.0 (js/home.js)
-   - Naprawiony układ mobilny (brak wypychania szerokości przez Forum)
-   - Przebudowane, spójne karty Forum (2-liniowe tytuły) i Kalendarza (kafelek daty)
-   - Kompaktowy Hero + 6 działów + Hit dnia + Wyróżnione C2C + Dymek AI & Czat
+   MODUŁ STRONY GŁÓWNEJ TGN v45.0 (js/home.js)
+   - Jednoliniowa, kompaktowa karta "Oferta dnia • Pro Shop"
+   - Pozioma karuzela (1 pasek) dla "Wyróżnionych na Giełdzie C2C"
+   - Spójny dół: Forum + Kalendarz 2027 z kafelkiem daty
+   - Samodzielny pływający dymek AI & Czat (lewy dolny róg)
    ========================================================================= */
 
-(function injectHomeV44Styles() {
+(function injectHomeV45Styles() {
   [
     'tgnHomeV25Styles', 'tgnHomeV26Styles', 'tgnHomeV27Styles',
     'tgnCleanHomeV38Styles', 'tgnHomeV39Styles', 'tgnHomeV40Styles',
     'tgnHomeV401Styles', 'tgnHomeV41Styles', 'tgnHomeV42Styles',
-    'tgnHomeV43Styles', 'tgnHomeV44Styles'
+    'tgnHomeV43Styles', 'tgnHomeV44Styles', 'tgnHomeV45Styles'
   ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.remove();
   });
 
   const style = document.createElement('style');
-  style.id = 'tgnHomeV44Styles';
+  style.id = 'tgnHomeV45Styles';
   style.textContent = `
     .panel-3d {
       background: linear-gradient(180deg, rgba(10, 20, 24, 0.94), rgba(6, 13, 17, 0.96)) !important;
@@ -102,7 +103,7 @@
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 0.6rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
     .tgn-v42-dock-item {
       background: linear-gradient(155deg, rgba(16, 30, 36, 0.9), rgba(8, 16, 20, 0.95));
@@ -139,54 +140,159 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    /* 3. Poziomy pasek "Hit dnia w Pro Shopie" */
-    .tgn-v42-deal-strip {
+    /* 3. NOWY, ZWARCIUTKI PASEK "OFERTA DNIA • PRO SHOP" (1 rząd na PC i mobile) */
+    .tgn-v45-deal {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: linear-gradient(125deg, rgba(14, 32, 28, 0.92), rgba(8, 18, 22, 0.96));
-      border: 1px solid rgba(74, 222, 128, 0.3);
-      border-radius: 14px;
-      padding: 0.65rem 0.95rem;
-      margin-bottom: 1.35rem;
+      gap: 0.85rem;
+      background: linear-gradient(135deg, rgba(14, 28, 30, 0.92), rgba(7, 15, 20, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-left: 3px solid var(--accent);
+      border-radius: 13px;
+      padding: 0.55rem 0.85rem;
+      margin-bottom: 1.25rem;
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.2s, background 0.2s;
+      min-width: 0;
     }
-    .tgn-v42-deal-strip:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .tgn-v42-deal-left { display: flex; align-items: center; gap: 0.85rem; min-width: 0; }
-    .tgn-v42-deal-thumb {
-      width: 56px; height: 56px; background: #ffffff; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-      flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.12);
+    .tgn-v45-deal:hover {
+      border-color: rgba(74, 222, 128, 0.55);
+      background: linear-gradient(135deg, rgba(16, 34, 34, 0.96), rgba(8, 18, 22, 0.98));
     }
-    .tgn-v42-deal-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
-    .tgn-v42-deal-tag {
-      display: inline-block; font-size: 0.56rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.7px; color: #052e16; background: var(--accent); padding: 2px 7px; border-radius: 5px; margin-bottom: 3px;
+    .tgn-v45-deal-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 9px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .tgn-v42-deal-title { font-size: 0.88rem; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v42-deal-spec { font-size: 0.68rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v42-deal-right { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
-    .tgn-v42-deal-cta {
-      background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.45);
-      color: var(--accent); border-radius: 8px; padding: 0.42rem 0.8rem;
-      font-size: 0.72rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    .tgn-v45-deal-thumb img {
+      width: 100%; height: 100%; object-fit: contain; padding: 3px;
+    }
+    .tgn-v45-deal-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .tgn-v45-deal-kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .tgn-v45-deal-save {
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: var(--accent);
+      padding: 0 5px;
+      border-radius: 4px;
+      font-size: 0.56rem;
+    }
+    .tgn-v45-deal-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .tgn-v45-deal-spec {
+      font-size: 0.66rem;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .tgn-v45-deal-price-inline {
+      display: none;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-top: 2px;
+    }
+    .tgn-v45-deal-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+    .tgn-v45-deal-price-desk {
+      text-align: right;
+      line-height: 1.15;
+    }
+    .tgn-v45-deal-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    /* 4. Sekcja Wyróżnione na Giełdzie C2C */
-    .tgn-v42-sec-head {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;
+    /* 4. POZIOMA KARUZELA (1 PASEK) "WYRÓŻNIONE NA GIEŁDZIE C2C" */
+    .tgn-v45-c2c-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
     }
-    .tgn-v42-sec-title-wrap { display: flex; align-items: center; gap: 0.55rem; }
-    .tgn-v42-sec-head h3 { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.85px; color: #e2e8f0; margin: 0; }
-    .tgn-v42-sec-pill {
-      font-size: 0.58rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
-      padding: 2px 7px; border-radius: 999px; background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.4); color: var(--gold);
+    .tgn-v45-c2c-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
     }
-    .tgn-v42-head-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .tgn-v45-c2c-title h3 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    .tgn-v45-c2c-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .tgn-v45-nav-arrows {
+      display: inline-flex;
+      gap: 0.25rem;
+    }
+    .tgn-v45-nav-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .tgn-v45-nav-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.1);
+    }
     .tgn-v42-sec-link {
       background: none; border: none; color: var(--accent); font-size: 0.74rem;
       font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
@@ -194,58 +300,82 @@
     .tgn-v42-sec-link:hover { text-decoration: underline; }
     .tgn-v42-promote-btn {
       background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.55);
-      color: var(--gold); border-radius: 8px; padding: 0.34rem 0.75rem;
-      font-size: 0.72rem; font-weight: 800; cursor: pointer; transition: 0.2s;
+      color: var(--gold); border-radius: 8px; padding: 0.3rem 0.68rem;
+      font-size: 0.7rem; font-weight: 800; cursor: pointer; transition: 0.2s; white-space: nowrap;
     }
     .tgn-v42-promote-btn:hover { background: var(--gold); color: #052e16; }
 
-    .tgn-v42-c2c-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; margin-bottom: 1.35rem;
+    /* Pasek przewijany poziomo (3 karty na PC, 2 + krawędź 3. na telefonie) */
+    .tgn-v45-c2c-track {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 1.25rem;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
     }
-    .tgn-v42-c2c-card {
-      background: linear-gradient(155deg, rgba(22, 28, 24, 0.9), rgba(8, 15, 19, 0.96));
-      border: 1px solid rgba(250, 204, 21, 0.3); border-radius: 14px; padding: 0.72rem;
-      display: flex; flex-direction: column; justify-content: space-between;
-      cursor: pointer; position: relative; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-      min-width: 0;
+    .tgn-v45-c2c-track::-webkit-scrollbar { display: none; }
+
+    .tgn-v45-c2c-card {
+      flex: 0 0 calc((100% - 1.5rem) / 3.18);
+      min-width: 240px;
+      scroll-snap-align: start;
+      background: linear-gradient(155deg, rgba(20, 28, 25, 0.9), rgba(8, 15, 19, 0.96));
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      border-radius: 14px;
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
     }
-    .tgn-v42-c2c-card:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); }
+    .tgn-v45-c2c-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
     .tgn-v42-img-box {
-      width: 100%; height: 118px; background: radial-gradient(circle at center, #ffffff 68%, #eef2f6 100%);
+      width: 100%; height: 110px; background: radial-gradient(circle at center, #ffffff 68%, #eef2f6 100%);
       border-radius: 10px; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; margin-bottom: 0.55rem; position: relative;
+      overflow: hidden; margin-bottom: 0.5rem; position: relative;
     }
-    .tgn-v42-img-box img { width: 100%; height: 100%; object-fit: contain; padding: 7px; }
+    .tgn-v42-img-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
     .tgn-v42-badge-prom {
       position: absolute; top: 6px; left: 6px; background: linear-gradient(90deg, #facc15, #f59e0b);
-      color: #052e16; font-size: 0.54rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; text-transform: uppercase;
+      color: #052e16; font-size: 0.52rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; text-transform: uppercase;
     }
     .tgn-v42-unpin-btn {
       position: absolute; top: 6px; right: 6px; background: rgba(220, 38, 38, 0.92); color: #fff;
       border: none; border-radius: 5px; padding: 2px 6px; font-size: 0.58rem; font-weight: 800; cursor: pointer;
     }
     .tgn-v42-item-meta {
-      font-size: 0.62rem; font-weight: 700; text-transform: uppercase; color: var(--gold);
+      font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--gold);
       display: flex; justify-content: space-between; align-items: center; gap: 4px;
     }
     .tgn-v42-item-name {
-      font-size: 0.78rem; font-weight: 700; color: #f8fafc; line-height: 1.3;
-      margin: 0.22rem 0 0.4rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      font-size: 0.77rem; font-weight: 700; color: #f8fafc; line-height: 1.28;
+      margin: 0.2rem 0 0.35rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .tgn-v42-seller-line { font-size: 0.65rem; color: #94a3b8; margin-bottom: 0.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v42-seller-line { font-size: 0.64rem; color: #94a3b8; margin-bottom: 0.42rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v42-item-foot {
       display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;
-      padding-top: 0.45rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 0.42rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
     .tgn-v42-chat-mini {
       background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--blue); border-radius: 6px; padding: 3px 8px; font-size: 0.66rem; font-weight: 700; cursor: pointer;
+      color: var(--blue); border-radius: 6px; padding: 3px 8px; font-size: 0.65rem; font-weight: 700; cursor: pointer;
     }
     .tgn-v42-chat-mini:hover { background: var(--blue); color: #041e2b; }
 
-    /* =====================================================================
-       5. PRZEBUDOWANY DÓŁ v44.0: FORUM + KALENDARZ (ZERO OVERFLOW NA MOBILE)
-       ===================================================================== */
+    /* 5. Dół: Forum + Kalendarz 2027 */
     .tgn-v44-bottom {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
@@ -261,7 +391,6 @@
       box-sizing: border-box;
     }
 
-    /* Karta Forum v44 */
     .tgn-v44-forum-box {
       background: linear-gradient(155deg, rgba(14, 27, 34, 0.92), rgba(7, 15, 20, 0.97));
       border: 1px solid rgba(148, 163, 184, 0.18);
@@ -292,185 +421,58 @@
       color: #e2e8f0;
       min-width: 0;
     }
-    .tgn-v44-forum-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
+    .tgn-v44-forum-list { display: flex; flex-direction: column; gap: 0.45rem; }
     .tgn-v44-forum-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      padding: 0.55rem 0.65rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-left: 3px solid var(--blue);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.18s, border-color 0.18s;
-      min-width: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
+      padding: 0.55rem 0.65rem; background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06); border-left: 3px solid var(--blue);
+      border-radius: 10px; cursor: pointer; transition: background 0.18s, border-color 0.18s; min-width: 0;
     }
-    .tgn-v44-forum-row:hover {
-      background: rgba(56, 189, 248, 0.09);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-    .tgn-v44-forum-body {
-      flex: 1;
-      min-width: 0;
-    }
+    .tgn-v44-forum-row:hover { background: rgba(56, 189, 248, 0.09); border-color: rgba(56, 189, 248, 0.35); }
+    .tgn-v44-forum-body { flex: 1; min-width: 0; }
     .tgn-v44-forum-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #f1f5f9;
-      line-height: 1.32;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      word-break: break-word;
+      font-size: 0.78rem; font-weight: 700; color: #f1f5f9; line-height: 1.32;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;
     }
-    .tgn-v44-forum-sub {
-      font-size: 0.64rem;
-      color: #94a3b8;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tgn-v44-forum-right {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-shrink: 0;
-      color: #94a3b8;
-    }
+    .tgn-v44-forum-sub { font-size: 0.64rem; color: #94a3b8; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v44-forum-right { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; color: #94a3b8; }
     .tgn-v44-reply-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--blue);
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28); color: var(--blue); font-size: 0.65rem;
+      font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
     }
 
-    /* Karta Kalendarza Turniejów v44 (z kafelkiem daty) */
     .tgn-v44-event-card {
       background: linear-gradient(155deg, rgba(14, 28, 36, 0.94), rgba(6, 14, 20, 0.98));
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-radius: 15px;
-      padding: 0.95rem 1.05rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s;
-      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 15px; padding: 0.95rem 1.05rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+      cursor: pointer; transition: border-color 0.2s, transform 0.2s; overflow: hidden;
     }
-    .tgn-v44-event-card:hover {
-      border-color: var(--blue);
-      transform: translateY(-2px);
-    }
+    .tgn-v44-event-card:hover { border-color: var(--blue); transform: translateY(-2px); }
     .tgn-v44-spots-pill {
-      background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.38);
-      color: var(--accent);
-      font-size: 0.62rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
+      background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.38);
+      color: var(--accent); font-size: 0.62rem; font-weight: 800; padding: 2px 8px;
+      border-radius: 999px; white-space: nowrap; flex-shrink: 0;
     }
-    .tgn-v44-event-main {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.8rem;
-      min-width: 0;
-    }
+    .tgn-v44-event-main { display: flex; align-items: flex-start; gap: 0.8rem; min-width: 0; }
     .tgn-v44-date-tile {
-      width: 58px;
-      min-width: 58px;
-      border-radius: 11px;
-      overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      background: rgba(4, 12, 18, 0.85);
-      text-align: center;
-      flex-shrink: 0;
+      width: 58px; min-width: 58px; border-radius: 11px; overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(4, 12, 18, 0.85);
+      text-align: center; flex-shrink: 0;
     }
-    .tgn-v44-date-month {
-      background: rgba(56, 189, 248, 0.22);
-      color: var(--blue);
-      font-size: 0.58rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      padding: 3px 4px;
-      text-transform: uppercase;
-    }
-    .tgn-v44-date-day {
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 900;
-      padding: 6px 4px 2px;
-      line-height: 1.1;
-    }
-    .tgn-v44-date-year {
-      color: #64748b;
-      font-size: 0.56rem;
-      font-weight: 700;
-      padding-bottom: 5px;
-    }
-    .tgn-v44-event-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .tgn-v44-event-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #f8fafc;
-      line-height: 1.3;
-      margin: 0 0 0.35rem 0;
-      word-break: break-word;
-    }
-    .tgn-v44-event-loc {
-      display: flex;
-      align-items: flex-start;
-      gap: 5px;
-      font-size: 0.72rem;
-      color: #94a3b8;
-      line-height: 1.35;
-    }
-    .tgn-v44-event-loc svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-      color: var(--blue);
-    }
+    .tgn-v44-date-month { background: rgba(56, 189, 248, 0.22); color: var(--blue); font-size: 0.58rem; font-weight: 800; letter-spacing: 0.8px; padding: 3px 4px; text-transform: uppercase; }
+    .tgn-v44-date-day { color: #ffffff; font-size: 0.82rem; font-weight: 900; padding: 6px 4px 2px; line-height: 1.1; }
+    .tgn-v44-date-year { color: #64748b; font-size: 0.56rem; font-weight: 700; padding-bottom: 5px; }
+    .tgn-v44-event-info { flex: 1; min-width: 0; }
+    .tgn-v44-event-title { font-size: 0.92rem; font-weight: 800; color: #f8fafc; line-height: 1.3; margin: 0 0 0.35rem 0; word-break: break-word; }
+    .tgn-v44-event-loc { display: flex; align-items: flex-start; gap: 5px; font-size: 0.72rem; color: #94a3b8; line-height: 1.35; }
+    .tgn-v44-event-loc svg { flex-shrink: 0; margin-top: 2px; color: var(--blue); }
     .tgn-v44-event-cta {
-      width: 100%;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--blue);
-      border-radius: 9px;
-      padding: 0.52rem 0.85rem;
-      font-size: 0.75rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      width: 100%; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--blue); border-radius: 9px; padding: 0.52rem 0.85rem; font-size: 0.75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: background 0.2s, color 0.2s;
     }
-    .tgn-v44-event-card:hover .tgn-v44-event-cta {
-      background: var(--blue);
-      color: #041e2b;
-    }
+    .tgn-v44-event-card:hover .tgn-v44-event-cta { background: var(--blue); color: #041e2b; }
 
     /* 6. Modal wyróżniania ogłoszenia C2C */
     #tgnPromoteC2cOverlay {
@@ -484,29 +486,16 @@
       border: 1.5px solid var(--gold); border-radius: 18px; padding: 1.15rem 1.25rem;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
     }
-    .tgn-prom-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem;
-      background: rgba(0, 0, 0, 0.45); padding: 0.26rem; border-radius: 10px; margin: 0.75rem 0 0.9rem;
-    }
-    .tgn-prom-tab {
-      background: transparent; border: none; color: #94a3b8;
-      padding: 0.46rem; border-radius: 7px; font-size: 0.74rem; font-weight: 800; cursor: pointer;
-    }
+    .tgn-prom-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; background: rgba(0, 0, 0, 0.45); padding: 0.26rem; border-radius: 10px; margin: 0.75rem 0 0.9rem; }
+    .tgn-prom-tab { background: transparent; border: none; color: #94a3b8; padding: 0.46rem; border-radius: 7px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
     .tgn-prom-tab.active { background: var(--gold); color: #052e16; }
     .tgn-prom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-bottom: 0.75rem; }
     .tgn-prom-grid label { display: block; font-size: 0.62rem; color: #94a3b8; text-transform: uppercase; margin-bottom: 3px; font-weight: 700; }
-    .tgn-prom-grid input, .tgn-prom-grid select {
-      width: 100%; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 7px; padding: 0.46rem 0.6rem; color: #fff; font-size: 0.76rem; outline: none;
-    }
+    .tgn-prom-grid input, .tgn-prom-grid select { width: 100%; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px; padding: 0.46rem 0.6rem; color: #fff; font-size: 0.76rem; outline: none; }
     .tgn-prom-grid select option { background: #09161b; color: #fff; }
-    .tgn-prom-bag-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.6rem;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px; padding: 0.6rem 0.75rem; margin-bottom: 0.45rem;
-    }
+    .tgn-prom-bag-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 0.6rem 0.75rem; margin-bottom: 0.45rem; }
 
-    /* 7. Samodzielny pływający dymek AI & Czat */
+    /* 7. Pływający dymek AI & Czat */
     #tgnFloatingAiBtn {
       position: fixed !important; bottom: 20px !important; left: 20px !important;
       background: rgba(8, 22, 30, 0.95) !important; color: #f8fafc !important;
@@ -545,7 +534,7 @@
 
     @media (max-width: 960px) {
       .tgn-v42-dock { grid-template-columns: repeat(3, 1fr); }
-      .tgn-v42-c2c-grid { grid-template-columns: repeat(2, 1fr); }
+      .tgn-v45-c2c-card { flex: 0 0 43%; min-width: 195px; }
       .tgn-v44-bottom { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
@@ -553,20 +542,26 @@
       .tgn-v42-hero { grid-template-columns: 1fr; gap: 0.65rem; padding: 0.85rem 0.9rem; }
       .tgn-v42-title { font-size: 1.18rem; }
       .tgn-v42-search { max-width: 100%; }
-      .tgn-v42-dock { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 0.9rem; }
+      .tgn-v42-dock { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 0.85rem; }
       .tgn-v42-dock-item { padding: 0.6rem 0.65rem; gap: 0.5rem; }
       .tgn-v42-dock-ico { width: 30px; height: 30px; }
       .tgn-v42-dock-txt strong { font-size: 0.74rem; }
       .tgn-v42-dock-txt span { font-size: 0.61rem; }
 
-      .tgn-v42-deal-strip { flex-direction: column; align-items: stretch; gap: 0.65rem; padding: 0.75rem; margin-bottom: 1.1rem; }
-      .tgn-v42-deal-thumb { width: 48px; height: 48px; }
-      .tgn-v42-deal-title { font-size: 0.8rem; }
-      .tgn-v42-deal-right { justify-content: space-between; padding-top: 0.45rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+      /* Mobile Oferta Dnia: nadal 1 zgrabny wiersz bez dzielenia w pionie */
+      .tgn-v45-deal { padding: 0.55rem 0.68rem; gap: 0.65rem; margin-bottom: 1.05rem; }
+      .tgn-v45-deal-thumb { width: 46px; height: 46px; }
+      .tgn-v45-deal-name { font-size: 0.78rem; }
+      .tgn-v45-deal-spec,
+      .tgn-v45-deal-price-desk { display: none; }
+      .tgn-v45-deal-price-inline { display: flex; }
 
-      .tgn-v42-c2c-grid { gap: 0.55rem; margin-bottom: 1.15rem; }
-      .tgn-v42-c2c-card { padding: 0.58rem; }
-      .tgn-v42-img-box { height: 92px; }
+      /* Mobile Karuzela C2C: 2 karty + wystająca krawędź 3. */
+      .tgn-v45-nav-arrows { display: none; }
+      .tgn-v45-c2c-track { gap: 0.55rem; margin-bottom: 1.1rem; }
+      .tgn-v45-c2c-card { flex: 0 0 45.5%; min-width: 152px; padding: 0.58rem; }
+      .tgn-v42-img-box { height: 88px; }
+      .tgn-v42-item-name { font-size: 0.73rem; }
 
       .tgn-v44-forum-box,
       .tgn-v44-event-card { padding: 0.85rem; }
@@ -615,7 +610,8 @@ const _v42Icons = {
   calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
   pin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
   arrow: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
-  chevron: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`
+  chevron: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+  chevronLeft: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`
 };
 
 // =========================================================================
@@ -657,6 +653,11 @@ window.HomeFeaturedC2C = {
 
   saveAds: function(list) {
     try { localStorage.setItem(this.storageKey, JSON.stringify(list)); } catch (e) {}
+  },
+
+  scrollTrack: function(dir) {
+    const track = document.getElementById('tgnC2cCarousel');
+    if (track) track.scrollBy({ left: dir * 300, behavior: 'smooth' });
   },
 
   removeAd: function(adId) {
@@ -1021,7 +1022,7 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v44.0
+// 3. RENDERER STRONY GŁÓWNEJ v45.0
 // =========================================================================
 window.HomeComponent = {
   render: function() {
@@ -1044,41 +1045,46 @@ window.HomeComponent = {
       spotsLeft: 14
     };
 
-    // Parsowanie daty do kafelka kalendarza (np. "23–24 Stycznia 2027" -> STY / 23–24 / 2027)
     const dateTokens = String(nextEvent.date || '15–17 Maja 2027').trim().split(/\s+/);
     const evDay = dateTokens[0] || '2027';
     const evMonth = (dateTokens[1] || 'TGN').slice(0, 3).toUpperCase();
     const evYear = dateTokens[2] || '2027';
     const cleanEvTitle = _v44StripLeadingEmoji(nextEvent.title);
 
-    // Hit dnia z Pro Shopu
+    // Zwarty, jednoliniowy pasek "Oferta dnia • Pro Shop"
     const dealProd = products.find(p => p && p.oldPrice && p.oldPrice > p.price) || products[0];
     let dealStripHTML = '';
     if (dealProd) {
       const dealImg = _v43GetImg(dealProd.name, dealProd.imgUrl);
       const dealFallback = _v43GetFallback(dealProd.name);
+      const savings = dealProd.oldPrice && dealProd.oldPrice > dealProd.price ? (dealProd.oldPrice - dealProd.price) : 0;
       const openDealFn = (typeof StoreComponent !== 'undefined' && StoreComponent.openProductPage)
         ? `StoreComponent.openProductPage(${Number(dealProd.id)})`
         : `window.app.switchTab('sklep')`;
 
       dealStripHTML = `
-        <div class="tgn-v42-deal-strip" onclick="${openDealFn}">
-          <div class="tgn-v42-deal-left">
-            <div class="tgn-v42-deal-thumb">
-              <img src="${_v43Esc(dealImg)}" alt="${_v43Esc(dealProd.name)}" onerror="this.onerror=null; this.src='${_v43Esc(dealFallback)}';">
+        <div class="tgn-v45-deal" onclick="${openDealFn}">
+          <div class="tgn-v45-deal-thumb">
+            <img src="${_v43Esc(dealImg)}" alt="${_v43Esc(dealProd.name)}" onerror="this.onerror=null; this.src='${_v43Esc(dealFallback)}';">
+          </div>
+          <div class="tgn-v45-deal-info">
+            <div class="tgn-v45-deal-kicker">
+              <span>Oferta dnia • Pro Shop</span>
+              ${savings > 0 ? `<span class="tgn-v45-deal-save">-${savings} zł</span>` : ''}
             </div>
-            <div style="min-width:0;">
-              <span class="tgn-v42-deal-tag">Hit dnia • Pro Shop</span>
-              <div class="tgn-v42-deal-title">${_v43Esc(dealProd.name)}</div>
-              <div class="tgn-v42-deal-spec">${_v43Esc(dealProd.brand)} • ${_v43Esc(dealProd.spec || dealProd.loft)}</div>
+            <div class="tgn-v45-deal-name">${_v43Esc(dealProd.name)}</div>
+            <div class="tgn-v45-deal-spec">${_v43Esc(dealProd.brand)} • ${_v43Esc(dealProd.spec || dealProd.loft)}</div>
+            <div class="tgn-v45-deal-price-inline">
+              <strong style="font-size:0.84rem; color:#ffffff;">${dealProd.price} zł</strong>
+              ${savings > 0 ? `<span style="font-size:0.68rem; color:#64748b; text-decoration:line-through;">${dealProd.oldPrice} zł</span>` : ''}
             </div>
           </div>
-          <div class="tgn-v42-deal-right">
-            <div style="text-align:right;">
-              ${dealProd.oldPrice && dealProd.oldPrice > dealProd.price ? `<span style="display:block; font-size:0.68rem; color:#64748b; text-decoration:line-through;">${dealProd.oldPrice} zł</span>` : ''}
-              <strong style="font-size:1.05rem; color:#ffffff;">${dealProd.price} zł</strong>
+          <div class="tgn-v45-deal-right">
+            <div class="tgn-v45-deal-price-desk">
+              ${savings > 0 ? `<span style="display:block; font-size:0.66rem; color:#64748b; text-decoration:line-through;">${dealProd.oldPrice} zł</span>` : ''}
+              <strong style="font-size:0.96rem; color:#ffffff;">${dealProd.price} zł</strong>
             </div>
-            <span class="tgn-v42-deal-cta">Zobacz ${_v42Icons.arrow}</span>
+            <span class="tgn-v45-deal-arrow">${_v42Icons.chevron}</span>
           </div>
         </div>
       `;
@@ -1104,14 +1110,14 @@ window.HomeComponent = {
       </div>
     `).join('');
 
-    // 4 Wyróżnione ogłoszenia z Giełdy C2C
-    const featuredC2cHTML = featuredAds.slice(0, 4).map(ad => {
+    // Pozioma karuzela Wyróżnionych ogłoszeń C2C (przewijana w prawo)
+    const featuredC2cHTML = featuredAds.slice(0, 10).map(ad => {
       const imgUrl = _v43GetImg(ad.title, ad.imgUrl);
       const fallbackUrl = _v43GetFallback(ad.title);
       const safeSellerJs = String(ad.seller || 'Sprzedawca').replace(/['"\\]/g, '');
 
       return `
-        <div class="tgn-v42-c2c-card" onclick="window.app.switchTab('marketplace')">
+        <div class="tgn-v45-c2c-card" onclick="window.app.switchTab('marketplace')">
           <div>
             <div class="tgn-v42-img-box">
               <img src="${_v43Esc(imgUrl)}" alt="${_v43Esc(ad.title)}" onerror="this.onerror=null; this.src='${_v43Esc(fallbackUrl)}';">
@@ -1120,20 +1126,20 @@ window.HomeComponent = {
             </div>
             <div class="tgn-v42-item-meta">
               <span>${_v43Esc(ad.category || 'Sprzęt')}</span>
-              <span style="color:#94a3b8; font-weight:600;">Stan ${_v43Esc(ad.cond || '9/10')}</span>
+              <span style="color:#94a3b8; font-weight:600;">${_v43Esc(ad.cond || '9/10')}</span>
             </div>
             <div class="tgn-v42-item-name">${_v43Esc(ad.title)}</div>
             <div class="tgn-v42-seller-line">${_v43Esc(ad.seller || 'Gracz TGN')} • ${_v43Esc(ad.city || 'Polska')}</div>
           </div>
           <div class="tgn-v42-item-foot">
-            <strong style="font-size:0.88rem; color:var(--gold);">${ad.price || 0} zł</strong>
+            <strong style="font-size:0.86rem; color:var(--gold);">${ad.price || 0} zł</strong>
             <button type="button" class="tgn-v42-chat-mini" onclick="event.stopPropagation(); window.app.openChat('${safeSellerJs}')">Napisz</button>
           </div>
         </div>
       `;
     }).join('');
 
-    // Nowy, bezpieczny i czytelny feed Forum (max 3 wpisy, 2-liniowy tytuł)
+    // Feed Forum (3 ostatnie wpisy)
     const borderColors = { EQUIPMENT: '#4ade80', COURSES: '#38bdf8', TECHNIQUE: '#facc15' };
     const forumRowsHTML = forumPosts.slice(0, 3).map(post => {
       const accentColor = borderColors[post.catKey] || '#38bdf8';
@@ -1177,29 +1183,32 @@ window.HomeComponent = {
           ${dockHTML}
         </div>
 
-        <!-- 3. Hit dnia w Pro Shopie -->
+        <!-- 3. Smukły pasek Oferty Dnia -->
         ${dealStripHTML}
 
-        <!-- 4. Wyróżnione ogłoszenia z Giełdy C2C -->
-        <div class="tgn-v42-sec-head">
-          <div class="tgn-v42-sec-title-wrap">
+        <!-- 4. Wyróżnione na Giełdzie C2C (1 pasek przewijany w prawo) -->
+        <div class="tgn-v45-c2c-head">
+          <div class="tgn-v45-c2c-title">
             <h3>Wyróżnione na Giełdzie C2C</h3>
-            <span class="tgn-v42-sec-pill">Promowane</span>
           </div>
-          <div class="tgn-v42-head-actions">
+          <div class="tgn-v45-c2c-controls">
             <button type="button" class="tgn-v42-promote-btn" onclick="window.HomeFeaturedC2C.openModal('NEW')">
-              + Wyróżnij ogłoszenie
+              + Wyróżnij
             </button>
+            <div class="tgn-v45-nav-arrows">
+              <button type="button" class="tgn-v45-nav-btn" aria-label="Przewiń w lewo" onclick="window.HomeFeaturedC2C.scrollTrack(-1)">${_v42Icons.chevronLeft}</button>
+              <button type="button" class="tgn-v45-nav-btn" aria-label="Przewiń w prawo" onclick="window.HomeFeaturedC2C.scrollTrack(1)">${_v42Icons.chevron}</button>
+            </div>
             <button type="button" class="tgn-v42-sec-link" style="color:var(--gold);" onclick="window.app.switchTab('marketplace')">
-              Cała giełda ${_v42Icons.arrow}
+              Giełda ${_v42Icons.arrow}
             </button>
           </div>
         </div>
-        <div class="tgn-v42-c2c-grid">
+        <div class="tgn-v45-c2c-track" id="tgnC2cCarousel">
           ${featuredC2cHTML}
         </div>
 
-        <!-- 5. Przebudowane Forum + Karta Turnieju z kafelkiem daty -->
+        <!-- 5. Forum + Kalendarz 2027 -->
         <div class="tgn-v44-bottom">
           <div class="tgn-v44-forum-box">
             <div>
