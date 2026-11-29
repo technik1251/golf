@@ -9,7 +9,7 @@
 </head>
 <body>
 
-  <!-- Pasek górny 3D (v53.1 — bez Czat i Panel CMS na pasku) -->
+  <!-- Pasek górny 3D (v55.0 — bez Torby, Czatu i CMS na pasku) -->
   <header id="tgnMainHeader" class="tgn-hdr-3d">
     <div class="tgn-hdr-inner">
 
@@ -30,7 +30,7 @@
         </div>
       </div>
 
-      <!-- 2. Główna nawigacja (1 linia na PC, przewijany pasek na telefonie) -->
+      <!-- 2. Główna nawigacja (czysta: Start, Sklep, Forum, Giełda, Kalendarz + Więcej) -->
       <nav id="mainNav" class="tgn-hdr-nav" style="display:none;">
         <button type="button" class="tgn-nav-btn active" data-tab="home">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -52,17 +52,12 @@
           <span>Giełda</span>
         </button>
 
-        <button type="button" class="tgn-nav-btn" data-tab="profile">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
-          <span>Torba 3D</span>
-        </button>
-
         <button type="button" class="tgn-nav-btn" data-tab="wydarzenia">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
           <span>Kalendarz</span>
         </button>
 
-        <!-- Rozwijane "Więcej" na komputerze (tylko Pola i Skup CPO) -->
+        <!-- Rozwijane "Więcej" na komputerze (Pola i Skup CPO) -->
         <div class="tgn-nav-more-wrap">
           <button type="button" id="tgnMoreToggleBtn" class="tgn-nav-btn tgn-more-trigger" onclick="event.stopPropagation(); window.HeaderUI && window.HeaderUI.toggleMenu('more')">
             <span>Więcej</span>
@@ -80,7 +75,7 @@
           </div>
         </div>
 
-        <!-- Bezpośrednie skróty w pasku mobilnym (bez Czatu i Panelu CMS) -->
+        <!-- Bezpośrednie skróty w pasku mobilnym -->
         <button type="button" class="tgn-nav-btn tgn-mob-only-tab" data-tab="pola">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
           <span>Pola</span>
@@ -236,9 +231,9 @@
 
   <div id="toast">Powiadomienie</div>
 
-  <!-- Ładowanie modułów produkcyjnych TGN v53.1 -->
+  <!-- Ładowanie modułów produkcyjnych TGN v55.0 -->
   <script src="./js/data.js?v=43.0"></script>
-  <script src="./js/profile.js?v=54.0"></script>
+  <script src="./js/profile.js?v=55.0"></script>
   <script src="./js/courses.js?v=43.0"></script>
   <script src="./js/events.js?v=43.0"></script>
   <script src="./js/store.js?v=43.0"></script>
