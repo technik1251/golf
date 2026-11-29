@@ -1,10 +1,9 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v49.0 — 3D SPATIAL GLASS EDITION (js/home.js)
-   - Efekt 3D: fazowane szkło (bevel), wielowarstwowe cienie, neonowe poświaty,
-     wypukłe przyciski z połyskiem i efektem wciśnięcia
-   - Poprawiony układ 2-kolumnowy na PC (od 860px w górę: Kalendarz + Ranking po prawej)
+   MODUŁ STRONY GŁÓWNEJ TGN v49.1 — 3D SPATIAL GLASS EDITION (js/home.js)
+   - 5 równych kafelków 3D: Sklep, Giełda, Forum, Pola (Atlas 25 pól), Torba 3D
    - Wyróżnione C2C jako domyślna zakładka (Pro Shop jako druga), mniejsze Forum niżej
-   - 5 równych kafelków 3D w 1 rzędzie na telefonie + pływający dymek AI & Czat 3D
+   - Prawa kolumna na PC: Kalendarz 2027 + Top Użytkownicy
+   - Samodzielny pływający dymek AI & Czat 3D (lewy dolny róg)
    ========================================================================= */
 
 (function injectHomeV49Styles() {
@@ -33,7 +32,6 @@
       --tgn-glass-bot: rgba(6, 15, 11, 0.95);
     }
 
-    /* Ambientowa scena 3D dla kontenera strony głównej */
     .tgn-v49-wrap {
       max-width: 1240px;
       width: 100%;
@@ -49,7 +47,7 @@
       perspective: 1200px;
     }
 
-    /* 1. HERO BANNER 3D — żywe światło, refleks szmaragdowy i głębia */
+    /* 1. HERO BANNER 3D */
     .tgn-v49-hero {
       position: relative;
       border-radius: 24px;
@@ -122,7 +120,6 @@
       gap: 0.95rem;
     }
 
-    /* Wypukły przycisk 3D z połyskiem */
     .tgn-v49-btn3d {
       background: linear-gradient(180deg, #a3ff6e 0%, #6ce842 52%, #3bc224 100%);
       color: #041d0a;
@@ -187,7 +184,7 @@
       transform: rotate(-7deg); pointer-events: none; z-index: 2;
     }
 
-    /* 2. PASEK 5 KAFELKÓW 3D (WYPUKŁE SZKŁO + ŚWIECĄCE IKONY) */
+    /* 2. PASEK 5 KAFELKÓW 3D */
     .tgn-v49-dock {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -258,7 +255,7 @@
     .tgn-v49-dock-chev { color: #94a3b8; flex-shrink: 0; display: flex; transition: 0.2s; }
     .tgn-v49-dock-card:hover .tgn-v49-dock-chev { color: var(--tgn-lime); transform: translateX(3px); }
 
-    /* 3. GŁÓWNA SIATKA 2-KOLUMNOWA (DZIAŁA OD 860px W GÓRĘ — RÓWNIEŻ W TRYBIE DESKTOP NA TELEFONIE) */
+    /* 3. GŁÓWNA SIATKA 2-KOLUMNOWA */
     .tgn-v49-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
@@ -327,7 +324,6 @@
     }
     .tgn-v49-panel-title small { font-size: 0.76rem; font-weight: 500; color: #94a3b8; }
 
-    /* Wypukłe pigułki nawigacyjne 3D */
     .tgn-v49-pill-btn {
       background: linear-gradient(180deg, rgba(32, 68, 46, 0.78), rgba(12, 28, 19, 0.92));
       border: 1px solid rgba(126, 242, 73, 0.4);
@@ -363,7 +359,7 @@
       box-shadow: 0 8px 20px rgba(250, 204, 21, 0.36);
     }
 
-    /* 4. SEKCJA WYRÓŻNIONE C2C / PRO SHOP — WKLĘSŁY PRZEŁĄCZNIK + KARTY 3D */
+    /* 4. SEKCJA WYRÓŻNIONE C2C / PRO SHOP */
     .tgn-v49-subbar {
       display: flex;
       align-items: center;
@@ -412,7 +408,6 @@
     }
     .tgn-v49-track::-webkit-scrollbar { display: none; }
 
-    /* Karta 3D z fazowaną ramką i głębokim cieniem */
     .tgn-v49-item-card {
       flex: 0 0 calc((100% - 2.34rem) / 4);
       min-width: 175px;
@@ -456,7 +451,6 @@
         inset 0 1.5px 1px rgba(255, 255, 255, 0.32);
     }
 
-    /* Studyjne okno zdjęcia 3D (contain — zero ucinania główek kijów) */
     .tgn-v49-img-stage {
       width: 100%;
       height: 112px;
@@ -636,7 +630,7 @@
       transform: scale(1.06);
     }
 
-    /* 5. KOMPAKTOWE FORUM GOLFOWE 3D (NIŻEJ I MNIEJSZE) */
+    /* 5. KOMPAKTOWE FORUM GOLFOWE 3D */
     .tgn-v49-forum-panel { padding: 0.95rem 1.15rem; }
     .tgn-v49-ftabs {
       display: flex; align-items: center; gap: 0.38rem;
@@ -729,7 +723,6 @@
     }
     .tgn-v49-cal-body { display: flex; align-items: flex-start; gap: 0.85rem; }
 
-    /* Fizyczny wypukły kafelek daty 3D */
     .tgn-v49-date-badge {
       width: 64px; min-width: 64px; border-radius: 14px;
       background: linear-gradient(180deg, rgba(16, 36, 26, 0.96), rgba(4, 12, 8, 0.98));
@@ -767,7 +760,6 @@
     .tgn-v49-cal-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .tgn-v49-cal-btn:active { transform: translateY(2px); }
 
-    /* Top Użytkownicy 3D */
     .tgn-v49-rank-list { display: flex; flex-direction: column; gap: 0.42rem; margin-bottom: 0.8rem; }
     .tgn-v49-rank-row {
       display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
@@ -822,7 +814,7 @@
     .tgn-prom-grid select option { background: #091612; color: #fff; }
     .tgn-prom-bag-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 0.6rem 0.75rem; margin-bottom: 0.45rem; }
 
-    /* 8. PŁYWAJĄCY DYMEK AI & CZAT 3D (LEWY DOLNY RÓG) */
+    /* 8. PŁYWAJĄCY DYMEK AI & CZAT 3D */
     #tgnFloatingAiBtn {
       position: fixed !important; bottom: 16px !important; left: 16px !important;
       background: linear-gradient(180deg, rgba(22, 52, 36, 0.96), rgba(8, 20, 14, 0.98)) !important;
@@ -865,9 +857,7 @@
     .tgn-ai-pop-input input { flex: 1; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px; padding: 0.44rem 0.6rem; color: #fff; font-size: 0.74rem; outline: none; min-width: 0; }
     .tgn-ai-pop-input button { border: none; border-radius: 8px; padding: 0 0.85rem; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
 
-    /* =====================================================================
-       RESPONSYWNOŚĆ — PC/DESKTOP MODE (980px+) MA 2 KOLUMNY, MOBILE (<860px) 1
-       ===================================================================== */
+    /* RESPONSYWNOŚĆ */
     @media (max-width: 1080px) and (min-width: 861px) {
       .tgn-v49-item-card { flex: 0 0 calc((100% - 1.56rem) / 3); min-width: 165px; }
       .tgn-v49-dock-card { padding: 0.68rem 0.72rem; }
@@ -897,7 +887,6 @@
       .tgn-v49-members span { font-size: 0.64rem; }
       .tgn-v49-script-quote { display: none; }
 
-      /* 5 RÓWNYCH KAFELKÓW 3D W JEDNYM RZĘDZIE NA TELEFONIE */
       .tgn-v49-dock {
         grid-template-columns: repeat(5, 1fr);
         gap: 0.36rem;
@@ -942,7 +931,6 @@
       .tgn-v49-item-price strong { font-size: 0.82rem; }
       .tgn-v49-next-btn { display: none; }
 
-      /* Kompaktowe Forum 3D na telefonie */
       .tgn-v49-forum-panel { padding: 0.78rem 0.82rem; }
       .tgn-v49-ftabs { margin-bottom: 0.45rem; gap: 0.28rem; }
       .tgn-v49-ftab { padding: 0.22rem 0.58rem; font-size: 0.62rem; }
@@ -1001,6 +989,7 @@ const _v49Icons = {
   msgSm: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
   eye: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
   trade: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>`,
+  flag: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>`,
   calendar: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
   calSm: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
   bag: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
@@ -1406,7 +1395,7 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v49.0 (3D SPATIAL GLASS)
+// 3. RENDERER STRONY GŁÓWNEJ v49.1 (3D SPATIAL GLASS)
 // =========================================================================
 window.HomeComponent = {
   forumTab: 'NEW',
@@ -1446,12 +1435,12 @@ window.HomeComponent = {
       spotsLeft: 8
     };
 
-    // 5 wypukłych modułów 3D
+    // 5 wypukłych modułów 3D (Pola golfowe zamiast dublowanego Kalendarza)
     const dockItems = [
       { tab: 'sklep', icon: _v49Icons.cart, title: 'Sklep', sub: 'Najlepszy sprzęt' },
       { tab: 'marketplace', icon: _v49Icons.trade, title: 'Giełda', sub: 'Kupuj i sprzedawaj' },
       { tab: 'forum', icon: _v49Icons.forum, title: 'Forum', sub: 'Dyskutuj z nami' },
-      { tab: 'wydarzenia', icon: _v49Icons.calendar, title: 'Kalendarz', sub: 'Turnieje 2027' },
+      { tab: 'pola', icon: _v49Icons.flag, title: 'Pola', sub: 'Atlas 25 pól' },
       { tab: 'profile', icon: _v49Icons.bag, title: 'Torba 3D', sub: 'Sprawdź swój sprzęt' }
     ];
 
@@ -1468,7 +1457,7 @@ window.HomeComponent = {
       </div>
     `).join('');
 
-    // Karty C2C (domyślne) lub Pro Shop — studyjne sceny 3D z pełnym kadrowaniem
+    // Karty C2C (domyślne) lub Pro Shop
     const isC2cMode = this.showcaseTab === 'C2C';
     const showcaseCardsHTML = isC2cMode
       ? featuredAds.slice(0, 8).map(ad => {
@@ -1620,7 +1609,7 @@ window.HomeComponent = {
           <div class="tgn-v49-hero-content">
             <span class="tgn-v49-eyebrow">TGN GLOBAL GOLF</span>
             <h1 class="tgn-v49-hero-h1">Pasja. Sprzęt. <span>Społeczność.</span></h1>
-            <p class="tgn-v49-hero-sub">Giełda C2C • Pro Shop • Forum • Kalendarz</p>
+            <p class="tgn-v49-hero-sub">Giełda C2C • Pro Shop • Forum • Pola</p>
             <div class="tgn-v49-hero-actions">
               <button type="button" class="tgn-v49-btn3d" onclick="window.app.switchTab('marketplace')">
                 Przeglądaj giełdę ${_v49Icons.arrow}
@@ -1639,7 +1628,7 @@ window.HomeComponent = {
           <div class="tgn-v49-script-quote">Golf łączy ludzi</div>
         </section>
 
-        <!-- 2. PASEK 5 KAFELKÓW 3D -->
+        <!-- 2. PASEK 5 KAFELKÓW 3D (Z POLAMI GOLFOWYMI) -->
         <section class="tgn-v49-dock">
           ${dockHTML}
         </section>
