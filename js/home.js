@@ -1,26 +1,26 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v50.0 — FULL-WIDTH DESKTOP BENTO + 3D GLASS
-   - Pełne wypełnienie szerokości ekranu na komputerze (max-width: 1480px)
-   - Siatka 2×2 z wyrównaną wysokością wierszy (zero pustej przestrzeni po prawej)
-   - 4 karty w rzędzie na PC + zapowiedź kolejnego turnieju w Kalendarzu 2027
-   - Zachowany kompaktowy widok mobilny (5 ikon w 1 rzędzie + kolejność sekcji)
+   MODUŁ STRONY GŁÓWNEJ TGN v51.0 — ADAPTIVE DESKTOP + MOBILE 3D GLASS
+   - Komputer (>860px): Giełda C2C i Pro Shop jako DWA OSOBNE panele
+     (Wiersz 1: Giełda + Kalendarz | Wiersz 2: Sklep + Ranking | Wiersz 3: Forum 100%)
+   - Telefon (<=860px): Kompaktowy 1 panel z przełącznikiem Giełda C2C / Pro Shop
+   - 5 równych kafelków 3D (Sklep, Giełda, Forum, Pola, Torba 3D) + Dymek AI & Czat
    ========================================================================= */
 
-(function injectHomeV50Styles() {
+(function injectHomeV51Styles() {
   [
     'tgnHomeV25Styles', 'tgnHomeV26Styles', 'tgnHomeV27Styles',
     'tgnCleanHomeV38Styles', 'tgnHomeV39Styles', 'tgnHomeV40Styles',
     'tgnHomeV401Styles', 'tgnHomeV41Styles', 'tgnHomeV42Styles',
     'tgnHomeV43Styles', 'tgnHomeV44Styles', 'tgnHomeV45Styles',
     'tgnHomeV46Styles', 'tgnHomeV47Styles', 'tgnHomeV48Styles',
-    'tgnHomeV49Styles', 'tgnHomeV50Styles'
+    'tgnHomeV49Styles', 'tgnHomeV50Styles', 'tgnHomeV51Styles'
   ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.remove();
   });
 
   const style = document.createElement('style');
-  style.id = 'tgnHomeV50Styles';
+  style.id = 'tgnHomeV51Styles';
   style.textContent = `
     :root {
       --tgn-lime: #7ef249;
@@ -30,7 +30,6 @@
       --tgn-glass-bot: rgba(6, 15, 11, 0.96);
     }
 
-    /* Pełniejsze wykorzystanie szerokości na komputerze na Stronie Głównej */
     #appContainer:has(.tgn-v50-wrap) {
       max-width: 1520px !important;
       width: 100% !important;
@@ -52,12 +51,12 @@
       position: relative;
     }
 
-    /* 1. HERO BANNER 3D (pełna szerokość, żywe światło) */
+    /* 1. HERO BANNER 3D */
     .tgn-v50-hero {
       position: relative;
       border-radius: 22px;
       overflow: hidden;
-      min-height: 275px;
+      min-height: 270px;
       padding: 2rem 2.4rem;
       display: flex;
       flex-direction: column;
@@ -81,90 +80,36 @@
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 34%, rgba(0, 0, 0, 0.3) 100%);
       pointer-events: none;
     }
-    .tgn-v50-hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 600px;
-    }
+    .tgn-v50-hero-content { position: relative; z-index: 2; max-width: 600px; }
     .tgn-v50-eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 2.6px;
-      text-transform: uppercase;
-      color: var(--tgn-lime);
-      text-shadow: 0 0 14px rgba(126, 242, 73, 0.65);
-      margin-bottom: 0.42rem;
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 2.6px;
+      text-transform: uppercase; color: var(--tgn-lime);
+      text-shadow: 0 0 14px rgba(126, 242, 73, 0.65); margin-bottom: 0.42rem;
     }
     .tgn-v50-hero-h1 {
-      font-size: clamp(2rem, 3.2vw, 2.85rem);
-      font-weight: 900;
-      line-height: 1.06;
-      letter-spacing: -0.6px;
-      color: #ffffff;
-      margin: 0 0 0.5rem 0;
-      text-transform: none !important;
-      text-shadow: 0 6px 22px rgba(0, 0, 0, 0.75);
+      font-size: clamp(2rem, 3.2vw, 2.85rem); font-weight: 900; line-height: 1.06;
+      letter-spacing: -0.6px; color: #ffffff; margin: 0 0 0.5rem 0;
+      text-transform: none !important; text-shadow: 0 6px 22px rgba(0, 0, 0, 0.75);
     }
-    .tgn-v50-hero-h1 span {
-      color: var(--tgn-lime);
-      text-shadow: 0 0 24px rgba(126, 242, 73, 0.45), 0 4px 16px rgba(0, 0, 0, 0.65);
-    }
-    .tgn-v50-hero-sub {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      letter-spacing: 0.35px;
-      margin: 0 0 1.25rem 0;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-    }
-    .tgn-v50-hero-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.95rem;
-    }
+    .tgn-v50-hero-h1 span { color: var(--tgn-lime); text-shadow: 0 0 24px rgba(126, 242, 73, 0.45), 0 4px 16px rgba(0, 0, 0, 0.65); }
+    .tgn-v50-hero-sub { font-size: 1rem; font-weight: 600; color: #e2e8f0; letter-spacing: 0.35px; margin: 0 0 1.25rem 0; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
+    .tgn-v50-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.95rem; }
 
     .tgn-v50-btn3d {
       background: linear-gradient(180deg, #a3ff6e 0%, #6ce842 52%, #3bc224 100%);
-      color: #041d0a;
-      border: 1px solid rgba(217, 255, 194, 0.65);
-      border-radius: 999px;
-      padding: 0.7rem 1.45rem;
-      font-size: 0.85rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow:
-        0 10px 24px rgba(88, 224, 54, 0.42),
-        0 4px 0 #1f6e13,
-        inset 0 2px 1px rgba(255, 255, 255, 0.65);
+      color: #041d0a; border: 1px solid rgba(217, 255, 194, 0.65); border-radius: 999px;
+      padding: 0.7rem 1.45rem; font-size: 0.85rem; font-weight: 900; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 10px 24px rgba(88, 224, 54, 0.42), 0 4px 0 #1f6e13, inset 0 2px 1px rgba(255, 255, 255, 0.65);
       transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
     }
-    .tgn-v50-btn3d:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-      box-shadow:
-        0 14px 30px rgba(126, 242, 73, 0.55),
-        0 5px 0 #1f6e13,
-        inset 0 2px 1px rgba(255, 255, 255, 0.75);
-    }
-    .tgn-v50-btn3d:active {
-      transform: translateY(2px);
-      box-shadow: 0 4px 12px rgba(88, 224, 54, 0.35), 0 1px 0 #1f6e13;
-    }
+    .tgn-v50-btn3d:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 14px 30px rgba(126, 242, 73, 0.55), 0 5px 0 #1f6e13, inset 0 2px 1px rgba(255, 255, 255, 0.75); }
+    .tgn-v50-btn3d:active { transform: translateY(2px); box-shadow: 0 4px 12px rgba(88, 224, 54, 0.35), 0 1px 0 #1f6e13; }
 
     .tgn-v50-members {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      background: rgba(5, 16, 11, 0.6);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 0.3rem 0.8rem 0.3rem 0.35rem;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: rgba(5, 16, 11, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      padding: 0.3rem 0.8rem 0.3rem 0.35rem; border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
@@ -185,78 +130,58 @@
     }
 
     /* 2. PASEK 5 KAFELKÓW 3D */
-    .tgn-v50-dock {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.75rem;
-    }
+    .tgn-v50-dock { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
     .tgn-v50-dock-card {
       position: relative;
       background: linear-gradient(165deg, rgba(22, 49, 36, 0.88) 0%, rgba(9, 22, 16, 0.96) 55%, rgba(5, 13, 10, 0.98) 100%);
-      border: 1px solid rgba(126, 242, 73, 0.24);
-      border-top-color: rgba(187, 255, 160, 0.38);
-      border-radius: 16px;
-      padding: 0.82rem 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      cursor: pointer;
-      min-width: 0;
-      box-shadow:
-        0 14px 28px -8px rgba(0, 0, 0, 0.78),
-        0 3px 0 rgba(4, 12, 8, 0.95),
-        inset 0 1px 1px rgba(255, 255, 255, 0.2),
-        inset 0 -1px 0 rgba(126, 242, 73, 0.12);
+      border: 1px solid rgba(126, 242, 73, 0.24); border-top-color: rgba(187, 255, 160, 0.38);
+      border-radius: 16px; padding: 0.82rem 0.95rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+      cursor: pointer; min-width: 0;
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.78), 0 3px 0 rgba(4, 12, 8, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.2);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .tgn-v50-dock-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(126, 242, 73, 0.75);
-      box-shadow:
-        0 20px 36px -8px rgba(0, 0, 0, 0.85),
-        0 0 24px rgba(126, 242, 73, 0.22),
-        0 4px 0 rgba(18, 56, 28, 0.9),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.32);
+      transform: translateY(-4px); border-color: rgba(126, 242, 73, 0.75);
+      box-shadow: 0 20px 36px -8px rgba(0, 0, 0, 0.85), 0 0 24px rgba(126, 242, 73, 0.22), 0 4px 0 rgba(18, 56, 28, 0.9), inset 0 1.5px 1px rgba(255, 255, 255, 0.32);
     }
     .tgn-v50-dock-left { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
     .tgn-v50-dock-ico {
       width: 40px; height: 40px; border-radius: 12px;
       background: radial-gradient(circle at 30% 25%, rgba(163, 255, 110, 0.34), rgba(22, 68, 36, 0.75));
-      border: 1px solid rgba(126, 242, 73, 0.48);
-      color: #a3ff6e;
+      border: 1px solid rgba(126, 242, 73, 0.48); color: #a3ff6e;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), 0 0 14px rgba(126, 242, 73, 0.25), inset 0 1.5px 1px rgba(255, 255, 255, 0.35);
     }
     .tgn-v50-dock-ico svg { filter: drop-shadow(0 2px 5px rgba(126, 242, 73, 0.5)); }
     .tgn-v50-dock-txt { min-width: 0; }
-    .tgn-v50-dock-txt strong {
-      display: block; font-size: 0.86rem; font-weight: 800; color: #ffffff;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .tgn-v50-dock-txt span {
-      display: block; font-size: 0.67rem; color: #94a3b8;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .tgn-v50-dock-txt strong { display: block; font-size: 0.86rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v50-dock-txt span { display: block; font-size: 0.67rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v50-dock-chev { color: #94a3b8; flex-shrink: 0; display: flex; transition: 0.2s; }
     .tgn-v50-dock-card:hover .tgn-v50-dock-chev { color: var(--tgn-lime); transform: translateX(3px); }
 
     /* =====================================================================
-       3. SIATKA BENTO 2×2 (IDEALNIE RÓWNE WIERSZE — ZERO PUSTYCH DZIUR)
+       3. SIATKA BENTO v51.0 — DESKTOP: GIEŁDA I SKLEP OSOBNO + FORUM 100%
        ===================================================================== */
     .tgn-v50-bento {
       display: grid;
       grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
       grid-template-areas:
-        "showcase calendar"
-        "forum ranking";
+        "c2c calendar"
+        "shop ranking"
+        "forum forum";
       gap: 0.95rem;
       align-items: stretch;
     }
-    .tgn-area-showcase { grid-area: showcase; }
+    .tgn-area-c2c      { grid-area: c2c; }
+    .tgn-area-shop     { grid-area: shop; }
     .tgn-area-calendar { grid-area: calendar; }
-    .tgn-area-forum    { grid-area: forum; }
     .tgn-area-ranking  { grid-area: ranking; }
+    .tgn-area-forum    { grid-area: forum; }
+
+    /* Na komputerze oba panele są widoczne osobno, więc przełącznik mobilny jest ukryty */
+    .tgn-v51-mob-subbar { display: none; }
+    .tgn-v51-desk-only  { display: inline-flex; }
 
     /* 3D Szklany Panel Sekcji */
     .tgn-v50-panel {
@@ -282,13 +207,26 @@
       justify-content: space-between;
       box-sizing: border-box;
     }
+    .tgn-v50-panel.c2c-accent {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(250, 204, 21, 0.1), transparent 45%),
+        linear-gradient(168deg, rgba(24, 42, 30, 0.88) 0%, rgba(9, 21, 16, 0.94) 50%, var(--tgn-glass-bot) 100%);
+      border-color: rgba(250, 204, 21, 0.26);
+      border-top-color: rgba(254, 240, 138, 0.38);
+    }
+
     .tgn-v50-panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.55rem;
       flex-wrap: wrap;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.78rem;
+    }
+    .tgn-v50-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
     }
     .tgn-v50-panel-title {
       display: inline-flex;
@@ -305,59 +243,33 @@
     .tgn-v50-panel-title .ico {
       width: 28px; height: 28px; border-radius: 8px;
       background: radial-gradient(circle at 30% 25%, rgba(126, 242, 73, 0.3), rgba(16, 48, 28, 0.7));
-      border: 1px solid rgba(126, 242, 73, 0.45);
-      color: var(--tgn-lime);
+      border: 1px solid rgba(126, 242, 73, 0.45); color: var(--tgn-lime);
       display: inline-flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
     }
     .tgn-v50-panel-title .ico.gold {
       background: radial-gradient(circle at 30% 25%, rgba(250, 204, 21, 0.32), rgba(58, 42, 10, 0.7));
-      border-color: rgba(250, 204, 21, 0.5);
-      color: var(--tgn-gold);
+      border-color: rgba(250, 204, 21, 0.5); color: var(--tgn-gold);
     }
     .tgn-v50-panel-title small { font-size: 0.75rem; font-weight: 500; color: #94a3b8; }
 
     .tgn-v50-pill-btn {
       background: linear-gradient(180deg, rgba(32, 68, 46, 0.78), rgba(12, 28, 19, 0.92));
-      border: 1px solid rgba(126, 242, 73, 0.4);
-      border-top-color: rgba(190, 255, 165, 0.5);
-      color: #e2f9d4;
-      border-radius: 999px;
-      padding: 0.32rem 0.82rem;
-      font-size: 0.71rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
+      border: 1px solid rgba(126, 242, 73, 0.4); border-top-color: rgba(190, 255, 165, 0.5);
+      color: #e2f9d4; border-radius: 999px; padding: 0.32rem 0.82rem;
+      font-size: 0.71rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.22);
       transition: transform 0.16s, background 0.16s, color 0.16s;
     }
-    .tgn-v50-pill-btn:hover {
-      transform: translateY(-1px);
-      background: linear-gradient(180deg, #98ff60, #52d634);
-      color: #041d0a;
-    }
+    .tgn-v50-pill-btn:hover { transform: translateY(-1px); background: linear-gradient(180deg, #98ff60, #52d634); color: #041d0a; }
     .tgn-v50-pill-btn.gold {
       background: linear-gradient(180deg, rgba(92, 70, 18, 0.72), rgba(38, 28, 8, 0.92));
-      border-color: rgba(250, 204, 21, 0.5);
-      color: var(--tgn-gold);
+      border-color: rgba(250, 204, 21, 0.5); color: var(--tgn-gold);
     }
-    .tgn-v50-pill-btn.gold:hover {
-      background: linear-gradient(180deg, #fde047, #eab308);
-      color: #041d0a;
-    }
+    .tgn-v50-pill-btn.gold:hover { background: linear-gradient(180deg, #fde047, #eab308); color: #041d0a; }
 
-    /* 4. SEKCJA WYRÓŻNIONE C2C / PRO SHOP (4 RÓWNE KARTY NA PC) */
-    .tgn-v50-subbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
+    /* Przełącznik (widoczny wyłącznie na telefonie <= 860px) */
     .tgn-v50-switch {
       display: inline-flex;
       background: rgba(3, 9, 6, 0.78);
@@ -378,66 +290,38 @@
       box-shadow: 0 4px 12px rgba(126, 242, 73, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.65);
     }
 
+    /* 4. KARTY PRODUKTÓW I OGŁOSZEŃ C2C (4 W RZĘDZIE NA PC) */
     .tgn-v50-track-wrap { position: relative; display: flex; align-items: center; flex: 1; }
     .tgn-v50-track {
-      display: flex;
-      gap: 0.68rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      width: 100%;
-      padding: 2px 2px 6px;
+      display: flex; gap: 0.68rem; overflow-x: auto; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; padding: 2px 2px 6px;
     }
     .tgn-v50-track::-webkit-scrollbar { display: none; }
 
-    /* 4 karty dokładnie na szerokość lewego panelu nawet przy 980px */
     .tgn-v50-item-card {
       flex: 0 0 calc((100% - 2.04rem) / 4);
       min-width: 140px;
       scroll-snap-align: start;
       background: linear-gradient(165deg, rgba(24, 48, 36, 0.94) 0%, rgba(10, 22, 17, 0.98) 65%, rgba(6, 14, 10, 1) 100%);
-      border: 1px solid rgba(126, 242, 73, 0.24);
-      border-top-color: rgba(190, 255, 165, 0.38);
-      border-radius: 15px;
-      padding: 0.58rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      position: relative;
-      box-sizing: border-box;
-      box-shadow:
-        0 14px 26px -8px rgba(0, 0, 0, 0.8),
-        0 3px 0 rgba(3, 10, 7, 0.95),
-        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(126, 242, 73, 0.24); border-top-color: rgba(190, 255, 165, 0.38);
+      border-radius: 15px; padding: 0.58rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; position: relative; box-sizing: border-box;
+      box-shadow: 0 14px 26px -8px rgba(0, 0, 0, 0.8), 0 3px 0 rgba(3, 10, 7, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.2);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .tgn-v50-item-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(126, 242, 73, 0.75);
+      transform: translateY(-4px); border-color: rgba(126, 242, 73, 0.75);
       box-shadow: 0 22px 34px -8px rgba(0, 0, 0, 0.9), 0 0 20px rgba(126, 242, 73, 0.22);
     }
-    .tgn-v50-item-card.is-c2c {
-      border-color: rgba(250, 204, 21, 0.3);
-      border-top-color: rgba(254, 240, 138, 0.45);
-    }
-    .tgn-v50-item-card.is-c2c:hover {
-      border-color: var(--tgn-gold);
-      box-shadow: 0 22px 34px -8px rgba(0, 0, 0, 0.9), 0 0 20px rgba(250, 204, 21, 0.22);
-    }
+    .tgn-v50-item-card.is-c2c { border-color: rgba(250, 204, 21, 0.3); border-top-color: rgba(254, 240, 138, 0.45); }
+    .tgn-v50-item-card.is-c2c:hover { border-color: var(--tgn-gold); box-shadow: 0 22px 34px -8px rgba(0, 0, 0, 0.9), 0 0 20px rgba(250, 204, 21, 0.22); }
 
     .tgn-v50-img-stage {
-      width: 100%;
-      height: 108px;
-      border-radius: 10px;
+      width: 100%; height: 108px; border-radius: 10px;
       background: radial-gradient(circle at 50% 42%, #ffffff 55%, #dbe4ee 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      margin-bottom: 0.5rem;
-      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; margin-bottom: 0.5rem; overflow: hidden;
       box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.16), 0 4px 10px rgba(0, 0, 0, 0.42);
     }
     .tgn-v50-img-stage img {
@@ -460,10 +344,7 @@
       border: none; border-radius: 5px; padding: 2px 6px; font-size: 0.55rem; font-weight: 800; cursor: pointer;
     }
 
-    .tgn-v50-item-kicker {
-      display: flex; justify-content: space-between; align-items: center; gap: 4px;
-      font-size: 0.58rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.16rem;
-    }
+    .tgn-v50-item-kicker { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 0.58rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.16rem; }
     .tgn-v50-item-kicker span:first-child { color: var(--tgn-lime); text-transform: uppercase; }
     .is-c2c .tgn-v50-item-kicker span:first-child { color: var(--tgn-gold); }
 
@@ -472,14 +353,8 @@
       margin-bottom: 0.18rem; display: -webkit-box; -webkit-line-clamp: 2;
       -webkit-box-orient: vertical; overflow: hidden; min-height: 2em;
     }
-    .tgn-v50-item-sub {
-      font-size: 0.61rem; color: #94a3b8; margin-bottom: 0.4rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .tgn-v50-item-foot {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;
-      padding-top: 0.42rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    .tgn-v50-item-sub { font-size: 0.61rem; color: #94a3b8; margin-bottom: 0.4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v50-item-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.3rem; padding-top: 0.42rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .tgn-v50-item-price { display: flex; align-items: baseline; gap: 0.28rem; flex-wrap: wrap; }
     .tgn-v50-item-price strong { font-size: 0.86rem; font-weight: 900; color: var(--tgn-lime); }
     .is-c2c .tgn-v50-item-price strong { color: var(--tgn-gold); }
@@ -512,41 +387,30 @@
     }
     .tgn-v50-next-btn:hover { background: linear-gradient(180deg, #9eff69, #4dd42f); color: #041d0a; }
 
-    /* 5. KALENDARZ 2027 3D (ROW 1 RIGHT — WYRÓWNANY WYSOKOŚCIĄ Z KARTAMI C2C) */
+    /* 5. KALENDARZ 2027 3D (WIERSZ 1 PRAWA) */
     .tgn-v50-cal-card {
       position: relative;
       background:
         radial-gradient(circle at 92% 76%, rgba(126, 242, 73, 0.24), transparent 52%),
         linear-gradient(148deg, rgba(14, 34, 24, 0.95) 30%, rgba(8, 20, 14, 0.76) 100%),
         url('https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=800&q=80') right bottom/cover no-repeat;
-      border: 1px solid rgba(126, 242, 73, 0.3);
-      border-top-color: rgba(190, 255, 165, 0.42);
-      border-radius: 20px;
-      padding: 1.1rem 1.2rem;
-      box-shadow:
-        0 22px 46px -10px rgba(0, 0, 0, 0.82),
-        0 4px 0 rgba(3, 10, 7, 0.95),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.22);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-      overflow: hidden;
-      box-sizing: border-box;
+      border: 1px solid rgba(126, 242, 73, 0.3); border-top-color: rgba(190, 255, 165, 0.42);
+      border-radius: 20px; padding: 1.1rem 1.2rem;
+      box-shadow: 0 22px 46px -10px rgba(0, 0, 0, 0.82), 0 4px 0 rgba(3, 10, 7, 0.95), inset 0 1.5px 1px rgba(255, 255, 255, 0.22);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+      overflow: hidden; box-sizing: border-box;
     }
     .tgn-v50-cal-body { display: flex; align-items: flex-start; gap: 0.85rem; }
     .tgn-v50-date-badge {
       width: 64px; min-width: 64px; border-radius: 14px;
       background: linear-gradient(180deg, rgba(16, 36, 26, 0.96), rgba(4, 12, 8, 0.98));
-      border: 1px solid rgba(126, 242, 73, 0.42);
-      border-top-color: rgba(200, 255, 175, 0.55);
+      border: 1px solid rgba(126, 242, 73, 0.42); border-top-color: rgba(200, 255, 175, 0.55);
       padding: 0.48rem 0.25rem; text-align: center;
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65), 0 3px 0 rgba(2, 8, 5, 1), inset 0 1px 1px rgba(255, 255, 255, 0.25);
     }
     .tgn-v50-date-dow { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.8px; color: #94a3b8; }
     .tgn-v50-date-num { font-size: 1.45rem; font-weight: 900; color: #fff; line-height: 1.08; margin: 2px 0; }
     .tgn-v50-date-mon { font-size: 0.65rem; font-weight: 900; color: var(--tgn-lime); }
-
     .tgn-v50-cal-info { flex: 1; min-width: 0; }
     .tgn-v50-cal-title { font-size: 0.95rem; font-weight: 800; color: #fff; line-height: 1.26; margin: 0 0 0.32rem 0; }
     .tgn-v50-cal-loc { display: flex; align-items: flex-start; gap: 5px; font-size: 0.71rem; color: #e2e8f0; margin-bottom: 0.75rem; line-height: 1.32; }
@@ -560,30 +424,45 @@
       transition: transform 0.16s, filter 0.16s;
     }
     .tgn-v50-cal-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
-
     .tgn-v50-cal-next {
-      background: rgba(4, 14, 10, 0.72);
-      border: 1px solid rgba(126, 242, 73, 0.22);
-      border-radius: 12px;
-      padding: 0.6rem 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.55rem;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      background: rgba(4, 14, 10, 0.72); border: 1px solid rgba(126, 242, 73, 0.22);
+      border-radius: 12px; padding: 0.6rem 0.75rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
     }
-    .tgn-v50-cal-next:hover {
-      border-color: rgba(126, 242, 73, 0.55);
-      background: rgba(8, 24, 16, 0.85);
-    }
+    .tgn-v50-cal-next:hover { border-color: rgba(126, 242, 73, 0.55); background: rgba(8, 24, 16, 0.85); }
 
-    /* 6. FORUM GOLFOWE 3D (ROW 2 LEFT) */
-    .tgn-v50-forum-panel { padding: 1rem 1.2rem; }
-    .tgn-v50-ftabs {
-      display: flex; align-items: center; gap: 0.38rem;
-      overflow-x: auto; scrollbar-width: none; margin-bottom: 0.65rem;
+    /* 6. TOP UŻYTKOWNICY 3D (WIERSZ 2 PRAWA — WYRÓWNANY ZE SKLEPEM) */
+    .tgn-v50-rank-list { display: flex; flex-direction: column; gap: 0.42rem; margin-bottom: 0.75rem; }
+    .tgn-v50-rank-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
+      padding: 0.48rem 0.65rem; border-radius: 11px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(0, 0, 0, 0.28));
+      border: 1px solid rgba(255, 255, 255, 0.08); border-top-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.38);
     }
+    .tgn-v50-rank-row.me {
+      background: linear-gradient(160deg, rgba(126, 242, 73, 0.14), rgba(6, 18, 12, 0.8));
+      border-color: rgba(126, 242, 73, 0.32);
+    }
+    .tgn-v50-rank-left { display: flex; align-items: center; gap: 0.52rem; min-width: 0; }
+    .tgn-v50-rank-num { font-size: 0.8rem; font-weight: 900; color: #e2e8f0; width: 18px; text-align: center; }
+    .tgn-v50-rank-name { font-size: 0.8rem; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v50-rank-pts { font-size: 0.74rem; font-weight: 800; color: #d9f99d; white-space: nowrap; }
+    .tgn-v50-rank-cta {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(30, 62, 42, 0.72), rgba(10, 24, 16, 0.92));
+      border: 1px solid rgba(126, 242, 73, 0.36); border-top-color: rgba(190, 255, 165, 0.48);
+      color: #f1f5f9; border-radius: 999px; padding: 0.48rem; font-size: 0.74rem; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      transition: 0.18s; margin-top: auto;
+    }
+    .tgn-v50-rank-cta:hover { background: linear-gradient(180deg, #9eff69, #4dd42f); color: #041d0a; }
+
+    /* 7. FORUM GOLFOWE 3D (WIERSZ 3 — PEŁNA SZEROKOŚĆ NA PC) */
+    .tgn-v50-forum-panel { padding: 1rem 1.2rem; }
+    .tgn-v50-ftabs { display: flex; align-items: center; gap: 0.38rem; overflow-x: auto; scrollbar-width: none; margin-bottom: 0.65rem; }
     .tgn-v50-ftabs::-webkit-scrollbar { display: none; }
     .tgn-v50-ftab {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
@@ -597,72 +476,29 @@
       border-color: rgba(217, 255, 194, 0.7); color: #041d0a; font-weight: 900;
       box-shadow: 0 5px 14px rgba(126, 242, 73, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
     }
-
     .tgn-v50-flist { display: flex; flex-direction: column; gap: 0.42rem; }
     .tgn-v50-frow {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 0.65rem; padding: 0.54rem 0.65rem;
+      gap: 0.75rem; padding: 0.56rem 0.72rem;
       background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(0, 0, 0, 0.24));
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-top-color: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.07); border-top-color: rgba(255, 255, 255, 0.13);
       border-radius: 12px; cursor: pointer;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-      transition: transform 0.18s, border-color 0.18s, background 0.18s;
-      min-width: 0;
+      transition: transform 0.18s, border-color 0.18s, background 0.18s; min-width: 0;
     }
-    .tgn-v50-frow:hover {
-      transform: translateX(3px);
-      background: linear-gradient(160deg, rgba(126, 242, 73, 0.1), rgba(8, 20, 14, 0.65));
-      border-color: rgba(126, 242, 73, 0.38);
-    }
-    .tgn-v50-frow-left { display: flex; align-items: center; gap: 0.68rem; min-width: 0; flex: 1; }
-    .tgn-v50-fthumb {
-      width: 50px; height: 34px; border-radius: 7px; object-fit: cover;
-      flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.18);
-    }
+    .tgn-v50-frow:hover { transform: translateX(3px); background: linear-gradient(160deg, rgba(126, 242, 73, 0.1), rgba(8, 20, 14, 0.65)); border-color: rgba(126, 242, 73, 0.38); }
+    .tgn-v50-frow-left { display: flex; align-items: center; gap: 0.72rem; min-width: 0; flex: 1; }
+    .tgn-v50-fthumb { width: 52px; height: 34px; border-radius: 7px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.18); }
     .tgn-v50-fbody { min-width: 0; flex: 1; }
-    .tgn-v50-ftitle {
-      font-size: 0.8rem; font-weight: 700; color: #f8fafc; line-height: 1.25;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .tgn-v50-fmeta {
-      font-size: 0.64rem; color: #94a3b8; margin-top: 2px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .tgn-v50-ftitle { font-size: 0.82rem; font-weight: 700; color: #f8fafc; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v50-fmeta { font-size: 0.65rem; color: #94a3b8; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v50-fmeta strong { color: #cbd5e1; font-weight: 600; }
-    .tgn-v50-frow-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
-    .tgn-v50-fstat { display: inline-flex; align-items: center; gap: 4px; font-size: 0.68rem; color: #cbd5e1; font-weight: 600; }
-    .tgn-v50-fbadge { font-size: 0.61rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .tgn-v50-frow-right { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+    .tgn-v50-fstat { display: inline-flex; align-items: center; gap: 4px; font-size: 0.69rem; color: #cbd5e1; font-weight: 600; }
+    .tgn-v50-fbadge { font-size: 0.62rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
     .tgn-v50-fbadge.hot { background: linear-gradient(180deg, #fb923c, #ea580c); color: #fff; }
     .tgn-v50-fbadge.new { background: linear-gradient(180deg, #86ef4c, #22c55e); color: #041d0a; }
     .tgn-v50-fbadge.std { background: rgba(255, 255, 255, 0.1); color: #cbd5e1; }
-
-    /* 7. TOP UŻYTKOWNICY 3D (ROW 2 RIGHT — WYRÓWNANY Z FORUM) */
-    .tgn-v50-rank-list { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.85rem; }
-    .tgn-v50-rank-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
-      padding: 0.54rem 0.68rem; border-radius: 12px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(0, 0, 0, 0.28));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-top-color: rgba(255, 255, 255, 0.15);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
-    }
-    .tgn-v50-rank-left { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
-    .tgn-v50-rank-num { font-size: 0.82rem; font-weight: 900; color: #e2e8f0; width: 16px; text-align: center; }
-    .tgn-v50-rank-name { font-size: 0.82rem; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v50-rank-pts { font-size: 0.75rem; font-weight: 800; color: #d9f99d; white-space: nowrap; }
-    .tgn-v50-rank-cta {
-      width: 100%;
-      background: linear-gradient(180deg, rgba(30, 62, 42, 0.72), rgba(10, 24, 16, 0.92));
-      border: 1px solid rgba(126, 242, 73, 0.36);
-      border-top-color: rgba(190, 255, 165, 0.48);
-      color: #f1f5f9; border-radius: 999px; padding: 0.5rem; font-size: 0.74rem; font-weight: 800;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.2);
-      transition: 0.18s;
-      margin-top: auto;
-    }
-    .tgn-v50-rank-cta:hover { background: linear-gradient(180deg, #9eff69, #4dd42f); color: #041d0a; }
 
     /* 8. MODAL WYRÓŻNIANIA OGŁOSZENIA C2C */
     #tgnPromoteC2cOverlay {
@@ -724,7 +560,9 @@
     .tgn-ai-pop-input button { border: none; border-radius: 8px; padding: 0 0.85rem; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
 
     /* =====================================================================
-       RESPONSYWNOŚĆ — TABLET & TELEFON (KOLEJNOŚĆ: C2C -> FORUM -> KALENDARZ -> RANKING)
+       RESPONSYWNOŚĆ:
+       - 861px–1120px: zwarty Desktop 2-kolumnowy (oba panele C2C i Sklep osobno)
+       - <=860px (Telefon): aktywny przełącznik C2C / Pro Shop (1 panel naraz)
        ===================================================================== */
     @media (max-width: 1120px) and (min-width: 861px) {
       #appContainer:has(.tgn-v50-wrap) { padding: 0.6rem 0.75rem 2rem !important; }
@@ -736,17 +574,32 @@
       .tgn-v50-img-stage { height: 92px; }
       .tgn-v50-item-title { font-size: 0.7rem; }
     }
+
     @media (max-width: 860px) {
       .tgn-v50-bento {
         grid-template-columns: 1fr;
         grid-template-areas:
-          "showcase"
+          "c2c"
+          "shop"
           "forum"
           "calendar"
           "ranking";
       }
+      /* Na telefonie pokazujemy przełącznik i ukrywamy nieaktywną zakładkę */
+      .tgn-v51-mob-subbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.65rem;
+        flex-wrap: wrap;
+      }
+      .tgn-v51-desk-only { display: none !important; }
+      .tgn-v51-mob-hidden { display: none !important; }
+      .tgn-v50-rank-row.me { display: none; }
       .tgn-v50-item-card { flex: 0 0 46%; min-width: 152px; }
     }
+
     @media (max-width: 768px) {
       #appContainer:has(.tgn-v50-wrap) { padding: 0.55rem 0.6rem 2rem !important; }
       .tgn-v50-wrap { gap: 0.68rem; padding: 0 0 4.6rem !important; }
@@ -784,7 +637,7 @@
       .tgn-v50-panel-title small { display: none; }
       .tgn-v50-pill-btn { padding: 0.26rem 0.65rem; font-size: 0.64rem; }
 
-      .tgn-v50-subbar { margin-bottom: 0.55rem; }
+      .tgn-v51-mob-subbar { margin-bottom: 0.55rem; }
       .tgn-v50-sw-btn { font-size: 0.64rem; padding: 0.24rem 0.64rem; }
       .tgn-v50-track { gap: 0.55rem; padding-bottom: 6px; }
       .tgn-v50-item-card { flex: 0 0 46.5%; min-width: 150px; padding: 0.52rem; border-radius: 13px; }
@@ -1259,11 +1112,11 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v50.0 (PEŁNY DESKTOP BENTO 2×2)
+// 3. RENDERER STRONY GŁÓWNEJ v51.0 (ADAPTIVE DESKTOP + MOBILE)
 // =========================================================================
 window.HomeComponent = {
   forumTab: 'NEW',
-  showcaseTab: 'C2C',
+  showcaseTab: 'C2C', // Używane na telefonie (<=860px) do przełączania C2C / Pro Shop
 
   setForumTab: function(tab) {
     this.forumTab = tab;
@@ -1275,8 +1128,8 @@ window.HomeComponent = {
     if (window.app) window.app.switchTab('home');
   },
 
-  scrollShowcase: function() {
-    const track = document.getElementById('tgnV50Track');
+  scrollTrack: function(trackId) {
+    const track = document.getElementById(trackId);
     if (track) track.scrollBy({ left: 260, behavior: 'smooth' });
   },
 
@@ -1285,8 +1138,9 @@ window.HomeComponent = {
       window.ensureAllPortalDataReady();
     }
 
-    const u = (window.AppData && window.AppData.user) ? window.AppData.user : (window.DefaultUser || { name: 'Marek', role: 'CLIENT' });
+    const u = (window.AppData && window.AppData.user) ? window.AppData.user : (window.DefaultUser || { name: 'Marek', hcp: 12.4, role: 'CLIENT' });
     const isAdmin = u.role === 'ADMIN';
+    const userFirstName = String(u.name || 'Marek').split(' ')[0];
     const products = (window.AppData && Array.isArray(window.AppData.storeProducts)) ? window.AppData.storeProducts : [];
     const allPosts = (window.AppData && Array.isArray(window.AppData.forumPosts)) ? [...window.AppData.forumPosts] : [];
     const featuredAds = window.HomeFeaturedC2C.getAds();
@@ -1327,82 +1181,82 @@ window.HomeComponent = {
       </div>
     `).join('');
 
-    // 4 karty w rzędzie: Wyróżnione C2C (domyślne) lub Pro Shop
-    const isC2cMode = this.showcaseTab === 'C2C';
-    const showcaseCardsHTML = isC2cMode
-      ? featuredAds.slice(0, 8).map(ad => {
-          const imgUrl = _v50GetImg(ad.title, ad.imgUrl);
-          const fallbackUrl = _v50GetFallback(ad.title);
-          const safeSellerJs = String(ad.seller || 'Sprzedawca').replace(/['"\\]/g, '');
+    // 1) Karty Wyróżnione C2C
+    const c2cCardsHTML = featuredAds.slice(0, 8).map(ad => {
+      const imgUrl = _v50GetImg(ad.title, ad.imgUrl);
+      const fallbackUrl = _v50GetFallback(ad.title);
+      const safeSellerJs = String(ad.seller || 'Sprzedawca').replace(/['"\\]/g, '');
 
-          return `
-            <div class="tgn-v50-item-card is-c2c" onclick="window.app.switchTab('marketplace')">
-              <div>
-                <div class="tgn-v50-img-stage">
-                  <img src="${_v50Esc(imgUrl)}" alt="${_v50Esc(ad.title)}" onerror="this.onerror=null; this.src='${_v50Esc(fallbackUrl)}';">
-                  <span class="tgn-v50-badge gold">Wyróżnione</span>
-                  ${isAdmin ? `<button type="button" class="tgn-v50-unpin" onclick="event.stopPropagation(); window.HomeFeaturedC2C.removeAd(${Number(ad.id)})">✕</button>` : ''}
-                </div>
-                <div class="tgn-v50-item-kicker">
-                  <span>${_v50Esc(ad.category || 'Sprzęt')}</span>
-                  <span>${_v50Esc(ad.cond || '9/10')}</span>
-                </div>
-                <div class="tgn-v50-item-title">${_v50Esc(ad.title)}</div>
-                <div class="tgn-v50-item-sub">${_v50Esc(ad.seller)} • ${_v50Esc(ad.city)}</div>
-              </div>
-              <div class="tgn-v50-item-foot">
-                <div class="tgn-v50-item-price">
-                  <strong>${ad.price} zł</strong>
-                </div>
-                <button type="button" class="tgn-v50-chat-pill" onclick="event.stopPropagation(); window.app.openChat('${safeSellerJs}');">
-                  Napisz
-                </button>
-              </div>
+      return `
+        <div class="tgn-v50-item-card is-c2c" onclick="window.app.switchTab('marketplace')">
+          <div>
+            <div class="tgn-v50-img-stage">
+              <img src="${_v50Esc(imgUrl)}" alt="${_v50Esc(ad.title)}" onerror="this.onerror=null; this.src='${_v50Esc(fallbackUrl)}';">
+              <span class="tgn-v50-badge gold">Wyróżnione</span>
+              ${isAdmin ? `<button type="button" class="tgn-v50-unpin" onclick="event.stopPropagation(); window.HomeFeaturedC2C.removeAd(${Number(ad.id)})">✕</button>` : ''}
             </div>
-          `;
-        }).join('')
-      : products.slice(0, 8).map(prod => {
-          const imgUrl = _v50GetImg(prod.name, prod.imgUrl);
-          const fallbackUrl = _v50GetFallback(prod.name);
-          const discPct = (prod.oldPrice && prod.oldPrice > prod.price)
-            ? Math.round(((prod.oldPrice - prod.price) / prod.oldPrice) * 100)
-            : 0;
-          const openFn = (typeof StoreComponent !== 'undefined' && StoreComponent.openProductPage)
-            ? `StoreComponent.openProductPage(${Number(prod.id)})`
-            : `window.app.switchTab('sklep')`;
+            <div class="tgn-v50-item-kicker">
+              <span>${_v50Esc(ad.category || 'Sprzęt')}</span>
+              <span>${_v50Esc(ad.cond || '9/10')}</span>
+            </div>
+            <div class="tgn-v50-item-title">${_v50Esc(ad.title)}</div>
+            <div class="tgn-v50-item-sub">${_v50Esc(ad.seller)} • ${_v50Esc(ad.city)}</div>
+          </div>
+          <div class="tgn-v50-item-foot">
+            <div class="tgn-v50-item-price">
+              <strong>${ad.price} zł</strong>
+            </div>
+            <button type="button" class="tgn-v50-chat-pill" onclick="event.stopPropagation(); window.app.openChat('${safeSellerJs}');">
+              Napisz
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
 
-          return `
-            <div class="tgn-v50-item-card" onclick="${openFn}">
-              <div>
-                <div class="tgn-v50-img-stage">
-                  <img src="${_v50Esc(imgUrl)}" alt="${_v50Esc(prod.name)}" onerror="this.onerror=null; this.src='${_v50Esc(fallbackUrl)}';">
-                  ${discPct > 0 ? `<span class="tgn-v50-badge">-${discPct}%</span>` : (prod.section === 'USED' ? `<span class="tgn-v50-badge gold">CPO</span>` : `<span class="tgn-v50-badge">Nowy</span>`)}
-                </div>
-                <div class="tgn-v50-item-kicker">
-                  <span>${_v50Esc(prod.brand || 'Pro Shop')}</span>
-                  <span>${_v50Esc(prod.loft || '')}</span>
-                </div>
-                <div class="tgn-v50-item-title">${_v50Esc(prod.name)}</div>
-              </div>
-              <div class="tgn-v50-item-foot">
-                <div class="tgn-v50-item-price">
-                  <strong>${prod.price} zł</strong>
-                  ${prod.oldPrice && prod.oldPrice > prod.price ? `<span>${prod.oldPrice} zł</span>` : ''}
-                </div>
-                <button type="button" class="tgn-v50-action-ic" title="Dodaj do koszyka" onclick="event.stopPropagation(); window.StoreComponent && window.StoreComponent.addItem(${Number(prod.id)}, false);">
-                  ${_v50Icons.cartSm}
-                </button>
-              </div>
+    // 2) Karty Sklep Golfowy (Pro Shop)
+    const shopCardsHTML = products.slice(0, 8).map(prod => {
+      const imgUrl = _v50GetImg(prod.name, prod.imgUrl);
+      const fallbackUrl = _v50GetFallback(prod.name);
+      const discPct = (prod.oldPrice && prod.oldPrice > prod.price)
+        ? Math.round(((prod.oldPrice - prod.price) / prod.oldPrice) * 100)
+        : 0;
+      const openFn = (typeof StoreComponent !== 'undefined' && StoreComponent.openProductPage)
+        ? `StoreComponent.openProductPage(${Number(prod.id)})`
+        : `window.app.switchTab('sklep')`;
+
+      return `
+        <div class="tgn-v50-item-card" onclick="${openFn}">
+          <div>
+            <div class="tgn-v50-img-stage">
+              <img src="${_v50Esc(imgUrl)}" alt="${_v50Esc(prod.name)}" onerror="this.onerror=null; this.src='${_v50Esc(fallbackUrl)}';">
+              ${discPct > 0 ? `<span class="tgn-v50-badge">-${discPct}%</span>` : (prod.section === 'USED' ? `<span class="tgn-v50-badge gold">CPO</span>` : `<span class="tgn-v50-badge">Nowy</span>`)}
             </div>
-          `;
-        }).join('');
+            <div class="tgn-v50-item-kicker">
+              <span>${_v50Esc(prod.brand || 'Pro Shop')}</span>
+              <span>${_v50Esc(prod.loft || '')}</span>
+            </div>
+            <div class="tgn-v50-item-title">${_v50Esc(prod.name)}</div>
+          </div>
+          <div class="tgn-v50-item-foot">
+            <div class="tgn-v50-item-price">
+              <strong>${prod.price} zł</strong>
+              ${prod.oldPrice && prod.oldPrice > prod.price ? `<span>${prod.oldPrice} zł</span>` : ''}
+            </div>
+            <button type="button" class="tgn-v50-action-ic" title="Dodaj do koszyka" onclick="event.stopPropagation(); window.StoreComponent && window.StoreComponent.addItem(${Number(prod.id)}, false);">
+              ${_v50Icons.cartSm}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
 
     // Wątki Forum
     let visiblePosts = [...allPosts];
     if (this.forumTab === 'POPULAR') {
       visiblePosts.sort((a, b) => (b.likes || 0) - (a.likes || 0));
     } else if (this.forumTab === 'MINE') {
-      const mine = visiblePosts.filter(p => String(p.author || '').toLowerCase().includes(String(u.name || '').split(' ')[0].toLowerCase()));
+      const mine = visiblePosts.filter(p => String(p.author || '').toLowerCase().includes(userFirstName.toLowerCase()));
       visiblePosts = mine.length > 0 ? mine : visiblePosts;
     } else if (this.forumTab === 'REPLIES') {
       visiblePosts.sort((a, b) => (b.comments || []).length - (a.comments || []).length);
@@ -1432,7 +1286,7 @@ window.HomeComponent = {
             <div class="tgn-v50-fbody">
               <div class="tgn-v50-ftitle">${_v50Esc(post.title)}</div>
               <div class="tgn-v50-fmeta">
-                <strong>${_v50Esc(cleanCat)}</strong> • ${_v50Esc(post.date || 'Dzisiaj')}
+                <strong>${_v50Esc(cleanCat)}</strong> • ${_v50Esc(post.date || 'Dzisiaj')} • przez ${_v50Esc(post.author || 'Gracz TGN')}
               </div>
             </div>
           </div>
@@ -1452,7 +1306,7 @@ window.HomeComponent = {
     const cleanEvTitle = _v50StripEmoji(nextEvent.title);
     const cleanSecondTitle = _v50StripEmoji(secondEvent.title);
 
-    // Top Użytkownicy
+    // Top Użytkownicy + pozycja gracza (na PC idealnie wyrównuje wysokość ze Sklepem)
     const topUsers = [
       { rank: 1, name: 'GolfMaster', pts: '12 450 pkt', crownColor: '#facc15' },
       { rank: 2, name: 'BirdiePL', pts: '10 780 pkt', crownColor: '#e2e8f0' },
@@ -1468,7 +1322,17 @@ window.HomeComponent = {
         </div>
         <span class="tgn-v50-rank-pts">${item.pts}</span>
       </div>
-    `).join('');
+    `).join('') + `
+      <div class="tgn-v50-rank-row me" onclick="window.app.switchTab('profile')" style="cursor:pointer;">
+        <div class="tgn-v50-rank-left">
+          <span class="tgn-v50-rank-num" style="color:var(--tgn-lime);">#14</span>
+          <span class="tgn-v50-rank-name">${_v50Esc(userFirstName)} (Ty)</span>
+        </div>
+        <span class="tgn-v50-rank-pts">HCP ${_v50Esc(u.hcp || 12.4)}</span>
+      </div>
+    `;
+
+    const isC2cActiveMobile = this.showcaseTab === 'C2C';
 
     setTimeout(() => window.FloatingAiWidget && window.FloatingAiWidget.sync(), 20);
 
@@ -1504,42 +1368,48 @@ window.HomeComponent = {
           ${dockHTML}
         </section>
 
-        <!-- 3. SIATKA BENTO 2×2 (IDEALNIE RÓWNE WIERSZE NA KOMPUTERZE) -->
+        <!-- 3. SIATKA BENTO v51.0 -->
         <div class="tgn-v50-bento">
 
-          <!-- WIERSZ 1, LEWA: WYRÓŻNIONE C2C / PRO SHOP (4 KARTY) -->
-          <section class="tgn-v50-panel tgn-area-showcase">
+          <!-- PANEL A: WYRÓŻNIONE — GIEŁDA C2C (Zawsze widoczny na PC; na mobile widoczny gdy aktywna zakładka C2C) -->
+          <section class="tgn-v50-panel c2c-accent tgn-area-c2c ${isC2cActiveMobile ? '' : 'tgn-v51-mob-hidden'}">
             <div>
               <div class="tgn-v50-panel-head">
                 <h2 class="tgn-v50-panel-title">
-                  <span class="ico ${isC2cMode ? 'gold' : ''}">${isC2cMode ? _v50Icons.trade : _v50Icons.cart}</span>
-                  ${isC2cMode ? 'Wyróżnione <small>— Giełda C2C</small>' : 'Sklep Golfowy <small>— Pro Shop</small>'}
+                  <span class="ico gold">${_v50Icons.trade}</span>
+                  Wyróżnione <small>— Giełda C2C</small>
                 </h2>
-                <button type="button" class="tgn-v50-pill-btn ${isC2cMode ? 'gold' : ''}" onclick="window.app.switchTab('${isC2cMode ? 'marketplace' : 'sklep'}')">
-                  ${isC2cMode ? 'Cała giełda' : 'Zobacz sklep'} ${_v50Icons.arrow}
-                </button>
+                <div class="tgn-v50-head-right">
+                  <button type="button" class="tgn-v50-pill-btn gold tgn-v51-desk-only" onclick="window.HomeFeaturedC2C.openModal('NEW')">
+                    + Wyróżnij
+                  </button>
+                  <button type="button" class="tgn-v50-pill-btn gold" onclick="window.app.switchTab('marketplace')">
+                    Cała giełda ${_v50Icons.arrow}
+                  </button>
+                </div>
               </div>
 
-              <div class="tgn-v50-subbar">
+              <!-- Przełącznik widoczny TYLKO na telefonie -->
+              <div class="tgn-v51-mob-subbar">
                 <div class="tgn-v50-switch">
-                  <button type="button" class="tgn-v50-sw-btn ${isC2cMode ? 'active' : ''}" onclick="window.HomeComponent.setShowcaseTab('C2C')">Wyróżnione C2C</button>
-                  <button type="button" class="tgn-v50-sw-btn ${!isC2cMode ? 'active' : ''}" onclick="window.HomeComponent.setShowcaseTab('SHOP')">Pro Shop</button>
+                  <button type="button" class="tgn-v50-sw-btn active" onclick="window.HomeComponent.setShowcaseTab('C2C')">Wyróżnione C2C</button>
+                  <button type="button" class="tgn-v50-sw-btn" onclick="window.HomeComponent.setShowcaseTab('SHOP')">Pro Shop</button>
                 </div>
-                ${isC2cMode ? `<button type="button" class="tgn-v50-pill-btn gold" onclick="window.HomeFeaturedC2C.openModal('NEW')">+ Wyróżnij</button>` : ''}
+                <button type="button" class="tgn-v50-pill-btn gold" onclick="window.HomeFeaturedC2C.openModal('NEW')">+ Wyróżnij</button>
               </div>
             </div>
 
             <div class="tgn-v50-track-wrap">
-              <div class="tgn-v50-track" id="tgnV50Track">
-                ${showcaseCardsHTML}
+              <div class="tgn-v50-track" id="tgnV51C2cTrack">
+                ${c2cCardsHTML}
               </div>
-              <button type="button" class="tgn-v50-next-btn" aria-label="Przewiń w prawo" onclick="window.HomeComponent.scrollShowcase()">
+              <button type="button" class="tgn-v50-next-btn" aria-label="Przewiń giełdę w prawo" onclick="window.HomeComponent.scrollTrack('tgnV51C2cTrack')">
                 ${_v50Icons.arrow}
               </button>
             </div>
           </section>
 
-          <!-- WIERSZ 1, PRAWA: KALENDARZ 2027 (ROZCIĄGNIĘTY RÓWNO DO WYSOKOŚCI LEWEGO PANELU) -->
+          <!-- PANEL B: KALENDARZ 2027 (WIERSZ 1 PRAWA NA PC) -->
           <section class="tgn-v50-cal-card tgn-area-calendar">
             <div>
               <div class="tgn-v50-panel-head" style="margin-bottom:0.75rem;">
@@ -1581,7 +1451,59 @@ window.HomeComponent = {
             </div>
           </section>
 
-          <!-- WIERSZ 2, LEWA: FORUM GOLFOWE 3D -->
+          <!-- PANEL C: SKLEP GOLFOWY — PRO SHOP (Zawsze widoczny OSOBNO na PC; na mobile gdy wybrano Pro Shop) -->
+          <section class="tgn-v50-panel tgn-area-shop ${isC2cActiveMobile ? 'tgn-v51-mob-hidden' : ''}">
+            <div>
+              <div class="tgn-v50-panel-head">
+                <h2 class="tgn-v50-panel-title">
+                  <span class="ico">${_v50Icons.cart}</span>
+                  Sklep Golfowy <small>— Wybrane produkty</small>
+                </h2>
+                <button type="button" class="tgn-v50-pill-btn" onclick="window.app.switchTab('sklep')">
+                  Zobacz sklep ${_v50Icons.arrow}
+                </button>
+              </div>
+
+              <!-- Przełącznik widoczny TYLKO na telefonie -->
+              <div class="tgn-v51-mob-subbar">
+                <div class="tgn-v50-switch">
+                  <button type="button" class="tgn-v50-sw-btn" onclick="window.HomeComponent.setShowcaseTab('C2C')">Wyróżnione C2C</button>
+                  <button type="button" class="tgn-v50-sw-btn active" onclick="window.HomeComponent.setShowcaseTab('SHOP')">Pro Shop</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tgn-v50-track-wrap">
+              <div class="tgn-v50-track" id="tgnV51ShopTrack">
+                ${shopCardsHTML}
+              </div>
+              <button type="button" class="tgn-v50-next-btn" aria-label="Przewiń sklep w prawo" onclick="window.HomeComponent.scrollTrack('tgnV51ShopTrack')">
+                ${_v50Icons.arrow}
+              </button>
+            </div>
+          </section>
+
+          <!-- PANEL D: TOP UŻYTKOWNICY (WIERSZ 2 PRAWA NA PC) -->
+          <section class="tgn-v50-panel tgn-area-ranking">
+            <div>
+              <div class="tgn-v50-panel-head" style="margin-bottom:0.65rem;">
+                <h2 class="tgn-v50-panel-title">
+                  <span class="ico gold">${_v50Icons.trophy}</span>
+                  Top Użytkownicy
+                </h2>
+              </div>
+
+              <div class="tgn-v50-rank-list">
+                ${leaderboardHTML}
+              </div>
+            </div>
+
+            <button type="button" class="tgn-v50-rank-cta" onclick="window.app.switchTab('forum')">
+              Zobacz ranking ${_v50Icons.arrow}
+            </button>
+          </section>
+
+          <!-- PANEL E: FORUM GOLFOWE (WIERSZ 3 — PEŁNA SZEROKOŚĆ NA PC) -->
           <section class="tgn-v50-panel tgn-v50-forum-panel tgn-area-forum">
             <div>
               <div class="tgn-v50-panel-head" style="margin-bottom:0.55rem;">
@@ -1605,26 +1527,6 @@ window.HomeComponent = {
                 ${forumRowsHTML}
               </div>
             </div>
-          </section>
-
-          <!-- WIERSZ 2, PRAWA: TOP UŻYTKOWNICY 3D (RÓWNO Z FORUM) -->
-          <section class="tgn-v50-panel tgn-area-ranking">
-            <div>
-              <div class="tgn-v50-panel-head" style="margin-bottom:0.65rem;">
-                <h2 class="tgn-v50-panel-title">
-                  <span class="ico gold">${_v50Icons.trophy}</span>
-                  Top Użytkownicy
-                </h2>
-              </div>
-
-              <div class="tgn-v50-rank-list">
-                ${leaderboardHTML}
-              </div>
-            </div>
-
-            <button type="button" class="tgn-v50-rank-cta" onclick="window.app.switchTab('forum')">
-              Zobacz ranking ${_v50Icons.arrow}
-            </button>
           </section>
 
         </div>
