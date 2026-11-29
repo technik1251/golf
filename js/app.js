@@ -1,8 +1,576 @@
 /* =========================================================================
-   GŁÓWNY KONTROLER APLIKACJI TGN v43.0 (js/app.js)
-   - Bezpieczny router z obsługą błędów i auto-loaderem js/home.js
-   - Synchronizacja Torby 3D, Koszyka i Forum z localStorage
+   GŁÓWNY KONTROLER APLIKACJI TGN v52.0 (js/app.js)
+   - Nowy pasek nawigacji 3D (szmaragdowe szkło, logo z golfistą, wyszukiwarka live,
+     powiadomienia, awatar z menu konta, rozwijane "Więcej")
+   - Koszyk widoczny wyłącznie w zakładce Sklep
+   - Bezpieczny router, autoryzacja, localStorage i Panel Administratora CMS
    ========================================================================= */
+
+(function injectHeader3DStyles() {
+  const old = document.getElementById('tgnHeader3DStyles');
+  if (old) old.remove();
+
+  const style = document.createElement('style');
+  style.id = 'tgnHeader3DStyles';
+  style.textContent = `
+    /* GŁÓWNY PASEK NAWIGACJI 3D */
+    #tgnMainHeader.tgn-hdr-3d {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 8400 !important;
+      width: 100% !important;
+      padding: 0 !important;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(126, 242, 73, 0.18), transparent 42%),
+        linear-gradient(180deg, rgba(16, 36, 26, 0.96) 0%, rgba(7, 17, 13, 0.98) 100%) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      border-bottom: 1px solid rgba(126, 242, 73, 0.28) !important;
+      box-shadow:
+        0 14px 36px -6px rgba(0, 0, 0, 0.85),
+        0 3px 0 rgba(3, 10, 7, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+
+    .tgn-hdr-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      min-height: 62px;
+      box-sizing: border-box;
+    }
+
+    /* 1. LOGO 3D */
+    .tgn-hdr-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.62rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+      transition: transform 0.18s ease;
+    }
+    .tgn-hdr-logo:hover { transform: translateY(-1px); }
+    .tgn-hdr-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(163, 255, 110, 0.34), rgba(10, 34, 20, 0.96));
+      border: 1.5px solid rgba(126, 242, 73, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.65),
+        0 0 16px rgba(126, 242, 73, 0.28),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+    .tgn-hdr-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .tgn-hdr-brand strong {
+      font-size: 1.28rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+    }
+    .tgn-hdr-brand span {
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      color: #a3ff6e;
+      margin-top: 2px;
+      text-shadow: 0 0 10px rgba(126, 242, 73, 0.45);
+    }
+
+    /* 2. NAWIGACJA ŚRODKOWA (1 LINIA NA PC) */
+    #mainNav.tgn-hdr-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      overflow: visible !important;
+      flex: 1;
+      justify-content: center;
+      min-width: 0;
+    }
+    #mainNav.tgn-hdr-nav .tgn-nav-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      color: #cbd5e1 !important;
+      padding: 0.48rem 0.68rem !important;
+      border-radius: 10px !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.18s, background 0.18s, border-color 0.18s, transform 0.16s !important;
+      box-shadow: none !important;
+    }
+    #mainNav.tgn-hdr-nav .tgn-nav-btn svg {
+      color: #94a3b8;
+      flex-shrink: 0;
+      transition: color 0.18s, filter 0.18s;
+    }
+    #mainNav.tgn-hdr-nav .tgn-nav-btn:hover {
+      color: #ffffff !important;
+      background: linear-gradient(180deg, rgba(126, 242, 73, 0.14), rgba(126, 242, 73, 0.04)) !important;
+      border-color: rgba(126, 242, 73, 0.25) !important;
+      transform: translateY(-1px);
+    }
+    #mainNav.tgn-hdr-nav .tgn-nav-btn:hover svg {
+      color: #7ef249;
+    }
+
+    /* Aktywna zakładka ze świecącym neonowym podkreśleniem 3D */
+    #mainNav.tgn-hdr-nav .tgn-nav-btn.active,
+    #mainNav.tgn-hdr-nav .tgn-more-trigger.has-active {
+      color: #a3ff6e !important;
+      background: linear-gradient(180deg, rgba(126, 242, 73, 0.18), rgba(126, 242, 73, 0.05)) !important;
+      border-color: rgba(126, 242, 73, 0.36) !important;
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    }
+    #mainNav.tgn-hdr-nav .tgn-nav-btn.active svg,
+    #mainNav.tgn-hdr-nav .tgn-more-trigger.has-active svg {
+      color: #7ef249;
+      filter: drop-shadow(0 0 6px rgba(126, 242, 73, 0.7));
+    }
+    #mainNav.tgn-hdr-nav .tgn-nav-btn.active::after,
+    #mainNav.tgn-hdr-nav .tgn-more-trigger.has-active::after {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: -8px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4ade80, #a3ff6e, #4ade80);
+      box-shadow: 0 0 14px rgba(126, 242, 73, 0.95);
+    }
+
+    .tgn-mob-only-tab { display: none !important; }
+    .tgn-nav-more-wrap { position: relative; }
+
+    /* 3. PRAWA STRONA PASKA: WYSZUKIWARKA + KOSZYK (W SKLEPIE) + DZWONEK + PROFIL */
+    .tgn-hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+    .tgn-hdr-guest-tag {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 700;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Wklęsła wyszukiwarka 3D */
+    .tgn-hdr-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .tgn-hdr-search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      width: 210px;
+      background: rgba(4, 12, 8, 0.85);
+      border: 1px solid rgba(126, 242, 73, 0.24);
+      border-radius: 999px;
+      padding: 0.26rem 0.35rem 0.26rem 0.85rem;
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.78),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: width 0.22s ease, border-color 0.2s, box-shadow 0.2s;
+    }
+    .tgn-hdr-search-box:focus-within {
+      width: 255px;
+      border-color: rgba(126, 242, 73, 0.72);
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.78),
+        0 0 16px rgba(126, 242, 73, 0.25);
+    }
+    .tgn-hdr-search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-size: 0.75rem;
+      outline: none;
+      min-width: 0;
+    }
+    .tgn-hdr-search-box input::placeholder { color: #64748b; }
+    .tgn-hdr-search-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.18s;
+    }
+    .tgn-hdr-search-btn:hover { color: #7ef249; }
+
+    /* Okrągłe przyciski 3D (Dzwonek, Lupa mobile) */
+    .tgn-hdr-icon-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(24, 52, 38, 0.9), rgba(8, 20, 14, 0.96));
+      border: 1px solid rgba(126, 242, 73, 0.3);
+      border-top-color: rgba(190, 255, 165, 0.45);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.24);
+      transition: transform 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tgn-hdr-icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: #7ef249;
+      color: #a3ff6e;
+    }
+    .tgn-hdr-mob-search-btn { display: none; }
+
+    .tgn-notif-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f87171, #dc2626);
+      color: #ffffff;
+      font-size: 0.6rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #091811;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.65);
+    }
+
+    /* Koszyk w nagłówku (widoczny TYLKO w zakładce Sklep) */
+    .tgn-hdr-cart-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, rgba(96, 74, 16, 0.85), rgba(44, 32, 6, 0.95));
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      color: #fde047;
+      border-radius: 999px;
+      padding: 0.34rem 0.72rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.26);
+      transition: transform 0.16s;
+    }
+    .tgn-hdr-cart-pill:hover { transform: translateY(-1px); }
+
+    /* Awatar profilu 3D */
+    .tgn-hdr-profile-wrap,
+    .tgn-hdr-notif-wrap {
+      position: relative;
+    }
+    .tgn-hdr-avatar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(180deg, rgba(24, 52, 38, 0.9), rgba(8, 20, 14, 0.96));
+      border: 1px solid rgba(126, 242, 73, 0.38);
+      border-top-color: rgba(190, 255, 165, 0.52);
+      border-radius: 999px;
+      padding: 3px 8px 3px 3px;
+      cursor: pointer;
+      color: #cbd5e1;
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.26);
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .tgn-hdr-avatar-btn:hover {
+      transform: translateY(-1px);
+      border-color: #7ef249;
+    }
+    .tgn-hdr-avatar-ring {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid #7ef249;
+      background: #142c20;
+      flex-shrink: 0;
+    }
+    .tgn-hdr-avatar-ring.is-admin { border-color: #facc15; }
+    .tgn-hdr-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tgn-hdr-online-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #7ef249;
+      border: 1.5px solid #091811;
+    }
+
+    /* SZKLANE MENU ROZWIJANE 3D (Więcej / Powiadomienia / Profil / Wyniki wyszukiwania) */
+    .tgn-hdr-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 230px;
+      background: linear-gradient(168deg, rgba(17, 38, 28, 0.98), rgba(6, 15, 11, 0.99));
+      border: 1px solid rgba(126, 242, 73, 0.36);
+      border-top-color: rgba(190, 255, 165, 0.5);
+      border-radius: 16px;
+      padding: 0.45rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.22rem;
+      z-index: 9200;
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.9),
+        0 4px 0 rgba(3, 10, 7, 0.98),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .tgn-hdr-dropdown.open { display: flex; }
+
+    .tgn-dd-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #e2e8f0;
+      padding: 0.52rem 0.7rem;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.16s;
+    }
+    .tgn-dd-item svg { color: #7ef249; flex-shrink: 0; }
+    .tgn-dd-item:hover {
+      background: rgba(126, 242, 73, 0.13);
+      border-color: rgba(126, 242, 73, 0.3);
+      color: #ffffff;
+    }
+    .tgn-dd-item.active {
+      background: rgba(126, 242, 73, 0.18);
+      color: #a3ff6e;
+    }
+    .tgn-dd-item.tgn-dd-admin { color: #fde047; }
+    .tgn-dd-item.tgn-dd-admin svg { color: #facc15; }
+    .tgn-dd-item.danger { color: #fca5a5; }
+    .tgn-dd-item.danger svg { color: #f87171; }
+    .tgn-dd-item.danger:hover { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); }
+
+    .tgn-dd-head {
+      padding: 0.5rem 0.65rem 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.2rem;
+    }
+    .tgn-dd-sep {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 0.25rem 0.35rem;
+    }
+
+    /* Powiadomienia */
+    .tgn-notif-row {
+      padding: 0.5rem 0.6rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .tgn-notif-row:hover {
+      background: rgba(126, 242, 73, 0.1);
+      border-color: rgba(126, 242, 73, 0.3);
+    }
+    .tgn-notif-row strong { display: block; font-size: 0.73rem; color: #f8fafc; margin-bottom: 2px; }
+    .tgn-notif-row span { display: block; font-size: 0.65rem; color: #94a3b8; line-height: 1.3; }
+
+    /* Live wyniki wyszukiwania */
+    .tgn-search-results {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 310px;
+      max-height: 330px;
+      overflow-y: auto;
+      background: linear-gradient(168deg, rgba(17, 38, 28, 0.98), rgba(6, 15, 11, 0.99));
+      border: 1px solid rgba(126, 242, 73, 0.4);
+      border-radius: 16px;
+      padding: 0.45rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      z-index: 9300;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.92);
+    }
+    .tgn-sres-row {
+      padding: 0.48rem 0.6rem;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.15s;
+    }
+    .tgn-sres-row:hover { background: rgba(126, 242, 73, 0.14); }
+    .tgn-sres-tag {
+      font-size: 0.56rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(126, 242, 73, 0.16);
+      color: #a3ff6e;
+      flex-shrink: 0;
+    }
+    .tgn-sres-tag.gold { background: rgba(250, 204, 21, 0.18); color: #fde047; }
+    .tgn-sres-tag.blue { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+    /* Rozwijana wyszukiwarka mobilna */
+    .tgn-mob-search-bar {
+      padding: 0 0.75rem 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 0.55rem;
+    }
+    .tgn-search-results-mob {
+      margin-top: 0.45rem;
+      background: rgba(4, 12, 8, 0.94);
+      border: 1px solid rgba(126, 242, 73, 0.28);
+      border-radius: 12px;
+      padding: 0.35rem;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    /* COMPACT DESKTOP (920px – 1180px, w tym tryb "Wersja na komputer" 980px) */
+    @media (max-width: 1180px) and (min-width: 920px) {
+      .tgn-hdr-inner { padding: 0.48rem 0.8rem; gap: 0.55rem; }
+      .tgn-hdr-emblem { width: 34px; height: 34px; }
+      .tgn-hdr-brand strong { font-size: 1.1rem; }
+      .tgn-hdr-brand span { font-size: 0.5rem; letter-spacing: 1.2px; }
+      #mainNav.tgn-hdr-nav { gap: 0.12rem; }
+      #mainNav.tgn-hdr-nav .tgn-nav-btn { padding: 0.42rem 0.46rem !important; font-size: 0.72rem !important; gap: 0.3rem; }
+      #mainNav.tgn-hdr-nav .tgn-nav-btn svg { width: 13px; height: 13px; }
+      .tgn-hdr-search-box { width: 150px; padding-left: 0.65rem; }
+      .tgn-hdr-search-box:focus-within { width: 185px; }
+      .tgn-hdr-search-box input { font-size: 0.7rem; }
+    }
+
+    /* TABLET & TELEFON (<= 919px) — 2 ZWARTE WIERSZE BEZ UCINANIA DROPDOWNÓW */
+    @media (max-width: 919px) {
+      .tgn-hdr-inner {
+        flex-wrap: wrap;
+        padding: 0.5rem 0.75rem 0.45rem;
+        gap: 0.45rem;
+        min-height: auto;
+      }
+      .tgn-hdr-logo { order: 1; }
+      .tgn-hdr-right { order: 2; gap: 0.42rem; }
+      .tgn-hdr-search-wrap { display: none !important; }
+      .tgn-hdr-mob-search-btn { display: inline-flex; }
+
+      .tgn-hdr-emblem { width: 34px; height: 34px; }
+      .tgn-hdr-emblem svg { width: 20px; height: 20px; }
+      .tgn-hdr-brand strong { font-size: 1.12rem; }
+      .tgn-hdr-brand span { font-size: 0.5rem; letter-spacing: 1.3px; }
+      .tgn-hdr-icon-btn { width: 34px; height: 34px; }
+      .tgn-hdr-avatar-ring { width: 28px; height: 28px; }
+
+      /* Dolny wiersz nawigacji mobilnej: płynny poziomy pasek pigułek 3D */
+      #mainNav.tgn-hdr-nav {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 0.35rem;
+        padding: 0.32rem 0 0.1rem !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+      }
+      #mainNav.tgn-hdr-nav::-webkit-scrollbar { display: none; }
+      #mainNav.tgn-hdr-nav .tgn-nav-btn {
+        padding: 0.36rem 0.68rem !important;
+        font-size: 0.72rem !important;
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      }
+      #mainNav.tgn-hdr-nav .tgn-nav-btn.active {
+        background: linear-gradient(180deg, #9eff69, #4dd42f) !important;
+        color: #041d0a !important;
+        border-color: rgba(217, 255, 194, 0.7) !important;
+        box-shadow: 0 4px 12px rgba(126, 242, 73, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.65) !important;
+      }
+      #mainNav.tgn-hdr-nav .tgn-nav-btn.active svg { color: #041d0a; filter: none; }
+      #mainNav.tgn-hdr-nav .tgn-nav-btn.active::after { display: none; }
+
+      .tgn-nav-more-wrap { display: none !important; }
+      .tgn-mob-only-tab { display: inline-flex !important; }
+      .tgn-mob-admin-tab {
+        color: #fde047 !important;
+        border-color: rgba(250, 204, 21, 0.45) !important;
+        background: rgba(250, 204, 21, 0.12) !important;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+})();
 
 window.DefaultUser = window.DefaultUser || {
   name: "Marek Kowalski",
@@ -105,6 +673,165 @@ window.saveForumToDB = function() {
   try {
     localStorage.setItem('tgn_forum_posts_db', JSON.stringify(window.AppData.forumPosts || []));
   } catch (e) {}
+};
+
+// =========================================================================
+// KONTROLER GÓRNEGO PASKA 3D (DROPDOWNY, POWIADOMIENIA, WYSZUKIWARKA LIVE)
+// =========================================================================
+window.HeaderUI = {
+  unreadCount: 3,
+  notifications: [
+    { id: 1, title: 'Nowa oferta na Giełdzie C2C', desc: 'Scotty Cameron Phantom X 5.5 w Szczecinie (1550 zł)', tab: 'marketplace' },
+    { id: 2, title: 'Kalendarz Turniejów 2027', desc: 'Zostało 8 wolnych miejsc na Finał Zimowej Ligi TGN', tab: 'wydarzenia' },
+    { id: 3, title: 'Nowa odpowiedź na Forum', desc: 'Tomek_PGA odpowiedział w wątku o driverach 10K MOI', tab: 'forum' }
+  ],
+
+  closeAll: function() {
+    ['tgnMoreDropdown', 'tgnNotifDropdown', 'tgnProfileDropdown'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
+    ['tgnDeskSearchRes', 'tgnMobSearchRes'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+  },
+
+  toggleMenu: function(type) {
+    const map = { more: 'tgnMoreDropdown', notif: 'tgnNotifDropdown', profile: 'tgnProfileDropdown' };
+    const targetId = map[type];
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    const wasOpen = target.classList.contains('open');
+    this.closeAll();
+    if (!wasOpen) target.classList.add('open');
+  },
+
+  toggleMobileSearch: function() {
+    const bar = document.getElementById('tgnMobSearchBar');
+    if (!bar) return;
+    const isHidden = bar.style.display === 'none' || !bar.style.display;
+    this.closeAll();
+    bar.style.display = isHidden ? 'block' : 'none';
+    if (isHidden) {
+      const inp = document.getElementById('tgnMobSearchInput');
+      if (inp) setTimeout(() => inp.focus(), 40);
+    }
+  },
+
+  goTab: function(tabName) {
+    this.closeAll();
+    const mobBar = document.getElementById('tgnMobSearchBar');
+    if (mobBar) mobBar.style.display = 'none';
+    if (window.app) window.app.switchTab(tabName);
+  },
+
+  openNotification: function(tabName) {
+    if (this.unreadCount > 0) this.unreadCount -= 1;
+    this.closeAll();
+    if (window.auth) window.auth.updateHeaderBar();
+    if (window.app) window.app.switchTab(tabName);
+  },
+
+  markAllRead: function() {
+    this.unreadCount = 0;
+    this.closeAll();
+    if (window.auth) window.auth.updateHeaderBar();
+    if (window.app) window.app.showToast('Oznaczono wszystkie powiadomienia jako przeczytane.');
+  },
+
+  onSearchInput: function(rawVal, resId) {
+    const box = document.getElementById(resId);
+    if (!box) return;
+    const q = String(rawVal || '').trim().toLowerCase();
+    if (q.length < 2) {
+      box.style.display = 'none';
+      return;
+    }
+
+    window.ensureAllPortalDataReady();
+    const matches = [];
+
+    // 1. Produkty ze Sklepu
+    (window.AppData.storeProducts || []).forEach(p => {
+      if ((p.name + ' ' + p.brand).toLowerCase().includes(q)) {
+        matches.push({
+          title: p.name,
+          meta: `${p.price} zł`,
+          tag: 'Sklep',
+          tagClass: '',
+          action: `window.HeaderUI.openProduct(${Number(p.id)})`
+        });
+      }
+    });
+
+    // 2. Wyróżnione ogłoszenia C2C
+    const c2cAds = (window.HomeFeaturedC2C && window.HomeFeaturedC2C.getAds) ? window.HomeFeaturedC2C.getAds() : [];
+    c2cAds.forEach(a => {
+      if ((a.title + ' ' + a.city).toLowerCase().includes(q)) {
+        matches.push({
+          title: a.title,
+          meta: `${a.price} zł • ${a.city}`,
+          tag: 'Giełda',
+          tagClass: 'gold',
+          action: `window.HeaderUI.goTab('marketplace')`
+        });
+      }
+    });
+
+    // 3. Tematy z Forum
+    (window.AppData.forumPosts || []).forEach(f => {
+      if ((f.title + ' ' + f.category).toLowerCase().includes(q)) {
+        matches.push({
+          title: f.title,
+          meta: f.date || 'Forum',
+          tag: 'Forum',
+          tagClass: 'blue',
+          action: `window.HeaderUI.goTab('forum')`
+        });
+      }
+    });
+
+    if (matches.length === 0) {
+      box.innerHTML = `<div style="padding:0.65rem; font-size:0.74rem; color:#94a3b8; text-align:center;">Brak wyników dla „${q}”. Naciśnij Enter, aby szukać w Sklepie.</div>`;
+    } else {
+      box.innerHTML = matches.slice(0, 6).map(m => `
+        <div class="tgn-sres-row" onclick="${m.action}">
+          <div style="min-width:0;">
+            <strong style="display:block; font-size:0.74rem; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${m.title}</strong>
+            <span style="font-size:0.63rem; color:#94a3b8;">${m.meta}</span>
+          </div>
+          <span class="tgn-sres-tag ${m.tagClass}">${m.tag}</span>
+        </div>
+      `).join('');
+    }
+    box.style.display = 'flex';
+  },
+
+  openProduct: function(prodId) {
+    this.closeAll();
+    const mobBar = document.getElementById('tgnMobSearchBar');
+    if (mobBar) mobBar.style.display = 'none';
+    if (typeof StoreComponent !== 'undefined' && StoreComponent.openProductPage) {
+      StoreComponent.openProductPage(prodId);
+    } else if (window.app) {
+      window.app.switchTab('sklep');
+    }
+  },
+
+  submitSearch: function(rawVal) {
+    const q = String(rawVal || '').trim();
+    this.closeAll();
+    const mobBar = document.getElementById('tgnMobSearchBar');
+    if (mobBar) mobBar.style.display = 'none';
+    window.ensureAllPortalDataReady();
+    if (window.AppData.storeState) {
+      window.AppData.storeState.search = q;
+      window.AppData.storeState.category = 'ALL';
+      window.AppData.storeState.selectedProductId = null;
+    }
+    if (window.app) window.app.switchTab('sklep');
+  }
 };
 
 // Panel Administratora (CMS)
@@ -247,6 +974,7 @@ window.auth = {
     if (!window.AppData.user) window.AppData.user = { ...window.DefaultUser };
     window.AppData.user.role = window.AppData.user.role === 'ADMIN' ? 'CLIENT' : 'ADMIN';
     try { localStorage.setItem('tgn_user', JSON.stringify(window.AppData.user)); } catch (e) {}
+    window.HeaderUI.closeAll();
     window.auth.updateHeaderBar();
 
     if (window.AppData.user.role === 'ADMIN') {
@@ -288,33 +1016,122 @@ window.auth = {
 
   updateHeaderBar: function() {
     window.ensureAllPortalDataReady();
+    const u = window.AppData.user || window.DefaultUser;
     const cartCount = (window.AppData.cart || []).reduce((s, i) => s + (i.qty || 1), 0);
-    const isAdmin = window.AppData.user && window.AppData.user.role === 'ADMIN';
-    const adminNavBtn = document.getElementById('navAdminBtn');
-    if (adminNavBtn) adminNavBtn.style.display = isAdmin ? 'inline-block' : 'none';
+    const isAdmin = u.role === 'ADMIN';
 
-    const userFirstName = (window.AppData.user && window.AppData.user.name) ? String(window.AppData.user.name).split(' ')[0] : 'Marek';
+    const adminNavBtn = document.getElementById('navAdminBtn');
+    if (adminNavBtn) adminNavBtn.style.display = isAdmin ? 'flex' : 'none';
+    const adminNavMob = document.getElementById('navAdminBtnMobile');
+    if (adminNavMob) adminNavMob.style.display = isAdmin ? 'inline-flex' : 'none';
+
     const headerInfo = document.getElementById('headerRightInfo');
     if (headerInfo) {
+      const notifCount = window.HeaderUI ? window.HeaderUI.unreadCount : 0;
+      const notifRows = (window.HeaderUI ? window.HeaderUI.notifications : []).map(n => `
+        <div class="tgn-notif-row" onclick="window.HeaderUI.openNotification('${n.tab}')">
+          <strong>${n.title}</strong>
+          <span>${n.desc}</span>
+        </div>
+      `).join('');
+
       headerInfo.innerHTML = `
-        <button type="button" class="btn-mini-tool" style="border-color:${isAdmin ? 'var(--gold)' : 'rgba(255,255,255,0.2)'}; color:${isAdmin ? 'var(--gold)' : 'var(--text-muted)'}; font-weight:800;" onclick="window.auth.toggleAdminRoleQuick()">
-          ${isAdmin ? 'Tryb: ADMIN' : 'Widok: KLIENT'}
+        <!-- Wyszukiwarka 3D (Desktop) -->
+        <div class="tgn-hdr-search-wrap" onclick="event.stopPropagation()">
+          <div class="tgn-hdr-search-box">
+            <input type="text" id="tgnDeskSearchInput" placeholder="Szukaj w portalu..." oninput="window.HeaderUI.onSearchInput(this.value, 'tgnDeskSearchRes')" onkeypress="if(event.key==='Enter'){ window.HeaderUI.submitSearch(this.value); }">
+            <button type="button" class="tgn-hdr-search-btn" title="Szukaj" onclick="window.HeaderUI.submitSearch(document.getElementById('tgnDeskSearchInput').value)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+          </div>
+          <div id="tgnDeskSearchRes" class="tgn-search-results"></div>
+        </div>
+
+        <!-- Lupa mobilna -->
+        <button type="button" class="tgn-hdr-icon-btn tgn-hdr-mob-search-btn" title="Szukaj" onclick="event.stopPropagation(); window.HeaderUI.toggleMobileSearch()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
-        <span style="font-size: 0.76rem; color: var(--gold); font-weight:800; cursor:pointer; background:rgba(250,204,21,0.14); padding:4px 10px; border-radius:6px; border:1px solid rgba(250,204,21,0.45);" onclick="window.StoreComponent && window.StoreComponent.openCartDrawer()">
-          Koszyk (${cartCount})
-        </span>
-        <span style="font-size: 0.72rem; color: var(--accent); font-weight:700;">● ${userFirstName}</span>
-        <button type="button" class="btn-logout" onclick="window.auth.logout()">Wyloguj</button>
+
+        <!-- Koszyk (widoczny wyłącznie w zakładce Sklep) -->
+        <button type="button" id="tgnHeaderCartBtn" class="tgn-hdr-cart-pill" onclick="window.StoreComponent && window.StoreComponent.openCartDrawer()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span>Koszyk (${cartCount})</span>
+        </button>
+
+        <!-- Dzwonek Powiadomień 3D -->
+        <div class="tgn-hdr-notif-wrap" onclick="event.stopPropagation()">
+          <button type="button" class="tgn-hdr-icon-btn" title="Powiadomienia" onclick="window.HeaderUI.toggleMenu('notif')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            ${notifCount > 0 ? `<span class="tgn-notif-badge">${notifCount}</span>` : ''}
+          </button>
+          <div id="tgnNotifDropdown" class="tgn-hdr-dropdown" style="min-width:270px;">
+            <div class="tgn-dd-head" style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:0.78rem; color:#fff;">Powiadomienia</strong>
+              ${notifCount > 0 ? `<button type="button" style="background:none; border:none; color:#7ef249; font-size:0.65rem; font-weight:800; cursor:pointer;" onclick="window.HeaderUI.markAllRead()">Oznacz przeczytane</button>` : `<span style="font-size:0.64rem; color:#64748b;">Wszystko przeczytane</span>`}
+            </div>
+            ${notifRows}
+          </div>
+        </div>
+
+        <!-- Awatar Użytkownika + Menu Konta 3D -->
+        <div class="tgn-hdr-profile-wrap" onclick="event.stopPropagation()">
+          <button type="button" class="tgn-hdr-avatar-btn" title="Konto i ustawienia" onclick="window.HeaderUI.toggleMenu('profile')">
+            <span class="tgn-hdr-avatar-ring ${isAdmin ? 'is-admin' : ''}">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=90&q=80" alt="Profil">
+              <span class="tgn-hdr-online-dot"></span>
+            </span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+
+          <div id="tgnProfileDropdown" class="tgn-hdr-dropdown">
+            <div class="tgn-dd-head">
+              <strong style="display:block; font-size:0.82rem; color:#ffffff;">${u.name || 'Golfista'}</strong>
+              <span style="display:block; font-size:0.66rem; color:#94a3b8; margin-top:2px;">
+                HCP ${u.hcp || 12.4} • <strong style="color:${isAdmin ? '#facc15' : '#7ef249'};">${isAdmin ? 'Tryb: ADMIN' : 'Widok: KLIENT'}</strong>
+              </span>
+            </div>
+
+            <button type="button" class="tgn-dd-item" onclick="window.HeaderUI.goTab('profile')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Moje Konto & Torba 3D</span>
+            </button>
+
+            <button type="button" class="tgn-dd-item" onclick="window.auth.toggleAdminRoleQuick()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>${isAdmin ? 'Przełącz na widok KLIENTA' : 'Przełącz na tryb ADMINA'}</span>
+            </button>
+
+            ${isAdmin ? `
+              <button type="button" class="tgn-dd-item tgn-dd-admin" onclick="window.HeaderUI.goTab('admin')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                <span>Otwórz Panel CMS</span>
+              </button>
+            ` : ''}
+
+            <div class="tgn-dd-sep"></div>
+
+            <button type="button" class="tgn-dd-item danger" onclick="window.auth.logout()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+              <span>Wyloguj się</span>
+            </button>
+          </div>
+        </div>
       `;
     }
 
     if (typeof window.StoreComponent !== 'undefined' && window.StoreComponent.syncGlobalCartDrawer) {
       try { window.StoreComponent.syncGlobalCartDrawer(); } catch (e) {}
     }
+    if (window.app && typeof window.app.syncCartVisibility === 'function') {
+      window.app.syncCartVisibility();
+    }
   },
 
   logout: function() {
     try { localStorage.removeItem('tgn_user'); } catch (e) {}
+    window.HeaderUI.closeAll();
+    const mobBar = document.getElementById('tgnMobSearchBar');
+    if (mobBar) mobBar.style.display = 'none';
     document.getElementById('authScreen').style.display = 'flex';
     document.getElementById('mainNav').style.display = 'none';
     document.getElementById('appContainer').style.display = 'none';
@@ -327,7 +1144,7 @@ window.auth = {
     const fab = document.getElementById('tgnFloatingCartBtn');
     if (fab) fab.style.display = 'none';
     if (window.FloatingAiWidget) window.FloatingAiWidget.sync();
-    document.getElementById('headerRightInfo').innerHTML = `<span style="font-size: 0.7rem; color: var(--text-muted);">Sklep Pro Shop & Społeczność</span>`;
+    document.getElementById('headerRightInfo').innerHTML = `<span class="tgn-hdr-guest-tag">Pro Shop & Społeczność</span>`;
     window.app.showToast('Wylogowano z portalu TGN');
   }
 };
@@ -335,16 +1152,23 @@ window.auth = {
 // Główny router i akcje aplikacji (window.app)
 window.app = {
   previewTimer: null,
+  currentTab: 'home',
+
+  syncCartVisibility: function() {
+    const navEl = document.getElementById('mainNav');
+    const isLoggedIn = navEl && navEl.style.display !== 'none';
+    const showCart = isLoggedIn && this.currentTab === 'sklep';
+
+    const fab = document.getElementById('tgnFloatingCartBtn');
+    if (fab) fab.style.display = showCart ? 'flex' : 'none';
+
+    const hdrCart = document.getElementById('tgnHeaderCartBtn');
+    if (hdrCart) hdrCart.style.display = showCart ? 'inline-flex' : 'none';
+  },
 
   quickSearchFromHome: function() {
     const q = document.getElementById('homeQuickSearch')?.value.trim() || '';
-    window.ensureAllPortalDataReady();
-    if (window.AppData.storeState) {
-      window.AppData.storeState.search = q;
-      window.AppData.storeState.category = 'ALL';
-      window.AppData.storeState.selectedProductId = null;
-    }
-    window.app.switchTab('sklep');
+    window.HeaderUI.submitSearch(q);
   },
 
   ensureHomeLoaded: function(callback) {
@@ -362,18 +1186,21 @@ window.app = {
         callback();
       } else {
         const c = document.getElementById('appContainer');
-        if (c) c.innerHTML = '<div class="panel-3d" style="padding:1.2rem; color:#fca5a5;">Plik js/home.js został pobrany, ale nie uruchomił HomeComponent (sprawdź składnię pliku).</div>';
+        if (c) c.innerHTML = '<div class="panel-3d" style="padding:1.2rem; color:#fca5a5;">Plik js/home.js został pobrany, ale nie uruchomił HomeComponent.</div>';
       }
     };
     s.onerror = () => {
       const c = document.getElementById('appContainer');
-      if (c) c.innerHTML = '<div class="panel-3d" style="padding:1.2rem; color:#fca5a5;">Nie znaleziono pliku ./js/home.js (sprawdź wielkość liter w nazwie pliku na GitHubie).</div>';
+      if (c) c.innerHTML = '<div class="panel-3d" style="padding:1.2rem; color:#fca5a5;">Nie znaleziono pliku ./js/home.js.</div>';
     };
     document.head.appendChild(s);
   },
 
   switchTab: function(tabName) {
     window.ensureAllPortalDataReady();
+    this.currentTab = tabName;
+    if (window.HeaderUI) window.HeaderUI.closeAll();
+
     const container = document.getElementById('appContainer');
     if (!container) return;
 
@@ -414,18 +1241,23 @@ window.app = {
         <div class="panel-3d" style="padding:1.3rem; max-width:640px; margin:1rem auto; border-color:#f87171 !important;">
           <strong style="color:#fca5a5; display:block; margin-bottom:0.4rem;">Wystąpił błąd podczas wyświetlania zakładki (${tabName})</strong>
           <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:0.8rem;">Szczegóły: ${err.message}</p>
-          <button type="button" class="btn-mini-tool" style="border-color:var(--accent); color:var(--accent);" onclick="localStorage.removeItem('tgn_home_featured_c2c_v41'); location.reload();">
+          <button type="button" class="btn-mini-tool" style="border-color:var(--accent); color:var(--accent);" onclick="location.reload();">
             Odśwież stronę
           </button>
         </div>
       `;
     } finally {
-      document.querySelectorAll('#mainNav button').forEach(btn => {
+      document.querySelectorAll('#mainNav [data-tab]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
       });
+      const moreTrigger = document.getElementById('tgnMoreToggleBtn');
+      if (moreTrigger) {
+        moreTrigger.classList.toggle('has-active', ['pola', 'cpo', 'chat', 'admin'].includes(tabName));
+      }
       if (typeof StoreComponent !== 'undefined' && StoreComponent.syncGlobalCartDrawer) {
         try { StoreComponent.syncGlobalCartDrawer(); } catch (e) {}
       }
+      window.app.syncCartVisibility();
       if (window.FloatingAiWidget && typeof window.FloatingAiWidget.sync === 'function') {
         try { window.FloatingAiWidget.sync(); } catch (e) {}
       }
@@ -745,10 +1577,25 @@ var auth = window.auth;
 var app = window.app;
 var AdminDashboardComponent = window.AdminDashboardComponent;
 
+// Zabezpieczenie synchronizacji koszyka (tylko w zakładce Sklep)
+(function patchCartSyncForHeader3D() {
+  if (window.StoreComponent && typeof window.StoreComponent.syncGlobalCartDrawer === 'function') {
+    const _origSync = window.StoreComponent.syncGlobalCartDrawer;
+    window.StoreComponent.syncGlobalCartDrawer = function() {
+      _origSync();
+      if (window.app && window.app.syncCartVisibility) window.app.syncCartVisibility();
+    };
+  }
+})();
+
+document.addEventListener('click', () => {
+  if (window.HeaderUI) window.HeaderUI.closeAll();
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   window.ensureAllPortalDataReady();
 
-  document.querySelectorAll('#mainNav button').forEach(btn => {
+  document.querySelectorAll('#mainNav [data-tab]').forEach(btn => {
     btn.addEventListener('click', () => window.app.switchTab(btn.dataset.tab));
   });
 
@@ -776,51 +1623,3 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
-/* =========================================================================
-   KOSZYK WIDOCZNY WYŁĄCZNIE W ZAKŁADCE SKLEP v45.1
-   ========================================================================= */
-(function restrictCartToStoreOnly() {
-  const isStoreActive = () => {
-    const navEl = document.getElementById('mainNav');
-    if (!navEl || navEl.style.display === 'none') return false;
-    const activeBtn = navEl.querySelector('button.active');
-    return !!(activeBtn && activeBtn.dataset.tab === 'sklep');
-  };
-
-  const syncCartVisibility = () => {
-    const showCart = isStoreActive();
-    const fab = document.getElementById('tgnFloatingCartBtn');
-    if (fab) fab.style.display = showCart ? 'flex' : 'none';
-
-    const headerCart = document.querySelector('#headerRightInfo span[onclick*="openCartDrawer"]');
-    if (headerCart) headerCart.style.display = showCart ? 'inline-block' : 'none';
-  };
-
-  if (window.StoreComponent && typeof window.StoreComponent.syncGlobalCartDrawer === 'function') {
-    const _origSyncCart = window.StoreComponent.syncGlobalCartDrawer;
-    window.StoreComponent.syncGlobalCartDrawer = function() {
-      _origSyncCart();
-      syncCartVisibility();
-    };
-  }
-
-  if (window.auth && typeof window.auth.updateHeaderBar === 'function') {
-    const _origUpdateHeader = window.auth.updateHeaderBar;
-    window.auth.updateHeaderBar = function() {
-      _origUpdateHeader();
-      syncCartVisibility();
-    };
-  }
-
-  if (window.app && typeof window.app.switchTab === 'function') {
-    const _origSwitchTab = window.app.switchTab;
-    window.app.switchTab = function(tabName) {
-      _origSwitchTab(tabName);
-      syncCartVisibility();
-    };
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(syncCartVisibility, 50);
-  });
-})();
