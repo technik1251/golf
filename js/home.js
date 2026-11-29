@@ -1,23 +1,23 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v43.0 (js/home.js)
-   - Kompaktowy Hero + 1-rzędowy pasek 6 działów na PC
-   - Poziomy pasek "Hit dnia w Pro Shopie" + 4 Wyróżnione ogłoszenia C2C
-   - Zwarty, jednoliniowy panel Forum wyrównany z kartą Turnieju 2027
-   - Samodzielny pływający dymek AI & Czat (lewy dolny róg)
+   MODUŁ STRONY GŁÓWNEJ TGN v44.0 (js/home.js)
+   - Naprawiony układ mobilny (brak wypychania szerokości przez Forum)
+   - Przebudowane, spójne karty Forum (2-liniowe tytuły) i Kalendarza (kafelek daty)
+   - Kompaktowy Hero + 6 działów + Hit dnia + Wyróżnione C2C + Dymek AI & Czat
    ========================================================================= */
 
-(function injectHomeV43Styles() {
+(function injectHomeV44Styles() {
   [
     'tgnHomeV25Styles', 'tgnHomeV26Styles', 'tgnHomeV27Styles',
     'tgnCleanHomeV38Styles', 'tgnHomeV39Styles', 'tgnHomeV40Styles',
-    'tgnHomeV401Styles', 'tgnHomeV41Styles', 'tgnHomeV42Styles', 'tgnHomeV43Styles'
+    'tgnHomeV401Styles', 'tgnHomeV41Styles', 'tgnHomeV42Styles',
+    'tgnHomeV43Styles', 'tgnHomeV44Styles'
   ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.remove();
   });
 
   const style = document.createElement('style');
-  style.id = 'tgnHomeV43Styles';
+  style.id = 'tgnHomeV44Styles';
   style.textContent = `
     .panel-3d {
       background: linear-gradient(180deg, rgba(10, 20, 24, 0.94), rgba(6, 13, 17, 0.96)) !important;
@@ -32,6 +32,8 @@
       margin: 0 auto;
       padding: 1.2rem 1.35rem 4.5rem !important;
       grid-column: 1 / -1;
+      min-width: 0;
+      box-sizing: border-box;
     }
 
     /* 1. Kompaktowy Hero */
@@ -69,6 +71,7 @@
       display: flex;
       justify-content: flex-end;
       width: 100%;
+      min-width: 0;
     }
     .tgn-v42-search {
       display: flex;
@@ -94,7 +97,7 @@
       padding: 0.38rem 0.9rem; font-size: 0.73rem; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
 
-    /* 2. Pasek 6 działów (1 rząd aż do 960px) */
+    /* 2. Pasek 6 działów */
     .tgn-v42-dock {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -113,10 +116,7 @@
       transition: transform 0.2s, border-color 0.2s, background 0.2s;
       min-width: 0;
     }
-    .tgn-v42-dock-item:hover {
-      transform: translateY(-2px);
-      background: rgba(20, 38, 45, 0.95);
-    }
+    .tgn-v42-dock-item:hover { transform: translateY(-2px); background: rgba(20, 38, 45, 0.95); }
     .tgn-v42-dock-item.tone-green:hover { border-color: rgba(74, 222, 128, 0.65); }
     .tgn-v42-dock-item.tone-blue:hover { border-color: rgba(56, 189, 248, 0.65); }
     .tgn-v42-dock-item.tone-gold:hover { border-color: rgba(250, 204, 21, 0.65); }
@@ -139,7 +139,7 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    /* 3. Smukły poziomy pasek "Hit dnia w Pro Shopie" */
+    /* 3. Poziomy pasek "Hit dnia w Pro Shopie" */
     .tgn-v42-deal-strip {
       display: flex;
       align-items: center;
@@ -153,174 +153,76 @@
       cursor: pointer;
       transition: border-color 0.2s, transform 0.2s;
     }
-    .tgn-v42-deal-strip:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .tgn-v42-deal-left {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      min-width: 0;
-    }
+    .tgn-v42-deal-strip:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tgn-v42-deal-left { display: flex; align-items: center; gap: 0.85rem; min-width: 0; }
     .tgn-v42-deal-thumb {
-      width: 56px;
-      height: 56px;
-      background: #ffffff;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      width: 56px; height: 56px; background: #ffffff; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .tgn-v42-deal-thumb img {
-      width: 100%; height: 100%; object-fit: contain; padding: 4px;
-    }
+    .tgn-v42-deal-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
     .tgn-v42-deal-tag {
-      display: inline-block;
-      font-size: 0.56rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #052e16;
-      background: var(--accent);
-      padding: 2px 7px;
-      border-radius: 5px;
-      margin-bottom: 3px;
+      display: inline-block; font-size: 0.56rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.7px; color: #052e16; background: var(--accent); padding: 2px 7px; border-radius: 5px; margin-bottom: 3px;
     }
-    .tgn-v42-deal-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #f8fafc;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tgn-v42-deal-spec {
-      font-size: 0.68rem;
-      color: #94a3b8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tgn-v42-deal-right {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      flex-shrink: 0;
-    }
+    .tgn-v42-deal-title { font-size: 0.88rem; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v42-deal-spec { font-size: 0.68rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v42-deal-right { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
     .tgn-v42-deal-cta {
-      background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      color: var(--accent);
-      border-radius: 8px;
-      padding: 0.42rem 0.8rem;
-      font-size: 0.72rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
+      background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.45);
+      color: var(--accent); border-radius: 8px; padding: 0.42rem 0.8rem;
+      font-size: 0.72rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
 
     /* 4. Sekcja Wyróżnione na Giełdzie C2C */
     .tgn-v42-sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;
     }
-    .tgn-v42-sec-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-    .tgn-v42-sec-head h3 {
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.85px;
-      color: #e2e8f0;
-      margin: 0;
-    }
+    .tgn-v42-sec-title-wrap { display: flex; align-items: center; gap: 0.55rem; }
+    .tgn-v42-sec-head h3 { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.85px; color: #e2e8f0; margin: 0; }
     .tgn-v42-sec-pill {
-      font-size: 0.58rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      color: var(--gold);
+      font-size: 0.58rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+      padding: 2px 7px; border-radius: 999px; background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.4); color: var(--gold);
     }
-    .tgn-v42-head-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
+    .tgn-v42-head-actions { display: flex; align-items: center; gap: 0.65rem; }
     .tgn-v42-sec-link {
       background: none; border: none; color: var(--accent); font-size: 0.74rem;
-      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
     .tgn-v42-sec-link:hover { text-decoration: underline; }
     .tgn-v42-promote-btn {
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      color: var(--gold);
-      border-radius: 8px;
-      padding: 0.34rem 0.75rem;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.2s;
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.55);
+      color: var(--gold); border-radius: 8px; padding: 0.34rem 0.75rem;
+      font-size: 0.72rem; font-weight: 800; cursor: pointer; transition: 0.2s;
     }
     .tgn-v42-promote-btn:hover { background: var(--gold); color: #052e16; }
 
     .tgn-v42-c2c-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1.35rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; margin-bottom: 1.35rem;
     }
     .tgn-v42-c2c-card {
       background: linear-gradient(155deg, rgba(22, 28, 24, 0.9), rgba(8, 15, 19, 0.96));
-      border: 1px solid rgba(250, 204, 21, 0.3);
-      border-radius: 14px;
-      padding: 0.72rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      border: 1px solid rgba(250, 204, 21, 0.3); border-radius: 14px; padding: 0.72rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; position: relative; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      min-width: 0;
     }
-    .tgn-v42-c2c-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
-    }
+    .tgn-v42-c2c-card:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); }
     .tgn-v42-img-box {
-      width: 100%; height: 118px;
-      background: radial-gradient(circle at center, #ffffff 68%, #eef2f6 100%);
+      width: 100%; height: 118px; background: radial-gradient(circle at center, #ffffff 68%, #eef2f6 100%);
       border-radius: 10px; display: flex; align-items: center; justify-content: center;
       overflow: hidden; margin-bottom: 0.55rem; position: relative;
     }
     .tgn-v42-img-box img { width: 100%; height: 100%; object-fit: contain; padding: 7px; }
     .tgn-v42-badge-prom {
-      position: absolute; top: 6px; left: 6px;
-      background: linear-gradient(90deg, #facc15, #f59e0b);
-      color: #052e16; font-size: 0.54rem; font-weight: 800;
-      padding: 2px 6px; border-radius: 5px; text-transform: uppercase; letter-spacing: 0.3px;
+      position: absolute; top: 6px; left: 6px; background: linear-gradient(90deg, #facc15, #f59e0b);
+      color: #052e16; font-size: 0.54rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; text-transform: uppercase;
     }
     .tgn-v42-unpin-btn {
-      position: absolute; top: 6px; right: 6px;
-      background: rgba(220, 38, 38, 0.92); color: #fff; border: none;
-      border-radius: 5px; padding: 2px 6px; font-size: 0.58rem; font-weight: 800; cursor: pointer;
+      position: absolute; top: 6px; right: 6px; background: rgba(220, 38, 38, 0.92); color: #fff;
+      border: none; border-radius: 5px; padding: 2px 6px; font-size: 0.58rem; font-weight: 800; cursor: pointer;
     }
     .tgn-v42-item-meta {
       font-size: 0.62rem; font-weight: 700; text-transform: uppercase; color: var(--gold);
@@ -328,105 +230,247 @@
     }
     .tgn-v42-item-name {
       font-size: 0.78rem; font-weight: 700; color: #f8fafc; line-height: 1.3;
-      margin: 0.22rem 0 0.4rem;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      margin: 0.22rem 0 0.4rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .tgn-v42-seller-line {
-      font-size: 0.65rem; color: #94a3b8; margin-bottom: 0.45rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .tgn-v42-seller-line { font-size: 0.65rem; color: #94a3b8; margin-bottom: 0.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v42-item-foot {
       display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;
       padding-top: 0.45rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
     .tgn-v42-chat-mini {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--blue); border-radius: 6px; padding: 3px 8px;
-      font-size: 0.66rem; font-weight: 700; cursor: pointer;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--blue); border-radius: 6px; padding: 3px 8px; font-size: 0.66rem; font-weight: 700; cursor: pointer;
     }
     .tgn-v42-chat-mini:hover { background: var(--blue); color: #041e2b; }
 
-    /* 5. Zwarty, zrównoważony dół: 1 karta Forum + Karta Turnieju */
-    .tgn-v42-bottom {
+    /* =====================================================================
+       5. PRZEBUDOWANY DÓŁ v44.0: FORUM + KALENDARZ (ZERO OVERFLOW NA MOBILE)
+       ===================================================================== */
+    .tgn-v44-bottom {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.3fr 1fr;
       gap: 0.9rem;
       align-items: stretch;
-    }
-    .tgn-v42-forum-box {
-      background: linear-gradient(155deg, rgba(16, 30, 36, 0.88), rgba(8, 16, 20, 0.95));
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 14px;
-      padding: 0.9rem 1.05rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .tgn-v42-forum-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.5rem;
-    }
-    .tgn-v42-forum-head strong {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #cbd5e1;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .tgn-v42-forum-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      padding: 0.5rem 0.35rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      cursor: pointer;
-      border-radius: 6px;
-      transition: background 0.18s;
+      width: 100%;
+      max-width: 100%;
       min-width: 0;
     }
-    .tgn-v42-forum-row:hover { background: rgba(56, 189, 248, 0.08); }
-    .tgn-v42-forum-left {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      min-width: 0;
-      flex: 1;
-    }
-    .tgn-v42-fdot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-    .tgn-v42-ftitle {
-      font-size: 0.77rem; font-weight: 600; color: #e2e8f0;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .tgn-v42-forum-row:hover .tgn-v42-ftitle { color: #ffffff; }
-    .tgn-v42-fmeta {
-      display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0;
-      font-size: 0.66rem; color: #94a3b8;
-    }
-    .tgn-v42-freplies {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 1px 6px; border-radius: 999px; font-weight: 700; color: #cbd5e1;
+    .tgn-v44-bottom > * {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box;
     }
 
-    .tgn-v42-event-card {
-      background: linear-gradient(155deg, rgba(16, 30, 36, 0.9), rgba(8, 16, 20, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 14px;
+    /* Karta Forum v44 */
+    .tgn-v44-forum-box {
+      background: linear-gradient(155deg, rgba(14, 27, 34, 0.92), rgba(7, 15, 20, 0.97));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 15px;
       padding: 0.95rem 1.05rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      cursor: pointer;
-      transition: border-color 0.2s;
+      overflow: hidden;
     }
-    .tgn-v42-event-card:hover { border-color: var(--blue); }
+    .tgn-v44-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tgn-v44-card-head-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #e2e8f0;
+      min-width: 0;
+    }
+    .tgn-v44-forum-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .tgn-v44-forum-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.55rem 0.65rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--blue);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s;
+      min-width: 0;
+    }
+    .tgn-v44-forum-row:hover {
+      background: rgba(56, 189, 248, 0.09);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .tgn-v44-forum-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .tgn-v44-forum-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .tgn-v44-forum-sub {
+      font-size: 0.64rem;
+      color: #94a3b8;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tgn-v44-forum-right {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+      color: #94a3b8;
+    }
+    .tgn-v44-reply-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--blue);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Karta Kalendarza Turniejów v44 (z kafelkiem daty) */
+    .tgn-v44-event-card {
+      background: linear-gradient(155deg, rgba(14, 28, 36, 0.94), rgba(6, 14, 20, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 15px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      overflow: hidden;
+    }
+    .tgn-v44-event-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+    .tgn-v44-spots-pill {
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.38);
+      color: var(--accent);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tgn-v44-event-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      min-width: 0;
+    }
+    .tgn-v44-date-tile {
+      width: 58px;
+      min-width: 58px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(4, 12, 18, 0.85);
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .tgn-v44-date-month {
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--blue);
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 3px 4px;
+      text-transform: uppercase;
+    }
+    .tgn-v44-date-day {
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 6px 4px 2px;
+      line-height: 1.1;
+    }
+    .tgn-v44-date-year {
+      color: #64748b;
+      font-size: 0.56rem;
+      font-weight: 700;
+      padding-bottom: 5px;
+    }
+    .tgn-v44-event-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .tgn-v44-event-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      margin: 0 0 0.35rem 0;
+      word-break: break-word;
+    }
+    .tgn-v44-event-loc {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+    .tgn-v44-event-loc svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--blue);
+    }
+    .tgn-v44-event-cta {
+      width: 100%;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--blue);
+      border-radius: 9px;
+      padding: 0.52rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tgn-v44-event-card:hover .tgn-v44-event-cta {
+      background: var(--blue);
+      color: #041e2b;
+    }
 
     /* 6. Modal wyróżniania ogłoszenia C2C */
     #tgnPromoteC2cOverlay {
@@ -462,7 +506,7 @@
       border-radius: 10px; padding: 0.6rem 0.75rem; margin-bottom: 0.45rem;
     }
 
-    /* 7. Samodzielny pływający dymek AI & Czat (lewy dolny róg) */
+    /* 7. Samodzielny pływający dymek AI & Czat */
     #tgnFloatingAiBtn {
       position: fixed !important; bottom: 20px !important; left: 20px !important;
       background: rgba(8, 22, 30, 0.95) !important; color: #f8fafc !important;
@@ -502,7 +546,7 @@
     @media (max-width: 960px) {
       .tgn-v42-dock { grid-template-columns: repeat(3, 1fr); }
       .tgn-v42-c2c-grid { grid-template-columns: repeat(2, 1fr); }
-      .tgn-v42-bottom { grid-template-columns: 1fr; }
+      .tgn-v44-bottom { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
       .tgn-v42-shell { padding: 0.8rem 0.8rem 4.5rem !important; }
@@ -523,7 +567,11 @@
       .tgn-v42-c2c-grid { gap: 0.55rem; margin-bottom: 1.15rem; }
       .tgn-v42-c2c-card { padding: 0.58rem; }
       .tgn-v42-img-box { height: 92px; }
-      .tgn-v42-ftitle { font-size: 0.73rem; }
+
+      .tgn-v44-forum-box,
+      .tgn-v44-event-card { padding: 0.85rem; }
+      .tgn-v44-forum-title { font-size: 0.75rem; }
+      .tgn-v44-event-title { font-size: 0.86rem; }
       .tgn-prom-grid { grid-template-columns: 1fr; }
 
       #tgnFloatingAiBtn { bottom: 14px !important; left: 14px !important; padding: 0.55rem 0.9rem !important; font-size: 0.74rem !important; }
@@ -539,6 +587,8 @@ const _v43Esc = (str) => String(str || '')
   .replace(/'/g, '&#39;')
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;');
+
+const _v44StripLeadingEmoji = (str) => String(str || '').replace(/^[^\p{L}\p{N}\[]+/u, '').trim();
 
 const _v43GetImg = (name, imgUrl) => {
   if (typeof ClubImageEngine !== 'undefined' && typeof ClubImageEngine.getClubVisualUrl === 'function') {
@@ -563,6 +613,7 @@ const _v42Icons = {
   trade: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>`,
   market: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
   calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
+  pin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
   arrow: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
   chevron: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`
 };
@@ -772,7 +823,7 @@ window.HomeFeaturedC2C = {
 };
 
 // =========================================================================
-// 2. PŁYWAJĄCY DYMEK AI & CZAT (DZIAŁA W CAŁYM PORTALU)
+// 2. PŁYWAJĄCY DYMEK AI & CZAT
 // =========================================================================
 window.FloatingAiWidget = {
   isOpen: false,
@@ -839,33 +890,14 @@ window.FloatingAiWidget = {
     }
   },
 
-  toggle: function() {
-    this.isOpen = !this.isOpen;
-    this.sync();
-  },
-
-  open: function(mode) {
-    this.ensureState();
-    if (mode) window.AppData.homeHubState.activeMode = mode;
-    this.isOpen = true;
-    this.sync();
-  },
-
-  close: function() {
-    this.isOpen = false;
-    this.sync();
-  },
-
-  setMode: function(mode) {
-    this.ensureState();
-    window.AppData.homeHubState.activeMode = mode;
-    this.renderPopup();
-  },
+  toggle: function() { this.isOpen = !this.isOpen; this.sync(); },
+  open: function(mode) { this.ensureState(); if (mode) window.AppData.homeHubState.activeMode = mode; this.isOpen = true; this.sync(); },
+  close: function() { this.isOpen = false; this.sync(); },
+  setMode: function(mode) { this.ensureState(); window.AppData.homeHubState.activeMode = mode; this.renderPopup(); },
 
   sendQuick: function(keyOrText) {
     this.ensureState();
     const mode = window.AppData.homeHubState.activeMode;
-
     if (mode === 'AI') {
       const msgs = window.AppData.homeHubState.aiMessages;
       if (keyOrText === 'WEDGE_52') {
@@ -964,9 +996,7 @@ window.FloatingAiWidget = {
         <button type="button" class="tgn-ai-pop-tab chat ${!isAi ? 'active' : ''}" onclick="window.FloatingAiWidget.setMode('CHAT')">Czat Live</button>
       </div>
 
-      <div class="tgn-ai-pop-msgs" id="tgnAiPopMsgs">
-        ${msgsHTML}
-      </div>
+      <div class="tgn-ai-pop-msgs" id="tgnAiPopMsgs">${msgsHTML}</div>
 
       <div class="tgn-ai-pop-chips">
         ${isAi ? `
@@ -991,7 +1021,7 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v43.0
+// 3. RENDERER STRONY GŁÓWNEJ v44.0
 // =========================================================================
 window.HomeComponent = {
   render: function() {
@@ -1013,6 +1043,13 @@ window.HomeComponent = {
       location: 'Modry Las Golf Resort',
       spotsLeft: 14
     };
+
+    // Parsowanie daty do kafelka kalendarza (np. "23–24 Stycznia 2027" -> STY / 23–24 / 2027)
+    const dateTokens = String(nextEvent.date || '15–17 Maja 2027').trim().split(/\s+/);
+    const evDay = dateTokens[0] || '2027';
+    const evMonth = (dateTokens[1] || 'TGN').slice(0, 3).toUpperCase();
+    const evYear = dateTokens[2] || '2027';
+    const cleanEvTitle = _v44StripLeadingEmoji(nextEvent.title);
 
     // Hit dnia z Pro Shopu
     const dealProd = products.find(p => p && p.oldPrice && p.oldPrice > p.price) || products[0];
@@ -1047,7 +1084,7 @@ window.HomeComponent = {
       `;
     }
 
-    // 6 głównych działów w jednym pasku na PC
+    // 6 głównych działów
     const dockModules = [
       { tab: 'sklep', tone: 'tone-green', icon: _v42Icons.shop, title: 'Pro Shop & CPO', sub: `${products.length} ofert` },
       { tab: 'marketplace', tone: 'tone-gold', icon: _v42Icons.market, title: 'Giełda C2C', sub: 'Ogłoszenia graczy' },
@@ -1096,18 +1133,19 @@ window.HomeComponent = {
       `;
     }).join('');
 
-    // Zwarty, jednoliniowy feed Forum
-    const dotColors = { EQUIPMENT: '#4ade80', COURSES: '#38bdf8', TECHNIQUE: '#facc15' };
-    const forumRowsHTML = forumPosts.slice(0, 4).map(post => {
-      const dotColor = dotColors[post.catKey] || '#38bdf8';
+    // Nowy, bezpieczny i czytelny feed Forum (max 3 wpisy, 2-liniowy tytuł)
+    const borderColors = { EQUIPMENT: '#4ade80', COURSES: '#38bdf8', TECHNIQUE: '#facc15' };
+    const forumRowsHTML = forumPosts.slice(0, 3).map(post => {
+      const accentColor = borderColors[post.catKey] || '#38bdf8';
+      const cleanCat = _v44StripLeadingEmoji(post.category || 'Społeczność');
       return `
-        <div class="tgn-v42-forum-row" onclick="window.app.switchTab('forum')">
-          <div class="tgn-v42-forum-left">
-            <span class="tgn-v42-fdot" style="background:${dotColor};"></span>
-            <span class="tgn-v42-ftitle">${_v43Esc(post.title)}</span>
+        <div class="tgn-v44-forum-row" style="border-left-color:${accentColor};" onclick="window.app.switchTab('forum')">
+          <div class="tgn-v44-forum-body">
+            <div class="tgn-v44-forum-title">${_v43Esc(post.title)}</div>
+            <div class="tgn-v44-forum-sub">${_v43Esc(cleanCat)} • ${_v43Esc(post.date || 'Dzisiaj')}</div>
           </div>
-          <div class="tgn-v42-fmeta">
-            <span class="tgn-v42-freplies">${(post.comments || []).length} odp.</span>
+          <div class="tgn-v44-forum-right">
+            <span class="tgn-v44-reply-pill">${(post.comments || []).length} odp.</span>
             ${_v42Icons.chevron}
           </div>
         </div>
@@ -1161,37 +1199,54 @@ window.HomeComponent = {
           ${featuredC2cHTML}
         </div>
 
-        <!-- 5. Kompaktowe Forum (1 ramka) + Karta Turnieju -->
-        <div class="tgn-v42-bottom">
-          <div class="tgn-v42-forum-box">
+        <!-- 5. Przebudowane Forum + Karta Turnieju z kafelkiem daty -->
+        <div class="tgn-v44-bottom">
+          <div class="tgn-v44-forum-box">
             <div>
-              <div class="tgn-v42-forum-head">
-                <strong><span style="color:var(--blue); display:inline-flex;">${_v42Icons.forum}</span> Ostatnio na forum</strong>
+              <div class="tgn-v44-card-head">
+                <span class="tgn-v44-card-head-title">
+                  <span style="color:var(--blue); display:inline-flex;">${_v42Icons.forum}</span>
+                  Ostatnio na forum
+                </span>
                 <button type="button" class="tgn-v42-sec-link" style="color:var(--blue);" onclick="window.app.switchTab('forum')">
                   Wszystkie ${_v42Icons.arrow}
                 </button>
               </div>
-              ${forumRowsHTML}
+              <div class="tgn-v44-forum-list">
+                ${forumRowsHTML}
+              </div>
             </div>
           </div>
 
-          <div class="tgn-v42-event-card" onclick="window.app.switchTab('wydarzenia')">
+          <div class="tgn-v44-event-card" onclick="window.app.switchTab('wydarzenia')">
             <div>
-              <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.64rem; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:var(--blue); margin-bottom:0.45rem;">
-                ${_v42Icons.calendar}
-                <span>Kalendarz Turniejów 2027</span>
+              <div class="tgn-v44-card-head">
+                <span class="tgn-v44-card-head-title">
+                  <span style="color:var(--blue); display:inline-flex;">${_v42Icons.calendar}</span>
+                  Kalendarz 2027
+                </span>
+                <span class="tgn-v44-spots-pill">${nextEvent.spotsLeft || 0} wolnych miejsc</span>
               </div>
-              <strong style="font-size:0.94rem; color:#ffffff; display:block; margin-bottom:0.3rem; line-height:1.3;">
-                ${_v43Esc(nextEvent.title)}
-              </strong>
-              <p style="font-size:0.73rem; color:#94a3b8; line-height:1.45; margin:0;">
-                ${_v43Esc(nextEvent.date)} • ${_v43Esc(nextEvent.location)}<br>
-                Dostępne miejsca: <strong style="color:var(--accent);">${nextEvent.spotsLeft || 0}</strong>
-              </p>
+
+              <div class="tgn-v44-event-main">
+                <div class="tgn-v44-date-tile">
+                  <div class="tgn-v44-date-month">${_v43Esc(evMonth)}</div>
+                  <div class="tgn-v44-date-day">${_v43Esc(evDay)}</div>
+                  <div class="tgn-v44-date-year">${_v43Esc(evYear)}</div>
+                </div>
+                <div class="tgn-v44-event-info">
+                  <h4 class="tgn-v44-event-title">${_v43Esc(cleanEvTitle)}</h4>
+                  <div class="tgn-v44-event-loc">
+                    ${_v42Icons.pin}
+                    <span>${_v43Esc(nextEvent.location)}</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <span style="margin-top:0.75rem; display:inline-flex; align-items:center; gap:5px; font-size:0.73rem; font-weight:700; color:var(--blue);">
-              Zobacz harmonogram i zapisy ${_v42Icons.arrow}
-            </span>
+
+            <button type="button" class="tgn-v44-event-cta">
+              Harmonogram i zapisy ${_v42Icons.arrow}
+            </button>
           </div>
         </div>
 
