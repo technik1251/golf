@@ -9,7 +9,7 @@
 </head>
 <body>
 
-  <!-- Pasek górny 3D (v52.0) -->
+  <!-- Pasek górny 3D (v53.1 — bez Czat i Panel CMS na pasku) -->
   <header id="tgnMainHeader" class="tgn-hdr-3d">
     <div class="tgn-hdr-inner">
 
@@ -34,7 +34,7 @@
       <nav id="mainNav" class="tgn-hdr-nav" style="display:none;">
         <button type="button" class="tgn-nav-btn active" data-tab="home">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span>Strona główna</span>
+          <span>Start</span>
         </button>
 
         <button type="button" class="tgn-nav-btn" data-tab="sklep">
@@ -49,12 +49,12 @@
 
         <button type="button" class="tgn-nav-btn" data-tab="marketplace">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-          <span>Giełda C2C</span>
+          <span>Giełda</span>
         </button>
 
         <button type="button" class="tgn-nav-btn" data-tab="profile">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
-          <span>Moja Torba 3D</span>
+          <span>Torba 3D</span>
         </button>
 
         <button type="button" class="tgn-nav-btn" data-tab="wydarzenia">
@@ -62,7 +62,7 @@
           <span>Kalendarz</span>
         </button>
 
-        <!-- Rozwijane "Więcej" na komputerze -->
+        <!-- Rozwijane "Więcej" na komputerze (tylko Pola i Skup CPO) -->
         <div class="tgn-nav-more-wrap">
           <button type="button" id="tgnMoreToggleBtn" class="tgn-nav-btn tgn-more-trigger" onclick="event.stopPropagation(); window.HeaderUI && window.HeaderUI.toggleMenu('more')">
             <span>Więcej</span>
@@ -77,18 +77,10 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               <span>Wyceń swój kij (Skup CPO)</span>
             </button>
-            <button type="button" class="tgn-dd-item" data-tab="chat" onclick="window.HeaderUI.goTab('chat')">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <span>Wiadomości & Czat</span>
-            </button>
-            <button type="button" class="tgn-dd-item tgn-dd-admin" data-tab="admin" id="navAdminBtn" style="display:none;" onclick="window.HeaderUI.goTab('admin')">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
-              <span>Panel Admina (CMS)</span>
-            </button>
           </div>
         </div>
 
-        <!-- Bezpośrednie skróty w pasku mobilnym (ukryte na PC) -->
+        <!-- Bezpośrednie skróty w pasku mobilnym (bez Czatu i Panelu CMS) -->
         <button type="button" class="tgn-nav-btn tgn-mob-only-tab" data-tab="pola">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
           <span>Pola</span>
@@ -96,13 +88,6 @@
         <button type="button" class="tgn-nav-btn tgn-mob-only-tab" data-tab="cpo">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           <span>Skup CPO</span>
-        </button>
-        <button type="button" class="tgn-nav-btn tgn-mob-only-tab" data-tab="chat">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span>Czat</span>
-        </button>
-        <button type="button" class="tgn-nav-btn tgn-mob-only-tab tgn-mob-admin-tab" data-tab="admin" id="navAdminBtnMobile" style="display:none;">
-          <span>Panel CMS</span>
         </button>
       </nav>
 
@@ -251,7 +236,7 @@
 
   <div id="toast">Powiadomienie</div>
 
-  <!-- Ładowanie modułów produkcyjnych TGN v52.0 -->
+  <!-- Ładowanie modułów produkcyjnych TGN v53.1 -->
   <script src="./js/data.js?v=43.0"></script>
   <script src="./js/profile.js?v=43.0"></script>
   <script src="./js/courses.js?v=43.0"></script>
@@ -260,6 +245,6 @@
   <script src="./js/forum.js?v=43.0"></script>
   <script src="./js/market.js?v=43.0"></script>
   <script src="./js/home.js?v=51.0"></script>
-  <script src="./js/app.js?v=53.0"></script>
+  <script src="./js/app.js?v=53.1"></script>
 </body>
 </html>
