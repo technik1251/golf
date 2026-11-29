@@ -1,25 +1,24 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v42.0 (js/home.js)
+   MODUŁ STRONY GŁÓWNEJ TGN v43.0 (js/home.js)
    - Kompaktowy Hero + 1-rzędowy pasek 6 działów na PC
    - Poziomy pasek "Hit dnia w Pro Shopie" + 4 Wyróżnione ogłoszenia C2C
    - Zwarty, jednoliniowy panel Forum wyrównany z kartą Turnieju 2027
    - Samodzielny pływający dymek AI & Czat (lewy dolny róg)
    ========================================================================= */
 
-(function injectHomeV42Styles() {
+(function injectHomeV43Styles() {
   [
     'tgnHomeV25Styles', 'tgnHomeV26Styles', 'tgnHomeV27Styles',
     'tgnCleanHomeV38Styles', 'tgnHomeV39Styles', 'tgnHomeV40Styles',
-    'tgnHomeV401Styles', 'tgnHomeV41Styles', 'tgnHomeV42Styles'
+    'tgnHomeV401Styles', 'tgnHomeV41Styles', 'tgnHomeV42Styles', 'tgnHomeV43Styles'
   ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.remove();
   });
 
   const style = document.createElement('style');
-  style.id = 'tgnHomeV42Styles';
+  style.id = 'tgnHomeV43Styles';
   style.textContent = `
-    /* Globalne ujednolicenie głównych kontenerów w portalu */
     .panel-3d {
       background: linear-gradient(180deg, rgba(10, 20, 24, 0.94), rgba(6, 13, 17, 0.96)) !important;
       border: 1px solid rgba(148, 163, 184, 0.16) !important;
@@ -32,6 +31,7 @@
       width: 100%;
       margin: 0 auto;
       padding: 1.2rem 1.35rem 4.5rem !important;
+      grid-column: 1 / -1;
     }
 
     /* 1. Kompaktowy Hero */
@@ -347,7 +347,7 @@
     }
     .tgn-v42-chat-mini:hover { background: var(--blue); color: #041e2b; }
 
-    /* 5. Zwarty, zrównoważony dół: 1 karta Forum (jednoliniowe wiersze) + Karta Turnieju */
+    /* 5. Zwarty, zrównoważony dół: 1 karta Forum + Karta Turnieju */
     .tgn-v42-bottom {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -391,9 +391,7 @@
       transition: background 0.18s;
       min-width: 0;
     }
-    .tgn-v42-forum-row:hover {
-      background: rgba(56, 189, 248, 0.08);
-    }
+    .tgn-v42-forum-row:hover { background: rgba(56, 189, 248, 0.08); }
     .tgn-v42-forum-left {
       display: flex;
       align-items: center;
@@ -401,36 +399,20 @@
       min-width: 0;
       flex: 1;
     }
-    .tgn-v42-fdot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .tgn-v42-fdot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
     .tgn-v42-ftitle {
-      font-size: 0.77rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 0.77rem; font-weight: 600; color: #e2e8f0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .tgn-v42-forum-row:hover .tgn-v42-ftitle { color: #ffffff; }
     .tgn-v42-fmeta {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-shrink: 0;
-      font-size: 0.66rem;
-      color: #94a3b8;
+      display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0;
+      font-size: 0.66rem; color: #94a3b8;
     }
     .tgn-v42-freplies {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-weight: 700;
-      color: #cbd5e1;
+      padding: 1px 6px; border-radius: 999px; font-weight: 700; color: #cbd5e1;
     }
 
     .tgn-v42-event-card {
@@ -551,6 +533,27 @@
   document.head.appendChild(style);
 })();
 
+const _v43Esc = (str) => String(str || '')
+  .replace(/&/g, '&amp;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;');
+
+const _v43GetImg = (name, imgUrl) => {
+  if (typeof ClubImageEngine !== 'undefined' && typeof ClubImageEngine.getClubVisualUrl === 'function') {
+    return ClubImageEngine.getClubVisualUrl(name || 'Golf Club', imgUrl);
+  }
+  return imgUrl || 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=500&q=80';
+};
+
+const _v43GetFallback = (name) => {
+  if (typeof ClubImageEngine !== 'undefined' && typeof ClubImageEngine.getFallbackPhoto === 'function') {
+    return ClubImageEngine.getFallbackPhoto(name || 'Golf Club');
+  }
+  return 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=500&q=80';
+};
+
 const _v42Icons = {
   search: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
   shop: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
@@ -573,7 +576,7 @@ window.HomeFeaturedC2C = {
 
   defaultAds: [
     {
-      id: 9001, title: 'Scotty Cameron Phantom X 5.5 (34")', category: 'Putter',
+      id: 9001, title: 'Scotty Cameron Phantom X 5.5 (34 cali)', category: 'Putter',
       price: 1550, cond: '9.5/10', seller: 'Krzysztof_SZ', city: 'Szczecin', imgUrl: ''
     },
     {
@@ -595,7 +598,7 @@ window.HomeFeaturedC2C = {
       const saved = localStorage.getItem(this.storageKey);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
     } catch (e) {}
     return [...this.defaultAds];
@@ -628,15 +631,15 @@ window.HomeFeaturedC2C = {
   },
 
   promoteFromBag: function(clubId) {
-    const club = (window.AppData.bag || []).find(c => Number(c.id) === Number(clubId));
+    const club = (window.AppData && window.AppData.bag ? window.AppData.bag : []).find(c => Number(c.id) === Number(clubId));
     if (!club) return;
-    const u = window.AppData.user || window.DefaultUser;
+    const u = (window.AppData && window.AppData.user) ? window.AppData.user : (window.DefaultUser || {});
     const numPrice = parseInt(String(club.val || '1200').replace(/\D/g, ''), 10) || 1200;
 
     const list = this.getAds();
     list.unshift({
       id: Date.now(),
-      title: `${club.name} (${club.loft})`,
+      title: `${club.name} (${club.loft || 'Standard'})`,
       category: 'Z Torby 3D',
       price: numPrice,
       cond: club.cond || '9/10',
@@ -657,7 +660,7 @@ window.HomeFeaturedC2C = {
     const price = parseInt(document.getElementById('promAdPrice')?.value, 10);
     const category = document.getElementById('promAdCat')?.value || 'Sprzęt';
     const cond = document.getElementById('promAdCond')?.value || '9/10';
-    const city = document.getElementById('promAdCity')?.value.trim() || (window.AppData.user?.city || 'Polska');
+    const city = document.getElementById('promAdCity')?.value.trim() || (window.AppData?.user?.city || 'Polska');
     const imgUrl = document.getElementById('promAdImg')?.value.trim() || '';
 
     if (!title || !price) {
@@ -665,7 +668,7 @@ window.HomeFeaturedC2C = {
       return;
     }
 
-    const u = window.AppData.user || window.DefaultUser;
+    const u = (window.AppData && window.AppData.user) ? window.AppData.user : (window.DefaultUser || {});
     const list = this.getAds();
     list.unshift({
       id: Date.now(), title, category, price, cond,
@@ -688,8 +691,8 @@ window.HomeFeaturedC2C = {
       document.body.appendChild(ov);
     }
 
-    const u = window.AppData.user || window.DefaultUser;
-    const bag = window.AppData.bag || [];
+    const u = (window.AppData && window.AppData.user) ? window.AppData.user : (window.DefaultUser || {});
+    const bag = (window.AppData && Array.isArray(window.AppData.bag)) ? window.AppData.bag : [];
     const isNew = this.modalTab === 'NEW';
 
     const bagHTML = bag.length === 0
@@ -697,8 +700,8 @@ window.HomeFeaturedC2C = {
       : bag.map(c => `
           <div class="tgn-prom-bag-row">
             <div style="min-width:0;">
-              <strong style="font-size:0.78rem; color:#fff; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.name}</strong>
-              <span style="font-size:0.66rem; color:#94a3b8;">${c.loft} • Stan: ${c.cond} • ${c.val}</span>
+              <strong style="font-size:0.78rem; color:#fff; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v43Esc(c.name)}</strong>
+              <span style="font-size:0.66rem; color:#94a3b8;">${_v43Esc(c.loft)} • Stan: ${_v43Esc(c.cond)} • ${_v43Esc(c.val)}</span>
             </div>
             <button type="button" class="tgn-v42-promote-btn" style="flex-shrink:0;" onclick="window.HomeFeaturedC2C.promoteFromBag(${c.id})">Wyróżnij →</button>
           </div>
@@ -751,7 +754,7 @@ window.HomeFeaturedC2C = {
             </div>
             <div>
               <label>Miasto</label>
-              <input type="text" id="promAdCity" value="${u.city || 'Szczecin'}">
+              <input type="text" id="promAdCity" value="${_v43Esc(u.city || 'Szczecin')}">
             </div>
             <div style="grid-column:span 2;">
               <label>Link URL zdjęcia (opcjonalnie — puste pobierze automatycznie)</label>
@@ -774,10 +777,32 @@ window.HomeFeaturedC2C = {
 window.FloatingAiWidget = {
   isOpen: false,
 
-  sync: function() {
+  ensureState: function() {
     if (typeof window.ensureAllPortalDataReady === 'function') {
       window.ensureAllPortalDataReady();
     }
+    if (!window.AppData) window.AppData = {};
+    if (!window.AppData.homeHubState) {
+      window.AppData.homeHubState = {
+        activeMode: 'AI',
+        aiMessages: [
+          {
+            sender: 'TGN AI',
+            type: 'bot',
+            text: 'Cześć! Pomogę Ci dobrać sprzęt pod Twój swing, sprawdzić okazje CPO albo policzyć dopłatę w Trade-In.'
+          }
+        ]
+      };
+    }
+    if (!Array.isArray(window.AppData.chatMessages)) {
+      window.AppData.chatMessages = [
+        { sender: 'Tomek_PGA (Support)', text: 'Witamy na czacie TGN! W czym możemy dziś pomóc?', type: 'incoming' }
+      ];
+    }
+  },
+
+  sync: function() {
+    this.ensureState();
 
     let btn = document.getElementById('tgnFloatingAiBtn');
     if (!btn) {
@@ -796,17 +821,18 @@ window.FloatingAiWidget = {
       document.body.appendChild(popup);
     }
 
-    const isLoggedIn = document.getElementById('mainNav')?.style.display !== 'none';
+    const navEl = document.getElementById('mainNav');
+    const isLoggedIn = navEl && navEl.style.display !== 'none';
     btn.style.display = isLoggedIn ? 'flex' : 'none';
 
     if (!isLoggedIn) {
-      window.FloatingAiWidget.isOpen = false;
+      this.isOpen = false;
       popup.style.display = 'none';
       return;
     }
 
-    if (window.FloatingAiWidget.isOpen) {
-      window.FloatingAiWidget.renderPopup();
+    if (this.isOpen) {
+      this.renderPopup();
       popup.style.display = 'flex';
     } else {
       popup.style.display = 'none';
@@ -814,30 +840,30 @@ window.FloatingAiWidget = {
   },
 
   toggle: function() {
-    window.FloatingAiWidget.isOpen = !window.FloatingAiWidget.isOpen;
-    window.FloatingAiWidget.sync();
+    this.isOpen = !this.isOpen;
+    this.sync();
   },
 
   open: function(mode) {
-    if (typeof window.ensureAllPortalDataReady === 'function') window.ensureAllPortalDataReady();
-    if (mode && window.AppData?.homeHubState) window.AppData.homeHubState.activeMode = mode;
-    window.FloatingAiWidget.isOpen = true;
-    window.FloatingAiWidget.sync();
+    this.ensureState();
+    if (mode) window.AppData.homeHubState.activeMode = mode;
+    this.isOpen = true;
+    this.sync();
   },
 
   close: function() {
-    window.FloatingAiWidget.isOpen = false;
-    window.FloatingAiWidget.sync();
+    this.isOpen = false;
+    this.sync();
   },
 
   setMode: function(mode) {
-    if (typeof window.ensureAllPortalDataReady === 'function') window.ensureAllPortalDataReady();
+    this.ensureState();
     window.AppData.homeHubState.activeMode = mode;
-    window.FloatingAiWidget.renderPopup();
+    this.renderPopup();
   },
 
   sendQuick: function(keyOrText) {
-    if (typeof window.ensureAllPortalDataReady === 'function') window.ensureAllPortalDataReady();
+    this.ensureState();
     const mode = window.AppData.homeHubState.activeMode;
 
     if (mode === 'AI') {
@@ -858,16 +884,17 @@ window.FloatingAiWidget = {
           { sender: 'TGN AI', type: 'bot', text: 'Kliknij „Kup w Trade-In” przy dowolnym kiju — system wyliczy wstępne widełki (+/-), a ostateczną kwotę potwierdzamy po oględzinach.' }
         );
       }
-      window.FloatingAiWidget.renderPopup();
+      this.renderPopup();
     } else {
-      window.FloatingAiWidget.pushChatMessage(keyOrText);
+      this.pushChatMessage(keyOrText);
     }
   },
 
   pushChatMessage: function(text) {
-    const userName = (window.AppData.user && window.AppData.user.name) ? window.AppData.user.name.split(' ')[0] : 'Marek';
+    this.ensureState();
+    const userName = (window.AppData.user && window.AppData.user.name) ? String(window.AppData.user.name).split(' ')[0] : 'Marek';
     window.AppData.chatMessages.push({ sender: userName, text, type: 'outgoing' });
-    window.FloatingAiWidget.renderPopup();
+    this.renderPopup();
 
     setTimeout(() => {
       window.AppData.chatMessages.push({
@@ -880,6 +907,7 @@ window.FloatingAiWidget = {
   },
 
   submitInput: function() {
+    this.ensureState();
     const inp = document.getElementById('tgnAiPopInput');
     if (!inp || !inp.value.trim()) return;
     const text = inp.value.trim();
@@ -898,13 +926,14 @@ window.FloatingAiWidget = {
         reply = 'Kliknij „Kup w Trade-In” na dowolnym produkcie — system pokaże orientacyjne widełki dopłaty do potwierdzenia po oględzinach.';
       }
       msgs.push({ sender: 'TGN AI', type: 'bot', text: reply });
-      window.FloatingAiWidget.renderPopup();
+      this.renderPopup();
     } else {
-      window.FloatingAiWidget.pushChatMessage(text);
+      this.pushChatMessage(text);
     }
   },
 
   renderPopup: function() {
+    this.ensureState();
     const popup = document.getElementById('tgnFloatingAiPopup');
     if (!popup) return;
     const isAi = window.AppData.homeHubState.activeMode === 'AI';
@@ -912,12 +941,12 @@ window.FloatingAiWidget = {
     const msgsHTML = isAi
       ? (window.AppData.homeHubState.aiMessages || []).map(m => `
           <div class="tgn-pop-msg ${m.type === 'user' ? 'user' : 'bot'}">
-            <strong>${m.sender}:</strong> ${m.text}
+            <strong>${_v43Esc(m.sender)}:</strong> ${_v43Esc(m.text)}
           </div>
         `).join('')
       : (window.AppData.chatMessages || []).map(m => `
           <div class="tgn-pop-msg ${m.type === 'outgoing' ? 'user' : 'incoming'}">
-            <strong>${m.sender}:</strong> ${m.text}
+            <strong>${_v43Esc(m.sender)}:</strong> ${_v43Esc(m.text)}
           </div>
         `).join('');
 
@@ -962,7 +991,7 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v42.0
+// 3. RENDERER STRONY GŁÓWNEJ v43.0
 // =========================================================================
 window.HomeComponent = {
   render: function() {
@@ -970,14 +999,14 @@ window.HomeComponent = {
       window.ensureAllPortalDataReady();
     }
 
-    const u = (window.AppData && window.AppData.user) ? window.AppData.user : window.DefaultUser;
+    const u = (window.AppData && window.AppData.user) ? window.AppData.user : (window.DefaultUser || { name: 'Marek', role: 'CLIENT' });
     const isAdmin = u.role === 'ADMIN';
-    const firstName = (u.name || 'Golfista').split(' ')[0];
-    const products = window.AppData.storeProducts || [];
-    const forumPosts = window.AppData.forumPosts || [];
-    const bagCount = (window.AppData.bag || []).length;
+    const firstName = String(u.name || 'Golfista').split(' ')[0];
+    const products = (window.AppData && Array.isArray(window.AppData.storeProducts)) ? window.AppData.storeProducts : [];
+    const forumPosts = (window.AppData && Array.isArray(window.AppData.forumPosts)) ? window.AppData.forumPosts : [];
+    const bagCount = (window.AppData && Array.isArray(window.AppData.bag)) ? window.AppData.bag.length : 0;
     const featuredAds = window.HomeFeaturedC2C.getAds();
-    const events = window.AppData.events2027 || [];
+    const events = (window.AppData && Array.isArray(window.AppData.events2027)) ? window.AppData.events2027 : [];
     const nextEvent = events[0] || {
       title: 'TGN Polish Masters Open 2027',
       date: '15–17 Maja 2027',
@@ -985,28 +1014,26 @@ window.HomeComponent = {
       spotsLeft: 14
     };
 
-    // Hit dnia z Pro Shopu (jeden zwarty, poziomy pasek)
-    const dealProd = products.find(p => p.oldPrice && p.oldPrice > p.price) || products[0];
+    // Hit dnia z Pro Shopu
+    const dealProd = products.find(p => p && p.oldPrice && p.oldPrice > p.price) || products[0];
     let dealStripHTML = '';
     if (dealProd) {
-      const dealImg = (typeof ClubImageEngine !== 'undefined')
-        ? ClubImageEngine.getClubVisualUrl(dealProd.name, dealProd.imgUrl) : '';
-      const dealFallback = (typeof ClubImageEngine !== 'undefined')
-        ? ClubImageEngine.getFallbackPhoto(dealProd.name) : '';
+      const dealImg = _v43GetImg(dealProd.name, dealProd.imgUrl);
+      const dealFallback = _v43GetFallback(dealProd.name);
       const openDealFn = (typeof StoreComponent !== 'undefined' && StoreComponent.openProductPage)
-        ? `StoreComponent.openProductPage(${dealProd.id})`
+        ? `StoreComponent.openProductPage(${Number(dealProd.id)})`
         : `window.app.switchTab('sklep')`;
 
       dealStripHTML = `
         <div class="tgn-v42-deal-strip" onclick="${openDealFn}">
           <div class="tgn-v42-deal-left">
             <div class="tgn-v42-deal-thumb">
-              <img src="${dealImg}" alt="${dealProd.name}" onerror="this.onerror=null; this.src='${dealFallback}';">
+              <img src="${_v43Esc(dealImg)}" alt="${_v43Esc(dealProd.name)}" onerror="this.onerror=null; this.src='${_v43Esc(dealFallback)}';">
             </div>
             <div style="min-width:0;">
               <span class="tgn-v42-deal-tag">Hit dnia • Pro Shop</span>
-              <div class="tgn-v42-deal-title">${dealProd.name}</div>
-              <div class="tgn-v42-deal-spec">${dealProd.brand} • ${dealProd.spec || dealProd.loft}</div>
+              <div class="tgn-v42-deal-title">${_v43Esc(dealProd.name)}</div>
+              <div class="tgn-v42-deal-spec">${_v43Esc(dealProd.brand)} • ${_v43Esc(dealProd.spec || dealProd.loft)}</div>
             </div>
           </div>
           <div class="tgn-v42-deal-right">
@@ -1020,7 +1047,7 @@ window.HomeComponent = {
       `;
     }
 
-    // 6 głównych działów w jednym zgrabnym pasku na PC
+    // 6 głównych działów w jednym pasku na PC
     const dockModules = [
       { tab: 'sklep', tone: 'tone-green', icon: _v42Icons.shop, title: 'Pro Shop & CPO', sub: `${products.length} ofert` },
       { tab: 'marketplace', tone: 'tone-gold', icon: _v42Icons.market, title: 'Giełda C2C', sub: 'Ogłoszenia graczy' },
@@ -1042,36 +1069,34 @@ window.HomeComponent = {
 
     // 4 Wyróżnione ogłoszenia z Giełdy C2C
     const featuredC2cHTML = featuredAds.slice(0, 4).map(ad => {
-      const imgUrl = (typeof ClubImageEngine !== 'undefined')
-        ? ClubImageEngine.getClubVisualUrl(ad.title, ad.imgUrl) : '';
-      const fallbackUrl = (typeof ClubImageEngine !== 'undefined')
-        ? ClubImageEngine.getFallbackPhoto(ad.title) : '';
-      const safeSeller = (ad.seller || 'Sprzedawca').replace(/'/g, '');
+      const imgUrl = _v43GetImg(ad.title, ad.imgUrl);
+      const fallbackUrl = _v43GetFallback(ad.title);
+      const safeSellerJs = String(ad.seller || 'Sprzedawca').replace(/['"\\]/g, '');
 
       return `
         <div class="tgn-v42-c2c-card" onclick="window.app.switchTab('marketplace')">
           <div>
             <div class="tgn-v42-img-box">
-              <img src="${imgUrl}" alt="${ad.title}" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+              <img src="${_v43Esc(imgUrl)}" alt="${_v43Esc(ad.title)}" onerror="this.onerror=null; this.src='${_v43Esc(fallbackUrl)}';">
               <span class="tgn-v42-badge-prom">Wyróżnione</span>
-              ${isAdmin ? `<button type="button" class="tgn-v42-unpin-btn" onclick="event.stopPropagation(); window.HomeFeaturedC2C.removeAd(${ad.id})">✕ Odepnij</button>` : ''}
+              ${isAdmin ? `<button type="button" class="tgn-v42-unpin-btn" onclick="event.stopPropagation(); window.HomeFeaturedC2C.removeAd(${Number(ad.id)})">✕ Odepnij</button>` : ''}
             </div>
             <div class="tgn-v42-item-meta">
-              <span>${ad.category}</span>
-              <span style="color:#94a3b8; font-weight:600;">Stan ${ad.cond}</span>
+              <span>${_v43Esc(ad.category || 'Sprzęt')}</span>
+              <span style="color:#94a3b8; font-weight:600;">Stan ${_v43Esc(ad.cond || '9/10')}</span>
             </div>
-            <div class="tgn-v42-item-name">${ad.title}</div>
-            <div class="tgn-v42-seller-line">${ad.seller} • ${ad.city}</div>
+            <div class="tgn-v42-item-name">${_v43Esc(ad.title)}</div>
+            <div class="tgn-v42-seller-line">${_v43Esc(ad.seller || 'Gracz TGN')} • ${_v43Esc(ad.city || 'Polska')}</div>
           </div>
           <div class="tgn-v42-item-foot">
-            <strong style="font-size:0.88rem; color:var(--gold);">${ad.price} zł</strong>
-            <button type="button" class="tgn-v42-chat-mini" onclick="event.stopPropagation(); window.app.openChat('${safeSeller}')">Napisz</button>
+            <strong style="font-size:0.88rem; color:var(--gold);">${ad.price || 0} zł</strong>
+            <button type="button" class="tgn-v42-chat-mini" onclick="event.stopPropagation(); window.app.openChat('${safeSellerJs}')">Napisz</button>
           </div>
         </div>
       `;
     }).join('');
 
-    // Zwarty, jednoliniowy feed Forum (do 4 ostatnich tematów w 1 ramce)
+    // Zwarty, jednoliniowy feed Forum
     const dotColors = { EQUIPMENT: '#4ade80', COURSES: '#38bdf8', TECHNIQUE: '#facc15' };
     const forumRowsHTML = forumPosts.slice(0, 4).map(post => {
       const dotColor = dotColors[post.catKey] || '#38bdf8';
@@ -1079,7 +1104,7 @@ window.HomeComponent = {
         <div class="tgn-v42-forum-row" onclick="window.app.switchTab('forum')">
           <div class="tgn-v42-forum-left">
             <span class="tgn-v42-fdot" style="background:${dotColor};"></span>
-            <span class="tgn-v42-ftitle">${post.title}</span>
+            <span class="tgn-v42-ftitle">${_v43Esc(post.title)}</span>
           </div>
           <div class="tgn-v42-fmeta">
             <span class="tgn-v42-freplies">${(post.comments || []).length} odp.</span>
@@ -1092,13 +1117,13 @@ window.HomeComponent = {
     setTimeout(() => window.FloatingAiWidget && window.FloatingAiWidget.sync(), 20);
 
     return `
-      <section class="panel-3d tgn-v42-shell" style="grid-column: span 2;">
+      <section class="panel-3d tgn-v42-shell">
         
         <!-- 1. Hero z kompaktową wyszukiwarką -->
         <div class="tgn-v42-hero">
           <div>
             <span class="tgn-v42-eyebrow">TGN Global Golf</span>
-            <h1 class="tgn-v42-title">Witaj, ${firstName}</h1>
+            <h1 class="tgn-v42-title">Witaj, ${_v43Esc(firstName)}</h1>
           </div>
           <div class="tgn-v42-search-wrap">
             <div class="tgn-v42-search">
@@ -1157,11 +1182,11 @@ window.HomeComponent = {
                 <span>Kalendarz Turniejów 2027</span>
               </div>
               <strong style="font-size:0.94rem; color:#ffffff; display:block; margin-bottom:0.3rem; line-height:1.3;">
-                ${nextEvent.title}
+                ${_v43Esc(nextEvent.title)}
               </strong>
               <p style="font-size:0.73rem; color:#94a3b8; line-height:1.45; margin:0;">
-                ${nextEvent.date} • ${nextEvent.location}<br>
-                Dostępne miejsca: <strong style="color:var(--accent);">${nextEvent.spotsLeft}</strong>
+                ${_v43Esc(nextEvent.date)} • ${_v43Esc(nextEvent.location)}<br>
+                Dostępne miejsca: <strong style="color:var(--accent);">${nextEvent.spotsLeft || 0}</strong>
               </p>
             </div>
             <span style="margin-top:0.75rem; display:inline-flex; align-items:center; gap:5px; font-size:0.73rem; font-weight:700; color:var(--blue);">
@@ -1174,5 +1199,3 @@ window.HomeComponent = {
     `;
   }
 };
-
-var HomeComponent = window.HomeComponent;
