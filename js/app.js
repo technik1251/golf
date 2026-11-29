@@ -1,7 +1,7 @@
 /* =========================================================================
-   GŁÓWNY KONTROLER APLIKACJI TGN v42.0 (js/app.js)
-   - Router zakładek, autoryzacja, baza localStorage i Panel Administratora
-   - Strona Główna oraz dymek AI zostały wydzielone do js/home.js
+   GŁÓWNY KONTROLER APLIKACJI TGN v43.0 (js/app.js)
+   - Bezpieczny router z obsługą błędów i auto-loaderem js/home.js
+   - Synchronizacja Torby 3D, Koszyka i Forum z localStorage
    ========================================================================= */
 
 window.DefaultUser = window.DefaultUser || {
@@ -25,8 +25,12 @@ window.ensureAllPortalDataReady = function() {
     };
   }
 
+  if (!window.AppData.user || typeof window.AppData.user !== 'object') {
+    window.AppData.user = { ...window.DefaultUser };
+  }
+
   if (typeof StoreComponent !== 'undefined' && StoreComponent.ensureStoreDataInitialized) {
-    StoreComponent.ensureStoreDataInitialized();
+    try { StoreComponent.ensureStoreDataInitialized(); } catch (e) { console.error(e); }
   }
 
   if (!window.AppData.homeHubState) {
@@ -42,14 +46,14 @@ window.ensureAllPortalDataReady = function() {
     };
   }
 
-  if (!window.AppData.chatMessages || window.AppData.chatMessages.length === 0) {
+  if (!Array.isArray(window.AppData.chatMessages) || window.AppData.chatMessages.length === 0) {
     window.AppData.chatMessages = [
       { sender: "Tomek_PGA (Support)", text: "Witamy na czacie TGN! W czym możemy dziś pomóc?", type: "incoming" },
       { sender: "Janusz_G (HCP 9.4)", text: "Ktoś gra w weekend na Modrym Lesie lub w Binowie?", type: "incoming" }
     ];
   }
 
-  if (!window.AppData.forumPosts || window.AppData.forumPosts.length === 0) {
+  if (!Array.isArray(window.AppData.forumPosts) || window.AppData.forumPosts.length === 0) {
     window.AppData.forumPosts = [
       {
         id: 501, pinned: true, catKey: "EQUIPMENT", category: "Sprzęt & Fitting",
@@ -86,7 +90,13 @@ window.ensureAllPortalDataReady = function() {
     }
     const savedCart = localStorage.getItem('tgn_persistent_cart');
     if (savedCart) {
-      window.AppData.cart = JSON.parse(savedCart);
+      const parsedCart = JSON.parse(savedCart);
+      if (Array.isArray(parsedCart)) window.AppData.cart = parsedCart;
+    }
+    const savedBag = localStorage.getItem('tgn_user_bag_v33');
+    if (savedBag) {
+      const parsedBag = JSON.parse(savedBag);
+      if (Array.isArray(parsedBag) && parsedBag.length > 0) window.AppData.bag = parsedBag;
     }
   } catch (e) {}
 };
@@ -132,7 +142,7 @@ window.AdminDashboardComponent = {
     `).join('');
 
     return `
-      <section class="panel-3d" style="grid-column: span 2; max-width:1220px; margin:0 auto; padding:1.35rem; border-color:var(--gold) !important;">
+      <section class="panel-3d" style="grid-column: 1 / -1; max-width:1220px; width:100%; margin:0 auto; padding:1.35rem; border-color:var(--gold) !important;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.2rem;">
           <h2 style="margin:0; color:var(--gold);">PANEL ADMINISTRATORA SKLEPU & FORUM (TGN CMS)</h2>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -273,7 +283,6 @@ window.auth = {
     }
 
     window.app.switchTab(startTab);
-    if (window.FloatingAiWidget) window.FloatingAiWidget.sync();
     if (msg) window.app.showToast(msg);
   },
 
@@ -284,7 +293,7 @@ window.auth = {
     const adminNavBtn = document.getElementById('navAdminBtn');
     if (adminNavBtn) adminNavBtn.style.display = isAdmin ? 'inline-block' : 'none';
 
-    const userFirstName = (window.AppData.user && window.AppData.user.name) ? window.AppData.user.name.split(' ')[0] : 'Marek';
+    const userFirstName = (window.AppData.user && window.AppData.user.name) ? String(window.AppData.user.name).split(' ')[0] : 'Marek';
     const headerInfo = document.getElementById('headerRightInfo');
     if (headerInfo) {
       headerInfo.innerHTML = `
@@ -300,7 +309,7 @@ window.auth = {
     }
 
     if (typeof window.StoreComponent !== 'undefined' && window.StoreComponent.syncGlobalCartDrawer) {
-      window.StoreComponent.syncGlobalCartDrawer();
+      try { window.StoreComponent.syncGlobalCartDrawer(); } catch (e) {}
     }
   },
 
@@ -338,6 +347,31 @@ window.app = {
     window.app.switchTab('sklep');
   },
 
+  ensureHomeLoaded: function(callback) {
+    if (window.HomeComponent && typeof window.HomeComponent.render === 'function') {
+      callback();
+      return;
+    }
+    const existing = document.getElementById('tgnDynamicHomeLoader');
+    if (existing) return;
+    const s = document.createElement('script');
+    s.id = 'tgnDynamicHomeLoader';
+    s.src = './js/home.js?v=' + Date.now();
+    s.onload = () => {
+      if (window.HomeComponent && typeof window.HomeComponent.render === 'function') {
+        callback();
+      } else {
+        const c = document.getElementById('appContainer');
+        if (c) c.innerHTML = '<div class="panel-3d" style="padding:1.2rem; color:#fca5a5;">Plik js/home.js został pobrany, ale nie uruchomił HomeComponent (sprawdź składnię pliku).</div>';
+      }
+    };
+    s.onerror = () => {
+      const c = document.getElementById('appContainer');
+      if (c) c.innerHTML = '<div class="panel-3d" style="padding:1.2rem; color:#fca5a5;">Nie znaleziono pliku ./js/home.js (sprawdź wielkość liter w nazwie pliku na GitHubie).</div>';
+    };
+    document.head.appendChild(s);
+  },
+
   switchTab: function(tabName) {
     window.ensureAllPortalDataReady();
     const container = document.getElementById('appContainer');
@@ -352,7 +386,14 @@ window.app = {
         container.innerHTML = ProfileAndBagComponent.render();
       } else {
         container.style.gridTemplateColumns = "1fr";
-        if (tabName === 'home' && window.HomeComponent) container.innerHTML = window.HomeComponent.render();
+        if (tabName === 'home') {
+          if (window.HomeComponent && typeof window.HomeComponent.render === 'function') {
+            container.innerHTML = window.HomeComponent.render();
+          } else {
+            container.innerHTML = '<div class="panel-3d" style="padding:1.5rem; text-align:center; color:var(--text-muted);">Ładowanie Strony Głównej...</div>';
+            window.app.ensureHomeLoaded(() => window.app.switchTab('home'));
+          }
+        }
         else if (tabName === 'sklep' && typeof StoreComponent !== 'undefined') container.innerHTML = StoreComponent.render();
         else if (tabName === 'forum' && typeof ForumComponent !== 'undefined') container.innerHTML = ForumComponent.render();
         else if (tabName === 'pola' && typeof PolishCoursesComponent !== 'undefined') container.innerHTML = PolishCoursesComponent.render();
@@ -363,24 +404,31 @@ window.app = {
         else if (tabName === 'chat' && typeof ChatComponent !== 'undefined') {
           container.innerHTML = ChatComponent.render();
           setTimeout(window.app.scrollChatToBottom, 50);
-        } else if (window.HomeComponent) {
+        } else if (window.HomeComponent && typeof window.HomeComponent.render === 'function') {
           container.innerHTML = window.HomeComponent.render();
         }
       }
     } catch (err) {
       console.error('Błąd renderowania zakładki:', err);
-      if (window.HomeComponent) container.innerHTML = window.HomeComponent.render();
-    }
-
-    document.querySelectorAll('#mainNav button').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === tabName);
-    });
-
-    if (typeof StoreComponent !== 'undefined' && StoreComponent.syncGlobalCartDrawer) {
-      StoreComponent.syncGlobalCartDrawer();
-    }
-    if (window.FloatingAiWidget) {
-      window.FloatingAiWidget.sync();
+      container.innerHTML = `
+        <div class="panel-3d" style="padding:1.3rem; max-width:640px; margin:1rem auto; border-color:#f87171 !important;">
+          <strong style="color:#fca5a5; display:block; margin-bottom:0.4rem;">Wystąpił błąd podczas wyświetlania zakładki (${tabName})</strong>
+          <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:0.8rem;">Szczegóły: ${err.message}</p>
+          <button type="button" class="btn-mini-tool" style="border-color:var(--accent); color:var(--accent);" onclick="localStorage.removeItem('tgn_home_featured_c2c_v41'); location.reload();">
+            Odśwież stronę
+          </button>
+        </div>
+      `;
+    } finally {
+      document.querySelectorAll('#mainNav button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      if (typeof StoreComponent !== 'undefined' && StoreComponent.syncGlobalCartDrawer) {
+        try { StoreComponent.syncGlobalCartDrawer(); } catch (e) {}
+      }
+      if (window.FloatingAiWidget && typeof window.FloatingAiWidget.sync === 'function') {
+        try { window.FloatingAiWidget.sync(); } catch (e) {}
+      }
     }
   },
 
@@ -572,6 +620,7 @@ window.app = {
     window.AppData.bag.unshift({
       id: Date.now(), name, loft, val, cpoOffer: "1 500 PLN", speed: "126 mph", smash: "1.44", attack: "+1.5°", cond: "Nowy", imgUrl: finalImg
     });
+    try { localStorage.setItem('tgn_user_bag_v33', JSON.stringify(window.AppData.bag)); } catch (e) {}
     window.app.switchTab('profile');
     window.app.showToast('Dodano kij do Twojej torby: ' + name);
   },
@@ -659,7 +708,11 @@ window.app = {
   },
 
   openChat: function(sellerName) {
-    window.app.switchTab('chat');
+    if (typeof ChatComponent !== 'undefined') {
+      window.app.switchTab('chat');
+    } else if (window.FloatingAiWidget) {
+      window.FloatingAiWidget.open('CHAT');
+    }
     window.app.showToast('Otwarto czat z: ' + sellerName);
   },
 
@@ -668,8 +721,10 @@ window.app = {
     if (!input || !input.value.trim()) return;
     window.AppData.chatMessages.push({ sender: window.AppData.user.name, text: input.value.trim(), type: "outgoing" });
     input.value = '';
-    document.getElementById('appContainer').innerHTML = ChatComponent.render();
-    window.app.scrollChatToBottom();
+    if (typeof ChatComponent !== 'undefined') {
+      document.getElementById('appContainer').innerHTML = ChatComponent.render();
+      window.app.scrollChatToBottom();
+    }
   },
 
   scrollChatToBottom: function() {
@@ -707,9 +762,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedSession = localStorage.getItem('tgn_user');
   if (savedSession) {
     try {
-      window.AppData.user = JSON.parse(savedSession);
-      if (!window.AppData.user.role) window.AppData.user.role = 'CLIENT';
-      window.auth.enterApp();
-    } catch (e) {}
+      const parsedUser = JSON.parse(savedSession);
+      if (parsedUser && typeof parsedUser === 'object') {
+        window.AppData.user = parsedUser;
+        if (!window.AppData.user.role) window.AppData.user.role = 'CLIENT';
+        window.auth.enterApp();
+      } else {
+        localStorage.removeItem('tgn_user');
+      }
+    } catch (e) {
+      console.error('Błąd odczytu sesji:', e);
+      localStorage.removeItem('tgn_user');
+    }
   }
 });
