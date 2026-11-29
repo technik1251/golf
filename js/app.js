@@ -1,8 +1,7 @@
 /* =========================================================================
-   GŁÓWNY KONTROLER APLIKACJI TGN v53.0 (js/app.js)
-   - Pływający pasek nawigacji 3D dopasowany szerokością i stylem do Hero
-   - Wklęsły dok 3D na zakładki + wypukła aktywna pigułka (zero nachodzenia na logo)
-   - Pigułka gracza z imieniem i HCP po prawej + wyszukiwarka live + powiadomienia
+   GŁÓWNY KONTROLER APLIKACJI TGN v53.1 (js/app.js)
+   - Pływający pasek nawigacji 3D bez przycisków Czat i Panel CMS
+   - Panel CMS dostępny z menu pod awatarem profilu; Czat w dolnym widgetcie AI & Czat
    - Koszyk widoczny wyłącznie w zakładce Sklep
    ========================================================================= */
 
@@ -57,7 +56,7 @@
         inset 0 -1px 0 rgba(126, 242, 73, 0.12);
     }
 
-    /* 2. LOGO 3D — SZTYWNE, NIGDY NIE NACHODZI NA NAWIGACJĘ */
+    /* 2. LOGO 3D */
     .tgn-hdr-logo {
       display: inline-flex;
       align-items: center;
@@ -455,11 +454,6 @@
       }
       .tgn-nav-more-wrap { display: none !important; }
       .tgn-mob-only-tab { display: inline-flex !important; }
-      .tgn-mob-admin-tab {
-        color: #fde047 !important;
-        border-color: rgba(250, 204, 21, 0.4) !important;
-        background: rgba(250, 204, 21, 0.12) !important;
-      }
     }
   `;
   document.head.appendChild(style);
@@ -569,7 +563,7 @@ window.saveForumToDB = function() {
 };
 
 // =========================================================================
-// KONTROLER GÓRNEGO PASKA 3D v53.0
+// KONTROLER GÓRNEGO PASKA 3D v53.1
 // =========================================================================
 window.HeaderUI = {
   unreadCount: 3,
@@ -921,11 +915,6 @@ window.auth = {
     const cartCount = (window.AppData.cart || []).reduce((s, i) => s + (i.qty || 1), 0);
     const isAdmin = u.role === 'ADMIN';
 
-    const adminNavBtn = document.getElementById('navAdminBtn');
-    if (adminNavBtn) adminNavBtn.style.display = isAdmin ? 'flex' : 'none';
-    const adminNavMob = document.getElementById('navAdminBtnMobile');
-    if (adminNavMob) adminNavMob.style.display = isAdmin ? 'inline-flex' : 'none';
-
     const headerInfo = document.getElementById('headerRightInfo');
     if (headerInfo) {
       const notifCount = window.HeaderUI ? window.HeaderUI.unreadCount : 0;
@@ -974,7 +963,7 @@ window.auth = {
           </div>
         </div>
 
-        <!-- Pigułka Gracza 3D (Awatar + Imię + HCP) -->
+        <!-- Pigułka Gracza 3D (Awatar + Imię + HCP) — tu znajduje się Panel CMS -->
         <div class="tgn-hdr-profile-wrap" onclick="event.stopPropagation()">
           <button type="button" class="tgn-hdr-avatar-btn" title="Konto i ustawienia" onclick="window.HeaderUI.toggleMenu('profile')">
             <span class="tgn-hdr-avatar-ring ${isAdmin ? 'is-admin' : ''}">
@@ -1157,7 +1146,7 @@ window.app = {
       });
       const moreTrigger = document.getElementById('tgnMoreToggleBtn');
       if (moreTrigger) {
-        moreTrigger.classList.toggle('has-active', ['pola', 'cpo', 'chat', 'admin'].includes(tabName));
+        moreTrigger.classList.toggle('has-active', ['pola', 'cpo'].includes(tabName));
       }
       if (typeof StoreComponent !== 'undefined' && StoreComponent.syncGlobalCartDrawer) {
         try { StoreComponent.syncGlobalCartDrawer(); } catch (e) {}
@@ -1445,10 +1434,15 @@ window.app = {
   },
 
   openChat: function(sellerName) {
-    if (typeof ChatComponent !== 'undefined') {
-      window.app.switchTab('chat');
-    } else if (window.FloatingAiWidget) {
+    if (window.FloatingAiWidget && typeof window.FloatingAiWidget.open === 'function') {
       window.FloatingAiWidget.open('CHAT');
+      const inp = document.getElementById('tgnAiPopInput');
+      if (inp) {
+        inp.placeholder = `Napisz do: ${sellerName}...`;
+        setTimeout(() => inp.focus(), 60);
+      }
+    } else if (typeof ChatComponent !== 'undefined') {
+      window.app.switchTab('chat');
     }
     window.app.showToast('Otwarto czat z: ' + sellerName);
   },
