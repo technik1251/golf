@@ -1,480 +1,755 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v45.0 (js/home.js)
-   - Jednoliniowa, kompaktowa karta "Oferta dnia • Pro Shop"
-   - Pozioma karuzela (1 pasek) dla "Wyróżnionych na Giełdzie C2C"
-   - Spójny dół: Forum + Kalendarz 2027 z kafelkiem daty
+   MODUŁ STRONY GŁÓWNEJ TGN v46.0 (js/home.js)
+   - Styl: Emerald Dark Glass & Lime Accent ("Pasja. Sprzęt. Społeczność.")
+   - Hero z awatarami + 5-modułowy pasek + 2-kolumnowy układ (Forum/Sklep/C2C + Kalendarz/Ranking)
    - Samodzielny pływający dymek AI & Czat (lewy dolny róg)
    ========================================================================= */
 
-(function injectHomeV45Styles() {
+(function injectHomeV46Styles() {
   [
     'tgnHomeV25Styles', 'tgnHomeV26Styles', 'tgnHomeV27Styles',
     'tgnCleanHomeV38Styles', 'tgnHomeV39Styles', 'tgnHomeV40Styles',
     'tgnHomeV401Styles', 'tgnHomeV41Styles', 'tgnHomeV42Styles',
-    'tgnHomeV43Styles', 'tgnHomeV44Styles', 'tgnHomeV45Styles'
+    'tgnHomeV43Styles', 'tgnHomeV44Styles', 'tgnHomeV45Styles', 'tgnHomeV46Styles'
   ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.remove();
   });
 
   const style = document.createElement('style');
-  style.id = 'tgnHomeV45Styles';
+  style.id = 'tgnHomeV46Styles';
   style.textContent = `
-    .panel-3d {
-      background: linear-gradient(180deg, rgba(10, 20, 24, 0.94), rgba(6, 13, 17, 0.96)) !important;
-      border: 1px solid rgba(148, 163, 184, 0.16) !important;
-      border-radius: 20px !important;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.62) !important;
+    :root {
+      --tgn-lime: #7ce846;
+      --tgn-lime-strong: #58d636;
+      --tgn-glass-bg: rgba(11, 24, 18, 0.84);
+      --tgn-glass-border: rgba(124, 232, 70, 0.22);
     }
 
-    .tgn-v42-shell {
-      max-width: 1220px;
+    .tgn-v46-wrap {
+      max-width: 1260px;
       width: 100%;
       margin: 0 auto;
-      padding: 1.2rem 1.35rem 4.5rem !important;
+      padding: 0.35rem 0 4.5rem !important;
       grid-column: 1 / -1;
       min-width: 0;
       box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
     }
 
-    /* 1. Kompaktowy Hero */
-    .tgn-v42-hero {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      gap: 1.25rem;
-      padding: 0.9rem 1.2rem;
-      margin-bottom: 0.9rem;
-      border-radius: 15px;
-      border: 1px solid rgba(74, 222, 128, 0.24);
+    /* 1. HERO BANNER */
+    .tgn-v46-hero {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 295px;
+      padding: 2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid rgba(124, 232, 70, 0.28);
       background:
-        linear-gradient(120deg, rgba(6, 18, 22, 0.95) 35%, rgba(10, 34, 26, 0.82) 100%),
-        url('https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+        radial-gradient(circle at 12% 15%, rgba(124, 232, 70, 0.22), transparent 44%),
+        linear-gradient(96deg, rgba(6, 16, 12, 0.95) 0%, rgba(7, 19, 14, 0.82) 44%, rgba(6, 16, 12, 0.28) 76%, rgba(6, 16, 12, 0.62) 100%),
+        url('https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1600&q=85') center 30%/cover no-repeat;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
-    .tgn-v42-eyebrow {
-      display: block;
-      font-size: 0.58rem;
+    .tgn-v46-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+    }
+    .tgn-v46-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.1rem;
+      color: var(--tgn-lime);
+      margin-bottom: 0.45rem;
     }
-    .tgn-v42-title {
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: #f8fafc;
-      letter-spacing: -0.3px;
-      margin: 0;
-      white-space: nowrap;
+    .tgn-v46-hero-h1 {
+      font-size: 2.65rem;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.6px;
+      color: #ffffff;
+      margin: 0 0 0.55rem 0;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
     }
-    .tgn-v42-search-wrap {
-      display: flex;
-      justify-content: flex-end;
-      width: 100%;
-      min-width: 0;
+    .tgn-v46-hero-h1 span {
+      color: var(--tgn-lime);
     }
-    .tgn-v42-search {
+    .tgn-v46-hero-sub {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      letter-spacing: 0.3px;
+      margin: 0 0 1.35rem 0;
+    }
+    .tgn-v46-hero-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      width: 100%;
-      max-width: 440px;
-      background: rgba(5, 13, 17, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 10px;
-      padding: 0.24rem 0.28rem 0.24rem 0.72rem;
-      transition: border-color 0.2s;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
-    .tgn-v42-search:focus-within { border-color: var(--accent); }
-    .tgn-v42-search svg { color: #94a3b8; flex-shrink: 0; }
-    .tgn-v42-search input {
-      flex: 1; background: transparent; border: none; color: #f8fafc;
-      font-size: 0.76rem; outline: none; min-width: 0;
+    .tgn-v46-cta-lime {
+      background: linear-gradient(135deg, #86ef4c, #4ade42);
+      color: #05220c;
+      border: none;
+      border-radius: 999px;
+      padding: 0.72rem 1.45rem;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(124, 232, 70, 0.35);
+      transition: transform 0.2s, filter 0.2s;
     }
-    .tgn-v42-search input::placeholder { color: #64748b; }
-    .tgn-v42-search button {
-      background: var(--accent); color: #052e16; border: none; border-radius: 7px;
-      padding: 0.38rem 0.9rem; font-size: 0.73rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    .tgn-v46-cta-lime:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
     }
-
-    /* 2. Pasek 6 działów */
-    .tgn-v42-dock {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
+    .tgn-v46-members {
+      display: inline-flex;
+      align-items: center;
       gap: 0.6rem;
-      margin-bottom: 1rem;
     }
-    .tgn-v42-dock-item {
-      background: linear-gradient(155deg, rgba(16, 30, 36, 0.9), rgba(8, 16, 20, 0.95));
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 12px;
-      padding: 0.65rem 0.7rem;
+    .tgn-v46-avatars {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
-      min-width: 0;
     }
-    .tgn-v42-dock-item:hover { transform: translateY(-2px); background: rgba(20, 38, 45, 0.95); }
-    .tgn-v42-dock-item.tone-green:hover { border-color: rgba(74, 222, 128, 0.65); }
-    .tgn-v42-dock-item.tone-blue:hover { border-color: rgba(56, 189, 248, 0.65); }
-    .tgn-v42-dock-item.tone-gold:hover { border-color: rgba(250, 204, 21, 0.65); }
+    .tgn-v46-avatars img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #091811;
+      margin-left: -8px;
+      background: #1e293b;
+    }
+    .tgn-v46-avatars img:first-child { margin-left: 0; }
+    .tgn-v46-members span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+    .tgn-v46-script-quote {
+      position: absolute;
+      right: 2rem;
+      bottom: 1.5rem;
+      font-family: 'Brush Script MT', 'Segoe Script', 'Snell Roundhand', cursive;
+      font-style: italic;
+      font-size: 2rem;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+      transform: rotate(-8deg);
+      pointer-events: none;
+      z-index: 2;
+    }
 
-    .tgn-v42-dock-ico {
-      width: 32px; height: 32px; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    /* 2. PASEK 5 MODUŁÓW (DOCK) */
+    .tgn-v46-dock {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
     }
-    .tone-green .tgn-v42-dock-ico { background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.3); color: var(--accent); }
-    .tone-blue .tgn-v42-dock-ico { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: var(--blue); }
-    .tone-gold .tgn-v42-dock-ico { background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.3); color: var(--gold); }
-
-    .tgn-v42-dock-txt { min-width: 0; }
-    .tgn-v42-dock-txt strong {
-      display: block; font-size: 0.75rem; font-weight: 800; color: #f8fafc;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .tgn-v42-dock-txt span {
-      display: block; font-size: 0.63rem; color: #94a3b8;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-
-    /* 3. NOWY, ZWARCIUTKI PASEK "OFERTA DNIA • PRO SHOP" (1 rząd na PC i mobile) */
-    .tgn-v45-deal {
+    .tgn-v46-dock-card {
+      background: linear-gradient(160deg, rgba(16, 36, 25, 0.88), rgba(8, 19, 14, 0.95));
+      border: 1px solid var(--tgn-glass-border);
+      border-radius: 15px;
+      padding: 0.85rem 1rem;
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      background: linear-gradient(135deg, rgba(14, 28, 30, 0.92), rgba(7, 15, 20, 0.96));
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-left: 3px solid var(--accent);
-      border-radius: 13px;
-      padding: 0.55rem 0.85rem;
-      margin-bottom: 1.25rem;
+      justify-content: space-between;
+      gap: 0.65rem;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
       min-width: 0;
     }
-    .tgn-v45-deal:hover {
-      border-color: rgba(74, 222, 128, 0.55);
-      background: linear-gradient(135deg, rgba(16, 34, 34, 0.96), rgba(8, 18, 22, 0.98));
+    .tgn-v46-dock-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--tgn-lime);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(124, 232, 70, 0.14);
     }
-    .tgn-v45-deal-thumb {
-      width: 50px;
-      height: 50px;
-      border-radius: 9px;
-      background: #ffffff;
+    .tgn-v46-dock-left {
+      display: flex;
+      align-items: center;
+      gap: 0.72rem;
+      min-width: 0;
+    }
+    .tgn-v46-dock-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(124, 232, 70, 0.12);
+      border: 1px solid rgba(124, 232, 70, 0.3);
+      color: var(--tgn-lime);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .tgn-v45-deal-thumb img {
-      width: 100%; height: 100%; object-fit: contain; padding: 3px;
-    }
-    .tgn-v45-deal-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .tgn-v45-deal-kicker {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.58rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2px;
-    }
-    .tgn-v45-deal-save {
-      background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      color: var(--accent);
-      padding: 0 5px;
-      border-radius: 4px;
-      font-size: 0.56rem;
-    }
-    .tgn-v45-deal-name {
+    .tgn-v46-dock-txt { min-width: 0; }
+    .tgn-v46-dock-txt strong {
+      display: block;
       font-size: 0.84rem;
       font-weight: 800;
       color: #f8fafc;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 1.25;
     }
-    .tgn-v45-deal-spec {
-      font-size: 0.66rem;
+    .tgn-v46-dock-txt span {
+      display: block;
+      font-size: 0.67rem;
       color: #94a3b8;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 1px;
     }
-    .tgn-v45-deal-price-inline {
-      display: none;
-      align-items: baseline;
-      gap: 0.4rem;
-      margin-top: 2px;
-    }
-    .tgn-v45-deal-right {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+    .tgn-v46-dock-chev {
+      color: #94a3b8;
       flex-shrink: 0;
-    }
-    .tgn-v45-deal-price-desk {
-      text-align: right;
-      line-height: 1.15;
-    }
-    .tgn-v45-deal-arrow {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: rgba(74, 222, 128, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      color: var(--accent);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      transition: transform 0.2s, color 0.2s;
+    }
+    .tgn-v46-dock-card:hover .tgn-v46-dock-chev {
+      color: var(--tgn-lime);
+      transform: translateX(2px);
     }
 
-    /* 4. POZIOMA KARUZELA (1 PASEK) "WYRÓŻNIONE NA GIEŁDZIE C2C" */
-    .tgn-v45-c2c-head {
+    /* 3. GŁÓWNA SIATKA 2-KOLUMNOWA (LEWA 1.9fr / PRAWA 1fr) */
+    .tgn-v46-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      gap: 1.05rem;
+      align-items: start;
+    }
+    .tgn-v46-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      min-width: 0;
+    }
+
+    /* Szklany panel sekcji */
+    .tgn-v46-panel {
+      background: linear-gradient(165deg, rgba(13, 29, 21, 0.9), rgba(7, 16, 12, 0.96));
+      border: 1px solid var(--tgn-glass-border);
+      border-radius: 18px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.52);
+      min-width: 0;
+      overflow: hidden;
+    }
+    .tgn-v46-panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.7rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
+      margin-bottom: 0.9rem;
     }
-    .tgn-v45-c2c-title {
-      display: flex;
+    .tgn-v46-panel-title {
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      min-width: 0;
-    }
-    .tgn-v45-c2c-title h3 {
-      font-size: 0.8rem;
+      gap: 0.55rem;
+      font-size: 1rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #e2e8f0;
+      color: #f8fafc;
       margin: 0;
     }
-    .tgn-v45-c2c-controls {
+    .tgn-v46-panel-title .ico {
+      color: var(--tgn-lime);
+      display: inline-flex;
+    }
+    .tgn-v46-panel-title small {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .tgn-v46-pill-btn {
+      background: rgba(124, 232, 70, 0.1);
+      border: 1px solid rgba(124, 232, 70, 0.35);
+      color: #d9f99d;
+      border-radius: 999px;
+      padding: 0.36rem 0.85rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tgn-v46-pill-btn:hover {
+      background: var(--tgn-lime);
+      color: #05220c;
+    }
+
+    /* 4. FORUM GOLFOWE Z ZAKŁADKAMI I MINIATURKAMI */
+    .tgn-v46-forum-tabs {
       display: flex;
       align-items: center;
       gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 0.85rem;
+      padding-bottom: 2px;
     }
-    .tgn-v45-nav-arrows {
-      display: inline-flex;
-      gap: 0.25rem;
-    }
-    .tgn-v45-nav-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .tgn-v46-forum-tabs::-webkit-scrollbar { display: none; }
+    .tgn-v46-ftab {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: #cbd5e1;
+      border-radius: 999px;
+      padding: 0.38rem 0.85rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.18s;
+    }
+    .tgn-v46-ftab:hover {
+      border-color: rgba(124, 232, 70, 0.45);
+      color: #fff;
+    }
+    .tgn-v46-ftab.active {
+      background: var(--tgn-lime);
+      border-color: var(--tgn-lime);
+      color: #05220c;
+      font-weight: 800;
+    }
+
+    .tgn-v46-forum-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .tgn-v46-frow {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.72rem 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      border-radius: 10px;
+      transition: background 0.18s;
+      min-width: 0;
+    }
+    .tgn-v46-frow:first-child { border-top: none; }
+    .tgn-v46-frow:hover { background: rgba(124, 232, 70, 0.07); }
+    .tgn-v46-frow-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-width: 0;
+      flex: 1;
+    }
+    .tgn-v46-fthumb {
+      width: 58px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0f2419;
+    }
+    .tgn-v46-fbody { min-width: 0; flex: 1; }
+    .tgn-v46-ftitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tgn-v46-fmeta {
+      font-size: 0.69rem;
+      color: #94a3b8;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tgn-v46-fmeta strong { color: #cbd5e1; font-weight: 600; }
+
+    .tgn-v46-frow-right {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-shrink: 0;
+    }
+    .tgn-v46-fstat {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 600;
+      min-width: 38px;
+    }
+    .tgn-v46-fbadge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      min-width: 68px;
+      text-align: center;
+    }
+    .tgn-v46-fbadge.hot {
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      color: #fff;
+    }
+    .tgn-v46-fbadge.new {
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #05220c;
+    }
+    .tgn-v46-fbadge.std {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+
+    /* 5. SKLEP GOLFOWY / WYRÓŻNIONE C2C (JASNE KARTY PRODUKTOWE) */
+    .tgn-v46-shop-switch {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .tgn-v46-sw-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
       cursor: pointer;
       transition: 0.18s;
     }
-    .tgn-v45-nav-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(250, 204, 21, 0.1);
+    .tgn-v46-sw-btn.active {
+      background: var(--tgn-lime);
+      color: #05220c;
     }
-    .tgn-v42-sec-link {
-      background: none; border: none; color: var(--accent); font-size: 0.74rem;
-      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-    }
-    .tgn-v42-sec-link:hover { text-decoration: underline; }
-    .tgn-v42-promote-btn {
-      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.55);
-      color: var(--gold); border-radius: 8px; padding: 0.3rem 0.68rem;
-      font-size: 0.7rem; font-weight: 800; cursor: pointer; transition: 0.2s; white-space: nowrap;
-    }
-    .tgn-v42-promote-btn:hover { background: var(--gold); color: #052e16; }
 
-    /* Pasek przewijany poziomo (3 karty na PC, 2 + krawędź 3. na telefonie) */
-    .tgn-v45-c2c-track {
+    .tgn-v46-prod-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .tgn-v46-prod-track {
       display: flex;
       gap: 0.75rem;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding-bottom: 4px;
-      margin-bottom: 1.25rem;
       width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
+      padding: 2px 0;
     }
-    .tgn-v45-c2c-track::-webkit-scrollbar { display: none; }
+    .tgn-v46-prod-track::-webkit-scrollbar { display: none; }
 
-    .tgn-v45-c2c-card {
-      flex: 0 0 calc((100% - 1.5rem) / 3.18);
-      min-width: 240px;
+    .tgn-v46-white-card {
+      flex: 0 0 calc((100% - 2.25rem) / 4);
+      min-width: 175px;
       scroll-snap-align: start;
-      background: linear-gradient(155deg, rgba(20, 28, 25, 0.9), rgba(8, 15, 19, 0.96));
-      border: 1px solid rgba(250, 204, 21, 0.28);
+      background: #ffffff;
       border-radius: 14px;
-      padding: 0.7rem;
+      padding: 0.75rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       position: relative;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s;
       box-sizing: border-box;
+      border: 1px solid rgba(255, 255, 255, 0.85);
     }
-    .tgn-v45-c2c-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    .tgn-v46-white-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
     }
-    .tgn-v42-img-box {
-      width: 100%; height: 110px; background: radial-gradient(circle at center, #ffffff 68%, #eef2f6 100%);
-      border-radius: 10px; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; margin-bottom: 0.5rem; position: relative;
-    }
-    .tgn-v42-img-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
-    .tgn-v42-badge-prom {
-      position: absolute; top: 6px; left: 6px; background: linear-gradient(90deg, #facc15, #f59e0b);
-      color: #052e16; font-size: 0.52rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; text-transform: uppercase;
-    }
-    .tgn-v42-unpin-btn {
-      position: absolute; top: 6px; right: 6px; background: rgba(220, 38, 38, 0.92); color: #fff;
-      border: none; border-radius: 5px; padding: 2px 6px; font-size: 0.58rem; font-weight: 800; cursor: pointer;
-    }
-    .tgn-v42-item-meta {
-      font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--gold);
-      display: flex; justify-content: space-between; align-items: center; gap: 4px;
-    }
-    .tgn-v42-item-name {
-      font-size: 0.77rem; font-weight: 700; color: #f8fafc; line-height: 1.28;
-      margin: 0.2rem 0 0.35rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .tgn-v42-seller-line { font-size: 0.64rem; color: #94a3b8; margin-bottom: 0.42rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v42-item-foot {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;
-      padding-top: 0.42rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .tgn-v42-chat-mini {
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--blue); border-radius: 6px; padding: 3px 8px; font-size: 0.65rem; font-weight: 700; cursor: pointer;
-    }
-    .tgn-v42-chat-mini:hover { background: var(--blue); color: #041e2b; }
-
-    /* 5. Dół: Forum + Kalendarz 2027 */
-    .tgn-v44-bottom {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 0.9rem;
-      align-items: stretch;
+    .tgn-v46-wcard-img {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
-    }
-    .tgn-v44-bottom > * {
-      min-width: 0 !important;
-      max-width: 100% !important;
-      box-sizing: border-box;
-    }
-
-    .tgn-v44-forum-box {
-      background: linear-gradient(155deg, rgba(14, 27, 34, 0.92), rgba(7, 15, 20, 0.97));
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 15px;
-      padding: 0.95rem 1.05rem;
+      height: 112px;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 0.55rem;
       overflow: hidden;
     }
-    .tgn-v44-card-head {
+    .tgn-v46-wcard-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+      transition: transform 0.25s;
+    }
+    .tgn-v46-white-card:hover .tgn-v46-wcard-img img { transform: scale(1.05); }
+    .tgn-v46-disc-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--tgn-lime);
+      color: #05220c;
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .tgn-v46-disc-badge.gold {
+      background: #facc15;
+      color: #05220c;
+    }
+    .tgn-v46-wcard-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.28;
+      margin-bottom: 0.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2em;
+    }
+    .tgn-v46-wcard-sub {
+      font-size: 0.64rem;
+      color: #64748b;
+      margin-bottom: 0.45rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tgn-v46-wcard-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 0.35rem;
+      margin-top: 0.25rem;
     }
-    .tgn-v44-card-head-title {
+    .tgn-v46-wcard-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .tgn-v46-wcard-price strong {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #15803d;
+    }
+    .tgn-v46-wcard-price span {
+      font-size: 0.68rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+    .tgn-v46-wcard-cart {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0c2618;
+      color: var(--tgn-lime);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s, background 0.18s, color 0.18s;
+    }
+    .tgn-v46-wcard-cart:hover {
+      background: var(--tgn-lime);
+      color: #05220c;
+      transform: scale(1.08);
+    }
+    .tgn-v46-carousel-next {
+      position: absolute;
+      right: -6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(9, 24, 17, 0.94);
+      border: 1.5px solid rgba(124, 232, 70, 0.6);
+      color: var(--tgn-lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+      z-index: 3;
+      transition: 0.18s;
+    }
+    .tgn-v46-carousel-next:hover {
+      background: var(--tgn-lime);
+      color: #05220c;
+    }
+
+    /* 6. PRAWA KOLUMNA: KALENDARZ 2027 */
+    .tgn-v46-cal-card {
+      position: relative;
+      background:
+        linear-gradient(150deg, rgba(10, 26, 19, 0.92) 30%, rgba(7, 19, 14, 0.72) 100%),
+        url('https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=800&q=80') right bottom/cover no-repeat;
+      border: 1px solid var(--tgn-glass-border);
+      border-radius: 18px;
+      padding: 1.15rem 1.2rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.52);
+      overflow: hidden;
+    }
+    .tgn-v46-cal-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+      margin-top: 0.35rem;
+    }
+    .tgn-v46-date-badge {
+      width: 68px;
+      min-width: 68px;
+      border-radius: 14px;
+      background: rgba(6, 18, 12, 0.85);
+      border: 1px solid rgba(124, 232, 70, 0.35);
+      padding: 0.5rem 0.35rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .tgn-v46-date-dow {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+    .tgn-v46-date-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.1;
+      margin: 2px 0;
+    }
+    .tgn-v46-date-mon {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--tgn-lime);
+      text-transform: uppercase;
+    }
+    .tgn-v46-cal-info { flex: 1; min-width: 0; }
+    .tgn-v46-cal-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.28;
+      margin: 0 0 0.35rem 0;
+    }
+    .tgn-v46-cal-loc {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      margin-bottom: 0.8rem;
+      line-height: 1.35;
+    }
+    .tgn-v46-cal-loc svg { color: var(--tgn-lime); flex-shrink: 0; margin-top: 1px; }
+    .tgn-v46-cal-btn {
+      background: linear-gradient(135deg, #86ef4c, #4ade42);
+      color: #05220c;
+      border: none;
+      border-radius: 999px;
+      padding: 0.48rem 1rem;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
+      transition: transform 0.18s, filter 0.18s;
+    }
+    .tgn-v46-cal-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    /* 7. PRAWA KOLUMNA: TOP UŻYTKOWNICY */
+    .tgn-v46-rank-list {
+      display: flex;
+      flex-direction: column;
       gap: 0.45rem;
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #e2e8f0;
+      margin-bottom: 0.85rem;
+    }
+    .tgn-v46-rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.5rem 0.6rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .tgn-v46-rank-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
       min-width: 0;
     }
-    .tgn-v44-forum-list { display: flex; flex-direction: column; gap: 0.45rem; }
-    .tgn-v44-forum-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
-      padding: 0.55rem 0.65rem; background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06); border-left: 3px solid var(--blue);
-      border-radius: 10px; cursor: pointer; transition: background 0.18s, border-color 0.18s; min-width: 0;
+    .tgn-v46-rank-num {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #cbd5e1;
+      width: 14px;
+      text-align: center;
     }
-    .tgn-v44-forum-row:hover { background: rgba(56, 189, 248, 0.09); border-color: rgba(56, 189, 248, 0.35); }
-    .tgn-v44-forum-body { flex: 1; min-width: 0; }
-    .tgn-v44-forum-title {
-      font-size: 0.78rem; font-weight: 700; color: #f1f5f9; line-height: 1.32;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;
+    .tgn-v46-rank-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .tgn-v44-forum-sub { font-size: 0.64rem; color: #94a3b8; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v44-forum-right { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; color: #94a3b8; }
-    .tgn-v44-reply-pill {
-      display: inline-flex; align-items: center; background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28); color: var(--blue); font-size: 0.65rem;
-      font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+    .tgn-v46-rank-pts {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #d9f99d;
+      white-space: nowrap;
+    }
+    .tgn-v46-rank-cta {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(124, 232, 70, 0.35);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tgn-v46-rank-cta:hover {
+      background: rgba(124, 232, 70, 0.16);
+      color: var(--tgn-lime);
     }
 
-    .tgn-v44-event-card {
-      background: linear-gradient(155deg, rgba(14, 28, 36, 0.94), rgba(6, 14, 20, 0.98));
-      border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 15px; padding: 0.95rem 1.05rem;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
-      cursor: pointer; transition: border-color 0.2s, transform 0.2s; overflow: hidden;
-    }
-    .tgn-v44-event-card:hover { border-color: var(--blue); transform: translateY(-2px); }
-    .tgn-v44-spots-pill {
-      background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.38);
-      color: var(--accent); font-size: 0.62rem; font-weight: 800; padding: 2px 8px;
-      border-radius: 999px; white-space: nowrap; flex-shrink: 0;
-    }
-    .tgn-v44-event-main { display: flex; align-items: flex-start; gap: 0.8rem; min-width: 0; }
-    .tgn-v44-date-tile {
-      width: 58px; min-width: 58px; border-radius: 11px; overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(4, 12, 18, 0.85);
-      text-align: center; flex-shrink: 0;
-    }
-    .tgn-v44-date-month { background: rgba(56, 189, 248, 0.22); color: var(--blue); font-size: 0.58rem; font-weight: 800; letter-spacing: 0.8px; padding: 3px 4px; text-transform: uppercase; }
-    .tgn-v44-date-day { color: #ffffff; font-size: 0.82rem; font-weight: 900; padding: 6px 4px 2px; line-height: 1.1; }
-    .tgn-v44-date-year { color: #64748b; font-size: 0.56rem; font-weight: 700; padding-bottom: 5px; }
-    .tgn-v44-event-info { flex: 1; min-width: 0; }
-    .tgn-v44-event-title { font-size: 0.92rem; font-weight: 800; color: #f8fafc; line-height: 1.3; margin: 0 0 0.35rem 0; word-break: break-word; }
-    .tgn-v44-event-loc { display: flex; align-items: flex-start; gap: 5px; font-size: 0.72rem; color: #94a3b8; line-height: 1.35; }
-    .tgn-v44-event-loc svg { flex-shrink: 0; margin-top: 2px; color: var(--blue); }
-    .tgn-v44-event-cta {
-      width: 100%; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--blue); border-radius: 9px; padding: 0.52rem 0.85rem; font-size: 0.75rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: background 0.2s, color 0.2s;
-    }
-    .tgn-v44-event-card:hover .tgn-v44-event-cta { background: var(--blue); color: #041e2b; }
-
-    /* 6. Modal wyróżniania ogłoszenia C2C */
+    /* 8. MODAL WYRÓŻNIANIA OGŁOSZENIA C2C */
     #tgnPromoteC2cOverlay {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -482,91 +757,107 @@
     }
     .tgn-prom-modal {
       width: 100%; max-width: 500px; max-height: 90dvh; overflow-y: auto;
-      background: linear-gradient(165deg, #0e2228, #061014);
-      border: 1.5px solid var(--gold); border-radius: 18px; padding: 1.15rem 1.25rem;
+      background: linear-gradient(165deg, #0d2219, #06100c);
+      border: 1.5px solid var(--tgn-lime); border-radius: 18px; padding: 1.15rem 1.25rem;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
     }
     .tgn-prom-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; background: rgba(0, 0, 0, 0.45); padding: 0.26rem; border-radius: 10px; margin: 0.75rem 0 0.9rem; }
     .tgn-prom-tab { background: transparent; border: none; color: #94a3b8; padding: 0.46rem; border-radius: 7px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
-    .tgn-prom-tab.active { background: var(--gold); color: #052e16; }
+    .tgn-prom-tab.active { background: var(--tgn-lime); color: #05220c; }
     .tgn-prom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-bottom: 0.75rem; }
     .tgn-prom-grid label { display: block; font-size: 0.62rem; color: #94a3b8; text-transform: uppercase; margin-bottom: 3px; font-weight: 700; }
     .tgn-prom-grid input, .tgn-prom-grid select { width: 100%; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px; padding: 0.46rem 0.6rem; color: #fff; font-size: 0.76rem; outline: none; }
-    .tgn-prom-grid select option { background: #09161b; color: #fff; }
+    .tgn-prom-grid select option { background: #091612; color: #fff; }
     .tgn-prom-bag-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 0.6rem 0.75rem; margin-bottom: 0.45rem; }
 
-    /* 7. Pływający dymek AI & Czat */
+    /* 9. PŁYWAJĄCY DYMEK AI & CZAT (LEWY DOLNY RÓG) */
     #tgnFloatingAiBtn {
       position: fixed !important; bottom: 20px !important; left: 20px !important;
-      background: rgba(8, 22, 30, 0.95) !important; color: #f8fafc !important;
-      border: 1.5px solid rgba(56, 189, 248, 0.75) !important; border-radius: 30px !important;
+      background: rgba(8, 22, 16, 0.95) !important; color: #f8fafc !important;
+      border: 1.5px solid rgba(124, 232, 70, 0.72) !important; border-radius: 30px !important;
       padding: 0.62rem 1.05rem !important; font-size: 0.8rem !important; font-weight: 800 !important;
       display: none; align-items: center !important; gap: 7px !important; cursor: pointer !important;
       z-index: 8600 !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78), 0 0 16px rgba(56, 189, 248, 0.22) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78), 0 0 18px rgba(124, 232, 70, 0.2) !important;
       transition: transform 0.2s !important;
     }
     #tgnFloatingAiBtn:hover { transform: scale(1.04) !important; }
-    .tgn-ai-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; flex-shrink: 0; }
+    .tgn-ai-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tgn-lime); box-shadow: 0 0 8px var(--tgn-lime); flex-shrink: 0; }
     #tgnFloatingAiPopup {
       position: fixed !important; bottom: 76px !important; left: 20px !important;
       width: 370px; max-width: calc(100vw - 24px);
-      background: linear-gradient(165deg, #0d1f26, #061014);
-      border: 1.5px solid rgba(56, 189, 248, 0.65); border-radius: 18px;
+      background: linear-gradient(165deg, #0d2219, #06100c);
+      border: 1.5px solid rgba(124, 232, 70, 0.6); border-radius: 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92); z-index: 9500 !important;
       display: none; flex-direction: column; overflow: hidden;
     }
     .tgn-ai-pop-head { padding: 0.8rem 1rem; background: rgba(0, 0, 0, 0.45); border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; }
     .tgn-ai-pop-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; padding: 0.55rem 0.8rem 0; }
     .tgn-ai-pop-tab { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); color: #94a3b8; border-radius: 8px; padding: 0.42rem; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
-    .tgn-ai-pop-tab.active.ai { background: var(--blue); color: #041e2b; border-color: var(--blue); }
-    .tgn-ai-pop-tab.active.chat { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .tgn-ai-pop-tab.active.ai { background: var(--tgn-lime); color: #05220c; border-color: var(--tgn-lime); }
+    .tgn-ai-pop-tab.active.chat { background: #38bdf8; color: #041e2b; border-color: #38bdf8; }
     .tgn-ai-pop-msgs { height: 230px; overflow-y: auto; padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
     .tgn-pop-msg { font-size: 0.74rem; line-height: 1.4; padding: 0.5rem 0.72rem; border-radius: 10px; max-width: 92%; }
-    .tgn-pop-msg.bot { background: rgba(56, 189, 248, 0.12); border-left: 3px solid var(--blue); color: #f1f5f9; align-self: flex-start; }
-    .tgn-pop-msg.incoming { background: rgba(255, 255, 255, 0.07); border-left: 3px solid var(--gold); color: #f1f5f9; align-self: flex-start; }
-    .tgn-pop-msg.user { background: rgba(74, 222, 128, 0.16); border-right: 3px solid var(--accent); color: #dcfce7; align-self: flex-end; }
+    .tgn-pop-msg.bot { background: rgba(124, 232, 70, 0.12); border-left: 3px solid var(--tgn-lime); color: #f1f5f9; align-self: flex-start; }
+    .tgn-pop-msg.incoming { background: rgba(255, 255, 255, 0.07); border-left: 3px solid #facc15; color: #f1f5f9; align-self: flex-start; }
+    .tgn-pop-msg.user { background: rgba(56, 189, 248, 0.16); border-right: 3px solid #38bdf8; color: #e0f2fe; align-self: flex-end; }
     .tgn-ai-pop-chips { display: flex; gap: 0.35rem; overflow-x: auto; padding: 0 0.85rem 0.55rem; white-space: nowrap; scrollbar-width: none; }
     .tgn-ai-pop-chips::-webkit-scrollbar { display: none; }
     .tgn-ai-pop-input { display: flex; gap: 0.4rem; padding: 0.65rem 0.85rem; background: rgba(0, 0, 0, 0.4); border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .tgn-ai-pop-input input { flex: 1; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px; padding: 0.48rem 0.65rem; color: #fff; font-size: 0.76rem; outline: none; min-width: 0; }
     .tgn-ai-pop-input button { border: none; border-radius: 8px; padding: 0 0.9rem; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
 
-    @media (max-width: 960px) {
-      .tgn-v42-dock { grid-template-columns: repeat(3, 1fr); }
-      .tgn-v45-c2c-card { flex: 0 0 43%; min-width: 195px; }
-      .tgn-v44-bottom { grid-template-columns: 1fr; }
+    /* RESPONSYWNOŚĆ TABLET / MOBILE */
+    @media (max-width: 1080px) {
+      .tgn-v46-dock { grid-template-columns: repeat(3, 1fr); }
+      .tgn-v46-grid { grid-template-columns: 1fr; }
+      .tgn-v46-white-card { flex: 0 0 31%; }
     }
     @media (max-width: 768px) {
-      .tgn-v42-shell { padding: 0.8rem 0.8rem 4.5rem !important; }
-      .tgn-v42-hero { grid-template-columns: 1fr; gap: 0.65rem; padding: 0.85rem 0.9rem; }
-      .tgn-v42-title { font-size: 1.18rem; }
-      .tgn-v42-search { max-width: 100%; }
-      .tgn-v42-dock { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 0.85rem; }
-      .tgn-v42-dock-item { padding: 0.6rem 0.65rem; gap: 0.5rem; }
-      .tgn-v42-dock-ico { width: 30px; height: 30px; }
-      .tgn-v42-dock-txt strong { font-size: 0.74rem; }
-      .tgn-v42-dock-txt span { font-size: 0.61rem; }
+      .tgn-v46-wrap { gap: 0.85rem; padding: 0 0 4.5rem !important; }
+      .tgn-v46-hero {
+        min-height: 215px;
+        padding: 1.25rem 1.1rem;
+        border-radius: 16px;
+      }
+      .tgn-v46-eyebrow { font-size: 0.62rem; letter-spacing: 1.8px; }
+      .tgn-v46-hero-h1 { font-size: 1.68rem; }
+      .tgn-v46-hero-sub { font-size: 0.8rem; margin-bottom: 1rem; }
+      .tgn-v46-cta-lime { padding: 0.58rem 1.1rem; font-size: 0.78rem; }
+      .tgn-v46-script-quote { display: none; }
 
-      /* Mobile Oferta Dnia: nadal 1 zgrabny wiersz bez dzielenia w pionie */
-      .tgn-v45-deal { padding: 0.55rem 0.68rem; gap: 0.65rem; margin-bottom: 1.05rem; }
-      .tgn-v45-deal-thumb { width: 46px; height: 46px; }
-      .tgn-v45-deal-name { font-size: 0.78rem; }
-      .tgn-v45-deal-spec,
-      .tgn-v45-deal-price-desk { display: none; }
-      .tgn-v45-deal-price-inline { display: flex; }
+      /* Poziomy pasek 5 modułów na telefonie (przewijany w bok, zero ściany kafelków) */
+      .tgn-v46-dock {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        gap: 0.55rem;
+        padding-bottom: 2px;
+      }
+      .tgn-v46-dock::-webkit-scrollbar { display: none; }
+      .tgn-v46-dock-card {
+        flex: 0 0 178px;
+        scroll-snap-align: start;
+        padding: 0.68rem 0.75rem;
+        border-radius: 13px;
+      }
+      .tgn-v46-dock-ico { width: 32px; height: 32px; }
+      .tgn-v46-dock-txt strong { font-size: 0.76rem; }
+      .tgn-v46-dock-txt span { font-size: 0.62rem; }
 
-      /* Mobile Karuzela C2C: 2 karty + wystająca krawędź 3. */
-      .tgn-v45-nav-arrows { display: none; }
-      .tgn-v45-c2c-track { gap: 0.55rem; margin-bottom: 1.1rem; }
-      .tgn-v45-c2c-card { flex: 0 0 45.5%; min-width: 152px; padding: 0.58rem; }
-      .tgn-v42-img-box { height: 88px; }
-      .tgn-v42-item-name { font-size: 0.73rem; }
+      .tgn-v46-panel, .tgn-v46-cal-card { padding: 0.95rem 0.9rem; border-radius: 15px; }
+      .tgn-v46-panel-title { font-size: 0.92rem; }
+      .tgn-v46-fthumb { width: 46px; height: 36px; }
+      .tgn-v46-ftitle { font-size: 0.78rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+      .tgn-v46-fstat.views { display: none; }
+      .tgn-v46-frow { gap: 0.5rem; padding: 0.6rem 0.25rem; }
+      .tgn-v46-frow-right { gap: 0.45rem; }
+      .tgn-v46-fbadge { min-width: auto; padding: 2px 7px; font-size: 0.6rem; }
 
-      .tgn-v44-forum-box,
-      .tgn-v44-event-card { padding: 0.85rem; }
-      .tgn-v44-forum-title { font-size: 0.75rem; }
-      .tgn-v44-event-title { font-size: 0.86rem; }
+      .tgn-v46-white-card { flex: 0 0 46%; min-width: 155px; padding: 0.62rem; }
+      .tgn-v46-wcard-img { height: 88px; }
+      .tgn-v46-carousel-next { display: none; }
       .tgn-prom-grid { grid-template-columns: 1fr; }
 
       #tgnFloatingAiBtn { bottom: 14px !important; left: 14px !important; padding: 0.55rem 0.9rem !important; font-size: 0.74rem !important; }
@@ -576,42 +867,44 @@
   document.head.appendChild(style);
 })();
 
-const _v43Esc = (str) => String(str || '')
+const _v46Esc = (str) => String(str || '')
   .replace(/&/g, '&amp;')
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&#39;')
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;');
 
-const _v44StripLeadingEmoji = (str) => String(str || '').replace(/^[^\p{L}\p{N}\[]+/u, '').trim();
+const _v46StripEmoji = (str) => String(str || '').replace(/^[^\p{L}\p{N}\[]+/u, '').trim();
 
-const _v43GetImg = (name, imgUrl) => {
+const _v46GetImg = (name, imgUrl) => {
   if (typeof ClubImageEngine !== 'undefined' && typeof ClubImageEngine.getClubVisualUrl === 'function') {
     return ClubImageEngine.getClubVisualUrl(name || 'Golf Club', imgUrl);
   }
   return imgUrl || 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=500&q=80';
 };
 
-const _v43GetFallback = (name) => {
+const _v46GetFallback = (name) => {
   if (typeof ClubImageEngine !== 'undefined' && typeof ClubImageEngine.getFallbackPhoto === 'function') {
     return ClubImageEngine.getFallbackPhoto(name || 'Golf Club');
   }
   return 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=500&q=80';
 };
 
-const _v42Icons = {
-  search: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
-  shop: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
-  forum: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
-  bag: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
-  flag: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>`,
-  trade: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>`,
-  market: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-  calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
-  pin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
-  arrow: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
-  chevron: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
-  chevronLeft: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`
+const _v46Icons = {
+  cart: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
+  cartSm: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
+  forum: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  msgSm: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  eye: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  trade: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>`,
+  calendar: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
+  calSm: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
+  bag: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+  trophy: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
+  crown: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2zm0-2L1 6l5.5 4L12 3l5.5 7L23 6l-2 10H3z"/></svg>`,
+  pin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  arrow: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+  chevron: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`
 };
 
 // =========================================================================
@@ -655,20 +948,6 @@ window.HomeFeaturedC2C = {
     try { localStorage.setItem(this.storageKey, JSON.stringify(list)); } catch (e) {}
   },
 
-  scrollTrack: function(dir) {
-    const track = document.getElementById('tgnC2cCarousel');
-    if (track) track.scrollBy({ left: dir * 300, behavior: 'smooth' });
-  },
-
-  removeAd: function(adId) {
-    const updated = this.getAds().filter(a => Number(a.id) !== Number(adId));
-    this.saveAds(updated);
-    if (window.app) {
-      window.app.switchTab('home');
-      window.app.showToast('Usunięto ogłoszenie z wyróżnionych.');
-    }
-  },
-
   openModal: function(tab = 'NEW') {
     this.modalTab = tab;
     if (typeof ProfileAndBagComponent !== 'undefined' && ProfileAndBagComponent.initSavedBag) {
@@ -701,9 +980,10 @@ window.HomeFeaturedC2C = {
     });
     this.saveAds(list);
     this.closeModal();
+    window.HomeComponent.showcaseTab = 'C2C';
     if (window.app) {
       window.app.switchTab('home');
-      window.app.showToast(`Wyróżniono na stronie głównej: ${club.name}`);
+      window.app.showToast(`Wyróżniono ogłoszenie na stronie głównej: ${club.name}`);
     }
   },
 
@@ -722,12 +1002,10 @@ window.HomeFeaturedC2C = {
 
     const u = (window.AppData && window.AppData.user) ? window.AppData.user : (window.DefaultUser || {});
     const list = this.getAds();
-    list.unshift({
-      id: Date.now(), title, category, price, cond,
-      seller: u.name || 'Gracz TGN', city, imgUrl
-    });
+    list.unshift({ id: Date.now(), title, category, price, cond, seller: u.name || 'Gracz TGN', city, imgUrl });
     this.saveAds(list);
     this.closeModal();
+    window.HomeComponent.showcaseTab = 'C2C';
     if (window.app) {
       window.app.switchTab('home');
       window.app.showToast(`Dodano wyróżnione ogłoszenie: ${title}`);
@@ -752,10 +1030,10 @@ window.HomeFeaturedC2C = {
       : bag.map(c => `
           <div class="tgn-prom-bag-row">
             <div style="min-width:0;">
-              <strong style="font-size:0.78rem; color:#fff; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v43Esc(c.name)}</strong>
-              <span style="font-size:0.66rem; color:#94a3b8;">${_v43Esc(c.loft)} • Stan: ${_v43Esc(c.cond)} • ${_v43Esc(c.val)}</span>
+              <strong style="font-size:0.78rem; color:#fff; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v46Esc(c.name)}</strong>
+              <span style="font-size:0.66rem; color:#94a3b8;">${_v46Esc(c.loft)} • Stan: ${_v46Esc(c.cond)} • ${_v46Esc(c.val)}</span>
             </div>
-            <button type="button" class="tgn-v42-promote-btn" style="flex-shrink:0;" onclick="window.HomeFeaturedC2C.promoteFromBag(${c.id})">Wyróżnij →</button>
+            <button type="button" class="tgn-v46-pill-btn" style="flex-shrink:0;" onclick="window.HomeFeaturedC2C.promoteFromBag(${c.id})">Wyróżnij →</button>
           </div>
         `).join('');
 
@@ -763,8 +1041,8 @@ window.HomeFeaturedC2C = {
       <div class="tgn-prom-modal" onclick="event.stopPropagation()">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <strong style="color:var(--gold); font-size:0.9rem;">Wyróżnij ogłoszenie na Stronie Głównej</strong>
-            <span style="display:block; font-size:0.68rem; color:#94a3b8;">Twoja oferta z Giełdy C2C trafi na ekran startowy TGN</span>
+            <strong style="color:var(--tgn-lime); font-size:0.92rem;">Wyróżnij ogłoszenie na Stronie Głównej</strong>
+            <span style="display:block; font-size:0.68rem; color:#94a3b8;">Twoja oferta trafi prosto do promowanej sekcji na ekranie startowym</span>
           </div>
           <button type="button" style="background:rgba(255,255,255,0.1); border:none; color:#fff; width:28px; height:28px; border-radius:50%; cursor:pointer;" onclick="window.HomeFeaturedC2C.closeModal()">✕</button>
         </div>
@@ -806,14 +1084,14 @@ window.HomeFeaturedC2C = {
             </div>
             <div>
               <label>Miasto</label>
-              <input type="text" id="promAdCity" value="${_v43Esc(u.city || 'Szczecin')}">
+              <input type="text" id="promAdCity" value="${_v46Esc(u.city || 'Szczecin')}">
             </div>
             <div style="grid-column:span 2;">
               <label>Link URL zdjęcia (opcjonalnie — puste pobierze automatycznie)</label>
               <input type="text" id="promAdImg" placeholder="https://...">
             </div>
           </div>
-          <button type="button" class="btn-primary" style="margin:0; padding:0.65rem;" onclick="window.HomeFeaturedC2C.submitNewAd()">
+          <button type="button" class="tgn-v46-cta-lime" style="width:100%; justify-content:center;" onclick="window.HomeFeaturedC2C.submitNewAd()">
             Opublikuj wyróżnione ogłoszenie
           </button>
         ` : bagHTML}
@@ -830,9 +1108,7 @@ window.FloatingAiWidget = {
   isOpen: false,
 
   ensureState: function() {
-    if (typeof window.ensureAllPortalDataReady === 'function') {
-      window.ensureAllPortalDataReady();
-    }
+    if (typeof window.ensureAllPortalDataReady === 'function') window.ensureAllPortalDataReady();
     if (!window.AppData) window.AppData = {};
     if (!window.AppData.homeHubState) {
       window.AppData.homeHubState = {
@@ -855,7 +1131,6 @@ window.FloatingAiWidget = {
 
   sync: function() {
     this.ensureState();
-
     let btn = document.getElementById('tgnFloatingAiBtn');
     if (!btn) {
       btn = document.createElement('button');
@@ -864,7 +1139,7 @@ window.FloatingAiWidget = {
       btn.onclick = () => window.FloatingAiWidget.toggle();
       document.body.appendChild(btn);
     }
-    btn.innerHTML = `<span class="tgn-ai-dot"></span>${_v42Icons.forum}<span>AI & Czat</span>`;
+    btn.innerHTML = `<span class="tgn-ai-dot"></span>${_v46Icons.msgSm}<span>AI & Czat</span>`;
 
     let popup = document.getElementById('tgnFloatingAiPopup');
     if (!popup) {
@@ -950,7 +1225,7 @@ window.FloatingAiWidget = {
       const msgs = window.AppData.homeHubState.aiMessages;
       msgs.push({ sender: 'Ty', type: 'user', text });
       const lower = text.toLowerCase();
-      let reply = 'Sprawdziłem ofertę TGN — wpisz model w wyszukiwarkę u góry lub otwórz Sklep, żeby sprawdzić warianty i Trade-In.';
+      let reply = 'Sprawdziłem ofertę TGN — otwórz Sklep lub Giełdę C2C, żeby sprawdzić dostępne warianty i wymianę Trade-In.';
       if (lower.includes('driver') || lower.includes('qi10') || lower.includes('ping')) {
         reply = 'Dla 96 mph sugeruję główkę 10K MOI (Qi10 Max lub Ping G430) na shafcie Stiff.';
       } else if (lower.includes('piłk') || lower.includes('pilk') || lower.includes('logo')) {
@@ -974,12 +1249,12 @@ window.FloatingAiWidget = {
     const msgsHTML = isAi
       ? (window.AppData.homeHubState.aiMessages || []).map(m => `
           <div class="tgn-pop-msg ${m.type === 'user' ? 'user' : 'bot'}">
-            <strong>${_v43Esc(m.sender)}:</strong> ${_v43Esc(m.text)}
+            <strong>${_v46Esc(m.sender)}:</strong> ${_v46Esc(m.text)}
           </div>
         `).join('')
       : (window.AppData.chatMessages || []).map(m => `
           <div class="tgn-pop-msg ${m.type === 'outgoing' ? 'user' : 'incoming'}">
-            <strong>${_v43Esc(m.sender)}:</strong> ${_v43Esc(m.text)}
+            <strong>${_v46Esc(m.sender)}:</strong> ${_v46Esc(m.text)}
           </div>
         `).join('');
 
@@ -991,14 +1266,11 @@ window.FloatingAiWidget = {
         </div>
         <button type="button" style="background:rgba(255,255,255,0.1); border:none; color:#fff; width:26px; height:26px; border-radius:50%; cursor:pointer;" onclick="window.FloatingAiWidget.close()">✕</button>
       </div>
-
       <div class="tgn-ai-pop-tabs">
         <button type="button" class="tgn-ai-pop-tab ai ${isAi ? 'active' : ''}" onclick="window.FloatingAiWidget.setMode('AI')">Asystent AI</button>
         <button type="button" class="tgn-ai-pop-tab chat ${!isAi ? 'active' : ''}" onclick="window.FloatingAiWidget.setMode('CHAT')">Czat Live</button>
       </div>
-
       <div class="tgn-ai-pop-msgs" id="tgnAiPopMsgs">${msgsHTML}</div>
-
       <div class="tgn-ai-pop-chips">
         ${isAi ? `
           <button type="button" class="btn-mini-tool" onclick="window.FloatingAiWidget.sendQuick('WEDGE_52')">Wedge 52°</button>
@@ -1009,10 +1281,9 @@ window.FloatingAiWidget = {
           <button type="button" class="btn-mini-tool" onclick="window.FloatingAiWidget.sendQuick('Mam pytanie o wycenę Trade-In.')">Pytanie o Trade-In</button>
         `}
       </div>
-
       <div class="tgn-ai-pop-input">
         <input type="text" id="tgnAiPopInput" placeholder="${isAi ? 'Zapytaj AI o sprzęt lub fitting...' : 'Napisz wiadomość...'}" onkeypress="if(event.key==='Enter'){ window.FloatingAiWidget.submitInput(); }">
-        <button type="button" style="background:${isAi ? 'var(--blue)' : 'var(--accent)'}; color:${isAi ? '#041e2b' : '#052e16'};" onclick="window.FloatingAiWidget.submitInput()">Wyślij</button>
+        <button type="button" style="background:${isAi ? 'var(--tgn-lime)' : '#38bdf8'}; color:#05220c;" onclick="window.FloatingAiWidget.submitInput()">Wyślij</button>
       </div>
     `;
 
@@ -1022,244 +1293,354 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v45.0
+// 3. RENDERER STRONY GŁÓWNEJ v46.0
 // =========================================================================
 window.HomeComponent = {
+  forumTab: 'NEW',     // 'NEW' | 'POPULAR' | 'MINE' | 'REPLIES'
+  showcaseTab: 'SHOP', // 'SHOP' | 'C2C'
+
+  setForumTab: function(tab) {
+    this.forumTab = tab;
+    if (window.app) window.app.switchTab('home');
+  },
+
+  setShowcaseTab: function(tab) {
+    this.showcaseTab = tab;
+    if (window.app) window.app.switchTab('home');
+  },
+
+  scrollShowcase: function() {
+    const track = document.getElementById('tgnV46ProdTrack');
+    if (track) track.scrollBy({ left: 260, behavior: 'smooth' });
+  },
+
   render: function() {
     if (typeof window.ensureAllPortalDataReady === 'function') {
       window.ensureAllPortalDataReady();
     }
 
     const u = (window.AppData && window.AppData.user) ? window.AppData.user : (window.DefaultUser || { name: 'Marek', role: 'CLIENT' });
-    const isAdmin = u.role === 'ADMIN';
-    const firstName = String(u.name || 'Golfista').split(' ')[0];
     const products = (window.AppData && Array.isArray(window.AppData.storeProducts)) ? window.AppData.storeProducts : [];
-    const forumPosts = (window.AppData && Array.isArray(window.AppData.forumPosts)) ? window.AppData.forumPosts : [];
-    const bagCount = (window.AppData && Array.isArray(window.AppData.bag)) ? window.AppData.bag.length : 0;
+    const allPosts = (window.AppData && Array.isArray(window.AppData.forumPosts)) ? [...window.AppData.forumPosts] : [];
     const featuredAds = window.HomeFeaturedC2C.getAds();
     const events = (window.AppData && Array.isArray(window.AppData.events2027)) ? window.AppData.events2027 : [];
     const nextEvent = events[0] || {
-      title: 'TGN Polish Masters Open 2027',
-      date: '15–17 Maja 2027',
-      location: 'Modry Las Golf Resort',
-      spotsLeft: 14
+      id: 1,
+      title: 'Wielki Finał Zimowej Ligi TGN 2027',
+      date: '24 Kwietnia 2027',
+      location: 'Warszawa / Szczecin / Kraków',
+      spotsLeft: 8
     };
 
-    const dateTokens = String(nextEvent.date || '15–17 Maja 2027').trim().split(/\s+/);
-    const evDay = dateTokens[0] || '2027';
-    const evMonth = (dateTokens[1] || 'TGN').slice(0, 3).toUpperCase();
-    const evYear = dateTokens[2] || '2027';
-    const cleanEvTitle = _v44StripLeadingEmoji(nextEvent.title);
-
-    // Zwarty, jednoliniowy pasek "Oferta dnia • Pro Shop"
-    const dealProd = products.find(p => p && p.oldPrice && p.oldPrice > p.price) || products[0];
-    let dealStripHTML = '';
-    if (dealProd) {
-      const dealImg = _v43GetImg(dealProd.name, dealProd.imgUrl);
-      const dealFallback = _v43GetFallback(dealProd.name);
-      const savings = dealProd.oldPrice && dealProd.oldPrice > dealProd.price ? (dealProd.oldPrice - dealProd.price) : 0;
-      const openDealFn = (typeof StoreComponent !== 'undefined' && StoreComponent.openProductPage)
-        ? `StoreComponent.openProductPage(${Number(dealProd.id)})`
-        : `window.app.switchTab('sklep')`;
-
-      dealStripHTML = `
-        <div class="tgn-v45-deal" onclick="${openDealFn}">
-          <div class="tgn-v45-deal-thumb">
-            <img src="${_v43Esc(dealImg)}" alt="${_v43Esc(dealProd.name)}" onerror="this.onerror=null; this.src='${_v43Esc(dealFallback)}';">
-          </div>
-          <div class="tgn-v45-deal-info">
-            <div class="tgn-v45-deal-kicker">
-              <span>Oferta dnia • Pro Shop</span>
-              ${savings > 0 ? `<span class="tgn-v45-deal-save">-${savings} zł</span>` : ''}
-            </div>
-            <div class="tgn-v45-deal-name">${_v43Esc(dealProd.name)}</div>
-            <div class="tgn-v45-deal-spec">${_v43Esc(dealProd.brand)} • ${_v43Esc(dealProd.spec || dealProd.loft)}</div>
-            <div class="tgn-v45-deal-price-inline">
-              <strong style="font-size:0.84rem; color:#ffffff;">${dealProd.price} zł</strong>
-              ${savings > 0 ? `<span style="font-size:0.68rem; color:#64748b; text-decoration:line-through;">${dealProd.oldPrice} zł</span>` : ''}
-            </div>
-          </div>
-          <div class="tgn-v45-deal-right">
-            <div class="tgn-v45-deal-price-desk">
-              ${savings > 0 ? `<span style="display:block; font-size:0.66rem; color:#64748b; text-decoration:line-through;">${dealProd.oldPrice} zł</span>` : ''}
-              <strong style="font-size:0.96rem; color:#ffffff;">${dealProd.price} zł</strong>
-            </div>
-            <span class="tgn-v45-deal-arrow">${_v42Icons.chevron}</span>
-          </div>
-        </div>
-      `;
-    }
-
-    // 6 głównych działów
-    const dockModules = [
-      { tab: 'sklep', tone: 'tone-green', icon: _v42Icons.shop, title: 'Pro Shop & CPO', sub: `${products.length} ofert` },
-      { tab: 'marketplace', tone: 'tone-gold', icon: _v42Icons.market, title: 'Giełda C2C', sub: 'Ogłoszenia graczy' },
-      { tab: 'forum', tone: 'tone-blue', icon: _v42Icons.forum, title: 'Forum Golfowe', sub: `${forumPosts.length} tematów` },
-      { tab: 'profile', tone: 'tone-gold', icon: _v42Icons.bag, title: 'Moja Torba 3D', sub: `${bagCount}/14 kijów` },
-      { tab: 'pola', tone: 'tone-green', icon: _v42Icons.flag, title: 'Pola w Polsce', sub: '25 obiektów' },
-      { tab: 'cpo', tone: 'tone-blue', icon: _v42Icons.trade, title: 'Skup CPO', sub: 'Wycena kijów' }
+    // 5 głównych kafelków paska skrótów
+    const dockItems = [
+      { tab: 'sklep', icon: _v46Icons.cart, title: 'Sklep', sub: 'Najlepszy sprzęt' },
+      { tab: 'forum', icon: _v46Icons.forum, title: 'Forum', sub: 'Dyskutuj z nami' },
+      { tab: 'marketplace', icon: _v46Icons.trade, title: 'Giełda C2C', sub: 'Kupuj i sprzedawaj' },
+      { tab: 'wydarzenia', icon: _v46Icons.calendar, title: 'Kalendarz', sub: 'Wydarzenia i turnieje' },
+      { tab: 'profile', icon: _v46Icons.bag, title: 'Moja Torba 3D', sub: 'Sprawdź swój sprzęt' }
     ];
 
-    const dockHTML = dockModules.map(m => `
-      <div class="tgn-v42-dock-item ${m.tone}" onclick="window.app.switchTab('${m.tab}')">
-        <span class="tgn-v42-dock-ico">${m.icon}</span>
-        <div class="tgn-v42-dock-txt">
-          <strong>${m.title}</strong>
-          <span>${m.sub}</span>
+    const dockHTML = dockItems.map(item => `
+      <div class="tgn-v46-dock-card" onclick="window.app.switchTab('${item.tab}')">
+        <div class="tgn-v46-dock-left">
+          <span class="tgn-v46-dock-ico">${item.icon}</span>
+          <div class="tgn-v46-dock-txt">
+            <strong>${item.title}</strong>
+            <span>${item.sub}</span>
+          </div>
         </div>
+        <span class="tgn-v46-dock-chev">${_v46Icons.chevron}</span>
       </div>
     `).join('');
 
-    // Pozioma karuzela Wyróżnionych ogłoszeń C2C (przewijana w prawo)
-    const featuredC2cHTML = featuredAds.slice(0, 10).map(ad => {
-      const imgUrl = _v43GetImg(ad.title, ad.imgUrl);
-      const fallbackUrl = _v43GetFallback(ad.title);
-      const safeSellerJs = String(ad.seller || 'Sprzedawca').replace(/['"\\]/g, '');
+    // Filtrowanie i sortowanie wątków Forum według wybranej zakładki
+    let visiblePosts = [...allPosts];
+    if (this.forumTab === 'POPULAR') {
+      visiblePosts.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+    } else if (this.forumTab === 'MINE') {
+      const mine = visiblePosts.filter(p => String(p.author || '').toLowerCase().includes(String(u.name || '').split(' ')[0].toLowerCase()));
+      visiblePosts = mine.length > 0 ? mine : visiblePosts;
+    } else if (this.forumTab === 'REPLIES') {
+      visiblePosts.sort((a, b) => (b.comments || []).length - (a.comments || []).length);
+    }
+
+    const forumThumbs = [
+      'https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?auto=format&fit=crop&w=240&q=75',
+      'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=240&q=75',
+      'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=240&q=75'
+    ];
+
+    const forumRowsHTML = visiblePosts.slice(0, 3).map((post, idx) => {
+      const thumb = forumThumbs[idx % forumThumbs.length];
+      const cleanCat = _v46StripEmoji(post.category || 'Forum');
+      const repliesCount = (post.comments || []).length || (idx === 0 ? 62 : idx === 1 ? 21 : 15);
+      const viewsTxt = post.views || (idx === 0 ? '4.8k' : idx === 1 ? '1.2k' : '912');
+      const badgeHTML = idx === 0
+        ? `<span class="tgn-v46-fbadge hot">Gorący</span>`
+        : idx === 1
+          ? `<span class="tgn-v46-fbadge new">Nowy</span>`
+          : `<span class="tgn-v46-fbadge std">Wątek</span>`;
 
       return `
-        <div class="tgn-v45-c2c-card" onclick="window.app.switchTab('marketplace')">
-          <div>
-            <div class="tgn-v42-img-box">
-              <img src="${_v43Esc(imgUrl)}" alt="${_v43Esc(ad.title)}" onerror="this.onerror=null; this.src='${_v43Esc(fallbackUrl)}';">
-              <span class="tgn-v42-badge-prom">Wyróżnione</span>
-              ${isAdmin ? `<button type="button" class="tgn-v42-unpin-btn" onclick="event.stopPropagation(); window.HomeFeaturedC2C.removeAd(${Number(ad.id)})">✕ Odepnij</button>` : ''}
+        <div class="tgn-v46-frow" onclick="window.app.switchTab('forum')">
+          <div class="tgn-v46-frow-left">
+            <img class="tgn-v46-fthumb" src="${thumb}" alt="Wątek">
+            <div class="tgn-v46-fbody">
+              <div class="tgn-v46-ftitle">${_v46Esc(post.title)}</div>
+              <div class="tgn-v46-fmeta">
+                <strong>${_v46Esc(cleanCat)}</strong> • ${_v46Esc(post.date || 'Dzisiaj')} • przez ${_v46Esc(post.author || 'Gracz TGN')}
+              </div>
             </div>
-            <div class="tgn-v42-item-meta">
-              <span>${_v43Esc(ad.category || 'Sprzęt')}</span>
-              <span style="color:#94a3b8; font-weight:600;">${_v43Esc(ad.cond || '9/10')}</span>
-            </div>
-            <div class="tgn-v42-item-name">${_v43Esc(ad.title)}</div>
-            <div class="tgn-v42-seller-line">${_v43Esc(ad.seller || 'Gracz TGN')} • ${_v43Esc(ad.city || 'Polska')}</div>
           </div>
-          <div class="tgn-v42-item-foot">
-            <strong style="font-size:0.86rem; color:var(--gold);">${ad.price || 0} zł</strong>
-            <button type="button" class="tgn-v42-chat-mini" onclick="event.stopPropagation(); window.app.openChat('${safeSellerJs}')">Napisz</button>
+          <div class="tgn-v46-frow-right">
+            <span class="tgn-v46-fstat">${_v46Icons.msgSm} ${repliesCount}</span>
+            <span class="tgn-v46-fstat views">${_v46Icons.eye} ${viewsTxt}</span>
+            ${badgeHTML}
           </div>
         </div>
       `;
     }).join('');
 
-    // Feed Forum (3 ostatnie wpisy)
-    const borderColors = { EQUIPMENT: '#4ade80', COURSES: '#38bdf8', TECHNIQUE: '#facc15' };
-    const forumRowsHTML = forumPosts.slice(0, 3).map(post => {
-      const accentColor = borderColors[post.catKey] || '#38bdf8';
-      const cleanCat = _v44StripLeadingEmoji(post.category || 'Społeczność');
-      return `
-        <div class="tgn-v44-forum-row" style="border-left-color:${accentColor};" onclick="window.app.switchTab('forum')">
-          <div class="tgn-v44-forum-body">
-            <div class="tgn-v44-forum-title">${_v43Esc(post.title)}</div>
-            <div class="tgn-v44-forum-sub">${_v43Esc(cleanCat)} • ${_v43Esc(post.date || 'Dzisiaj')}</div>
-          </div>
-          <div class="tgn-v44-forum-right">
-            <span class="tgn-v44-reply-pill">${(post.comments || []).length} odp.</span>
-            ${_v42Icons.chevron}
-          </div>
+    // Jasne karty produktów (Sklep Golfowy lub Wyróżnione C2C)
+    const isShopMode = this.showcaseTab === 'SHOP';
+    const showcaseCardsHTML = isShopMode
+      ? products.slice(0, 8).map(prod => {
+          const imgUrl = _v46GetImg(prod.name, prod.imgUrl);
+          const fallbackUrl = _v46GetFallback(prod.name);
+          const discPct = (prod.oldPrice && prod.oldPrice > prod.price)
+            ? Math.round(((prod.oldPrice - prod.price) / prod.oldPrice) * 100)
+            : 0;
+          const openFn = (typeof StoreComponent !== 'undefined' && StoreComponent.openProductPage)
+            ? `StoreComponent.openProductPage(${Number(prod.id)})`
+            : `window.app.switchTab('sklep')`;
+
+          return `
+            <div class="tgn-v46-white-card" onclick="${openFn}">
+              <div>
+                <div class="tgn-v46-wcard-img">
+                  <img src="${_v46Esc(imgUrl)}" alt="${_v46Esc(prod.name)}" onerror="this.onerror=null; this.src='${_v46Esc(fallbackUrl)}';">
+                  ${discPct > 0 ? `<span class="tgn-v46-disc-badge">-${discPct}%</span>` : (prod.section === 'USED' ? `<span class="tgn-v46-disc-badge gold">CPO</span>` : '')}
+                </div>
+                <div class="tgn-v46-wcard-title">${_v46Esc(prod.name)}</div>
+              </div>
+              <div class="tgn-v46-wcard-foot">
+                <div class="tgn-v46-wcard-price">
+                  <strong>${prod.price} zł</strong>
+                  ${prod.oldPrice && prod.oldPrice > prod.price ? `<span>${prod.oldPrice} zł</span>` : ''}
+                </div>
+                <button type="button" class="tgn-v46-wcard-cart" title="Dodaj do koszyka" onclick="event.stopPropagation(); window.StoreComponent && window.StoreComponent.addItem(${Number(prod.id)}, false);">
+                  ${_v46Icons.cartSm}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('')
+      : featuredAds.slice(0, 8).map(ad => {
+          const imgUrl = _v46GetImg(ad.title, ad.imgUrl);
+          const fallbackUrl = _v46GetFallback(ad.title);
+          const safeSellerJs = String(ad.seller || 'Sprzedawca').replace(/['"\\]/g, '');
+
+          return `
+            <div class="tgn-v46-white-card" onclick="window.app.switchTab('marketplace')">
+              <div>
+                <div class="tgn-v46-wcard-img">
+                  <img src="${_v46Esc(imgUrl)}" alt="${_v46Esc(ad.title)}" onerror="this.onerror=null; this.src='${_v46Esc(fallbackUrl)}';">
+                  <span class="tgn-v46-disc-badge gold">C2C</span>
+                </div>
+                <div class="tgn-v46-wcard-title">${_v46Esc(ad.title)}</div>
+                <div class="tgn-v46-wcard-sub">${_v46Esc(ad.seller)} • ${_v46Esc(ad.city)}</div>
+              </div>
+              <div class="tgn-v46-wcard-foot">
+                <div class="tgn-v46-wcard-price">
+                  <strong>${ad.price} zł</strong>
+                </div>
+                <button type="button" class="tgn-v46-wcard-cart" title="Napisz do sprzedawcy" onclick="event.stopPropagation(); window.app.openChat('${safeSellerJs}');">
+                  ${_v46Icons.msgSm}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+    // Parsowanie daty wydarzenia
+    const dateTokens = String(nextEvent.date || '24 Kwietnia 2027').trim().split(/\s+/);
+    const evDayNum = (dateTokens[0] || '24').split(/[–-]/)[0];
+    const evMonthShort = (dateTokens[1] || 'KWI').slice(0, 3).toUpperCase();
+    const cleanEvTitle = _v46StripEmoji(nextEvent.title);
+
+    // Top Użytkownicy
+    const topUsers = [
+      { rank: 1, name: 'GolfMaster', pts: '12 450 pkt', crownColor: '#facc15' },
+      { rank: 2, name: 'BirdiePL', pts: '10 780 pkt', crownColor: '#cbd5e1' },
+      { rank: 3, name: 'TGN_Pro', pts: '9 230 pkt', crownColor: '#fb923c' }
+    ];
+
+    const leaderboardHTML = topUsers.map(item => `
+      <div class="tgn-v46-rank-row">
+        <div class="tgn-v46-rank-left">
+          <span class="tgn-v46-rank-num">${item.rank}</span>
+          <span style="color:${item.crownColor}; display:inline-flex;">${_v46Icons.crown}</span>
+          <span class="tgn-v46-rank-name">${item.name}</span>
         </div>
-      `;
-    }).join('');
+        <span class="tgn-v46-rank-pts">${item.pts}</span>
+      </div>
+    `).join('');
 
     setTimeout(() => window.FloatingAiWidget && window.FloatingAiWidget.sync(), 20);
 
     return `
-      <section class="panel-3d tgn-v42-shell">
-        
-        <!-- 1. Hero z kompaktową wyszukiwarką -->
-        <div class="tgn-v42-hero">
-          <div>
-            <span class="tgn-v42-eyebrow">TGN Global Golf</span>
-            <h1 class="tgn-v42-title">Witaj, ${_v43Esc(firstName)}</h1>
-          </div>
-          <div class="tgn-v42-search-wrap">
-            <div class="tgn-v42-search">
-              ${_v42Icons.search}
-              <input type="text" id="homeQuickSearch" placeholder="Szukaj sprzętu (np. Qi10, Vokey, Pro V1)..." onkeypress="if(event.key==='Enter'){ window.app.quickSearchFromHome(); }">
-              <button type="button" onclick="window.app.quickSearchFromHome()">Szukaj</button>
+      <div class="tgn-v46-wrap">
+
+        <!-- 1. HERO BANNER -->
+        <section class="tgn-v46-hero">
+          <div class="tgn-v46-hero-content">
+            <span class="tgn-v46-eyebrow">TGN GLOBAL GOLF</span>
+            <h1 class="tgn-v46-hero-h1">Pasja. Sprzęt. <span>Społeczność.</span></h1>
+            <p class="tgn-v46-hero-sub">Sklep • Forum • Giełda • Kalendarz</p>
+            <div class="tgn-v46-hero-actions">
+              <button type="button" class="tgn-v46-cta-lime" onclick="window.app.switchTab('forum')">
+                Dołącz do nas ${_v46Icons.arrow}
+              </button>
+              <div class="tgn-v46-members">
+                <div class="tgn-v46-avatars">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="Gracz 1">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="Gracz 2">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="Gracz 3">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="Gracz 4">
+                </div>
+                <span>+12k członków</span>
+              </div>
             </div>
           </div>
-        </div>
+          <div class="tgn-v46-script-quote">Golf łączy ludzi</div>
+        </section>
 
-        <!-- 2. Pasek 6 działów -->
-        <div class="tgn-v42-dock">
+        <!-- 2. PASEK 5 MODUŁÓW -->
+        <section class="tgn-v46-dock">
           ${dockHTML}
-        </div>
+        </section>
 
-        <!-- 3. Smukły pasek Oferty Dnia -->
-        ${dealStripHTML}
+        <!-- 3. UKŁAD 2-KOLUMNOWY -->
+        <div class="tgn-v46-grid">
 
-        <!-- 4. Wyróżnione na Giełdzie C2C (1 pasek przewijany w prawo) -->
-        <div class="tgn-v45-c2c-head">
-          <div class="tgn-v45-c2c-title">
-            <h3>Wyróżnione na Giełdzie C2C</h3>
-          </div>
-          <div class="tgn-v45-c2c-controls">
-            <button type="button" class="tgn-v42-promote-btn" onclick="window.HomeFeaturedC2C.openModal('NEW')">
-              + Wyróżnij
-            </button>
-            <div class="tgn-v45-nav-arrows">
-              <button type="button" class="tgn-v45-nav-btn" aria-label="Przewiń w lewo" onclick="window.HomeFeaturedC2C.scrollTrack(-1)">${_v42Icons.chevronLeft}</button>
-              <button type="button" class="tgn-v45-nav-btn" aria-label="Przewiń w prawo" onclick="window.HomeFeaturedC2C.scrollTrack(1)">${_v42Icons.chevron}</button>
-            </div>
-            <button type="button" class="tgn-v42-sec-link" style="color:var(--gold);" onclick="window.app.switchTab('marketplace')">
-              Giełda ${_v42Icons.arrow}
-            </button>
-          </div>
-        </div>
-        <div class="tgn-v45-c2c-track" id="tgnC2cCarousel">
-          ${featuredC2cHTML}
-        </div>
+          <!-- LEWA KOLUMNA: FORUM + SKLEP / C2C -->
+          <div class="tgn-v46-col">
 
-        <!-- 5. Forum + Kalendarz 2027 -->
-        <div class="tgn-v44-bottom">
-          <div class="tgn-v44-forum-box">
-            <div>
-              <div class="tgn-v44-card-head">
-                <span class="tgn-v44-card-head-title">
-                  <span style="color:var(--blue); display:inline-flex;">${_v42Icons.forum}</span>
-                  Ostatnio na forum
-                </span>
-                <button type="button" class="tgn-v42-sec-link" style="color:var(--blue);" onclick="window.app.switchTab('forum')">
-                  Wszystkie ${_v42Icons.arrow}
+            <!-- Forum Golfowe -->
+            <section class="tgn-v46-panel">
+              <div class="tgn-v46-panel-head">
+                <h2 class="tgn-v46-panel-title">
+                  <span class="ico">${_v46Icons.forum}</span>
+                  Forum Golfowe
+                </h2>
+                <button type="button" class="tgn-v46-pill-btn" onclick="window.app.switchTab('forum')">
+                  Zobacz wszystkie ${_v46Icons.arrow}
                 </button>
               </div>
-              <div class="tgn-v44-forum-list">
+
+              <div class="tgn-v46-forum-tabs">
+                <button type="button" class="tgn-v46-ftab ${this.forumTab === 'NEW' ? 'active' : ''}" onclick="window.HomeComponent.setForumTab('NEW')">Najnowsze</button>
+                <button type="button" class="tgn-v46-ftab ${this.forumTab === 'POPULAR' ? 'active' : ''}" onclick="window.HomeComponent.setForumTab('POPULAR')">Popularne</button>
+                <button type="button" class="tgn-v46-ftab ${this.forumTab === 'MINE' ? 'active' : ''}" onclick="window.HomeComponent.setForumTab('MINE')">Moje tematy</button>
+                <button type="button" class="tgn-v46-ftab ${this.forumTab === 'REPLIES' ? 'active' : ''}" onclick="window.HomeComponent.setForumTab('REPLIES')">Odpowiedzi</button>
+              </div>
+
+              <div class="tgn-v46-forum-list">
                 ${forumRowsHTML}
               </div>
-            </div>
-          </div>
+            </section>
 
-          <div class="tgn-v44-event-card" onclick="window.app.switchTab('wydarzenia')">
-            <div>
-              <div class="tgn-v44-card-head">
-                <span class="tgn-v44-card-head-title">
-                  <span style="color:var(--blue); display:inline-flex;">${_v42Icons.calendar}</span>
-                  Kalendarz 2027
-                </span>
-                <span class="tgn-v44-spots-pill">${nextEvent.spotsLeft || 0} wolnych miejsc</span>
-              </div>
-
-              <div class="tgn-v44-event-main">
-                <div class="tgn-v44-date-tile">
-                  <div class="tgn-v44-date-month">${_v43Esc(evMonth)}</div>
-                  <div class="tgn-v44-date-day">${_v43Esc(evDay)}</div>
-                  <div class="tgn-v44-date-year">${_v43Esc(evYear)}</div>
-                </div>
-                <div class="tgn-v44-event-info">
-                  <h4 class="tgn-v44-event-title">${_v43Esc(cleanEvTitle)}</h4>
-                  <div class="tgn-v44-event-loc">
-                    ${_v42Icons.pin}
-                    <span>${_v43Esc(nextEvent.location)}</span>
+            <!-- Sklep Golfowy + Przełącznik Wyróżnione C2C -->
+            <section class="tgn-v46-panel">
+              <div class="tgn-v46-panel-head">
+                <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                  <h2 class="tgn-v46-panel-title">
+                    <span class="ico">${isShopMode ? _v46Icons.cart : _v46Icons.trade}</span>
+                    ${isShopMode ? 'Sklep Golfowy <small>— Wybrane produkty</small>' : 'Giełda C2C <small>— Wyróżnione</small>'}
+                  </h2>
+                  <div class="tgn-v46-shop-switch">
+                    <button type="button" class="tgn-v46-sw-btn ${isShopMode ? 'active' : ''}" onclick="window.HomeComponent.setShowcaseTab('SHOP')">Pro Shop</button>
+                    <button type="button" class="tgn-v46-sw-btn ${!isShopMode ? 'active' : ''}" onclick="window.HomeComponent.setShowcaseTab('C2C')">Giełda C2C</button>
                   </div>
                 </div>
+
+                <div style="display:flex; align-items:center; gap:0.45rem;">
+                  ${!isShopMode ? `<button type="button" class="tgn-v46-pill-btn" onclick="window.HomeFeaturedC2C.openModal('NEW')">+ Wyróżnij</button>` : ''}
+                  <button type="button" class="tgn-v46-pill-btn" onclick="window.app.switchTab('${isShopMode ? 'sklep' : 'marketplace'}')">
+                    ${isShopMode ? 'Zobacz sklep' : 'Cała giełda'} ${_v46Icons.arrow}
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <button type="button" class="tgn-v44-event-cta">
-              Harmonogram i zapisy ${_v42Icons.arrow}
-            </button>
+              <div class="tgn-v46-prod-wrap">
+                <div class="tgn-v46-prod-track" id="tgnV46ProdTrack">
+                  ${showcaseCardsHTML}
+                </div>
+                <button type="button" class="tgn-v46-carousel-next" aria-label="Przewiń w prawo" onclick="window.HomeComponent.scrollShowcase()">
+                  ${_v46Icons.arrow}
+                </button>
+              </div>
+            </section>
+
           </div>
-        </div>
 
-      </section>
+          <!-- PRAWA KOLUMNA: KALENDARZ 2027 + TOP UŻYTKOWNICY -->
+          <div class="tgn-v46-col">
+
+            <!-- Kalendarz 2027 -->
+            <section class="tgn-v46-cal-card">
+              <div class="tgn-v46-panel-head" style="margin-bottom:0.7rem;">
+                <h2 class="tgn-v46-panel-title">
+                  <span class="ico">${_v46Icons.calendar}</span>
+                  Kalendarz 2027
+                </h2>
+                <button type="button" class="tgn-v46-pill-btn" onclick="window.app.switchTab('wydarzenia')">
+                  Zobacz pełny ${_v46Icons.arrow}
+                </button>
+              </div>
+
+              <div class="tgn-v46-cal-body">
+                <div class="tgn-v46-date-badge">
+                  <div class="tgn-v46-date-dow">SOB</div>
+                  <div class="tgn-v46-date-num">${_v46Esc(evDayNum)}</div>
+                  <div class="tgn-v46-date-mon">${_v46Esc(evMonthShort)}</div>
+                </div>
+                <div class="tgn-v46-cal-info">
+                  <h3 class="tgn-v46-cal-title">${_v46Esc(cleanEvTitle)}</h3>
+                  <div class="tgn-v46-cal-loc">
+                    ${_v46Icons.pin}
+                    <span>${_v46Esc(nextEvent.location)}</span>
+                  </div>
+                  <button type="button" class="tgn-v46-cal-btn" onclick="window.app.switchTab('wydarzenia')">
+                    ${_v46Icons.calSm} Dodaj do kalendarza
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Top Użytkownicy -->
+            <section class="tgn-v46-panel">
+              <div class="tgn-v46-panel-head" style="margin-bottom:0.75rem;">
+                <h2 class="tgn-v46-panel-title">
+                  <span class="ico" style="color:#facc15;">${_v46Icons.trophy}</span>
+                  Top Użytkownicy
+                </h2>
+              </div>
+
+              <div class="tgn-v46-rank-list">
+                ${leaderboardHTML}
+              </div>
+
+              <button type="button" class="tgn-v46-rank-cta" onclick="window.app.switchTab('forum')">
+                Zobacz ranking ${_v46Icons.arrow}
+              </button>
+            </section>
+
+          </div>
+
+        </div>
+      </div>
     `;
   }
 };
