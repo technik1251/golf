@@ -1,206 +1,181 @@
 /* =========================================================================
-   GŁÓWNY KONTROLER APLIKACJI TGN v53.1 (js/app.js)
-   - Pływający pasek nawigacji 3D bez przycisków Czat i Panel CMS
-   - Panel CMS dostępny z menu pod awatarem profilu; Czat w dolnym widgetcie AI & Czat
-   - Koszyk widoczny wyłącznie w zakładce Sklep
+   GŁÓWNY KONTROLER APLIKACJI TGN v56.0 — SLEEK OBSIDIAN & EMERALD HEADER
+   - Smukły pasek nawigacji dopasowany 1:1 do wizualizacji (bez ciężkich rantów 3D)
+   - Świecące podkreślenie aktywnej zakładki na PC + czyste pigułki na telefonie
+   - Panel CMS pod awatarem, Czat w dolnym widgetcie AI & Czat, Koszyk tylko w Sklepie
    ========================================================================= */
 
-(function injectHeader3DV53Styles() {
-  ['tgnHeader3DStyles', 'tgnHeader3DV53Styles'].forEach(id => {
+(function injectHeaderV56Styles() {
+  ['tgnHeader3DStyles', 'tgnHeader3DV53Styles', 'tgnHeaderV56Styles'].forEach(id => {
     const old = document.getElementById(id);
     if (old) old.remove();
   });
 
   const style = document.createElement('style');
-  style.id = 'tgnHeader3DV53Styles';
+  style.id = 'tgnHeaderV56Styles';
   style.textContent = `
-    /* 1. ZEWNĘTRZNY KONTENER PASKA — NA PC PŁYWAJĄCA RAMKA 3D */
+    /* 1. LEKKI, PEŁNOSZEROKOŚCIOWY PASEK NAWIGACJI (OBSIDIAN GLASS) */
     #tgnMainHeader.tgn-hdr-3d {
       position: sticky !important;
       top: 0 !important;
       z-index: 8400 !important;
       width: 100% !important;
-      padding: 0.65rem 1.15rem 0.35rem !important;
-      background: linear-gradient(180deg, rgba(4, 11, 8, 0.92) 0%, rgba(4, 11, 8, 0.55) 75%, transparent 100%) !important;
-      border: none !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
+      padding: 0 !important;
+      background:
+        radial-gradient(ellipse 40% 100% at 8% 0%, rgba(120, 232, 60, 0.14), transparent 70%),
+        rgba(6, 11, 8, 0.88) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
       box-sizing: border-box !important;
     }
 
-    /* WŁAŚCIWA PŁYWAJĄCA BELKA 3D (DOKŁADNA SZEROKOŚĆ HERO: 1480px) */
     .tgn-hdr-inner {
-      max-width: 1480px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 0.48rem 0.95rem;
+      padding: 0.55rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
-      min-height: 60px;
+      gap: 1rem;
+      min-height: 62px;
       box-sizing: border-box;
-      border-radius: 18px;
-      background:
-        radial-gradient(ellipse at 10% 0%, rgba(126, 242, 73, 0.2), transparent 44%),
-        radial-gradient(ellipse at 92% 100%, rgba(74, 222, 128, 0.1), transparent 45%),
-        linear-gradient(180deg, rgba(18, 40, 29, 0.95) 0%, rgba(8, 20, 15, 0.98) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(126, 242, 73, 0.28);
-      border-top-color: rgba(190, 255, 165, 0.42);
-      box-shadow:
-        0 18px 40px -8px rgba(0, 0, 0, 0.88),
-        0 4px 0 rgba(3, 10, 7, 0.96),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 rgba(126, 242, 73, 0.12);
     }
 
-    /* 2. LOGO 3D */
+    /* 2. LOGO */
     .tgn-hdr-logo {
       display: inline-flex;
       align-items: center;
-      gap: 0.58rem;
+      gap: 0.6rem;
       cursor: pointer;
       flex-shrink: 0;
       user-select: none;
-      position: relative;
-      z-index: 4;
-      padding-right: 0.35rem;
       white-space: nowrap;
-      transition: transform 0.18s ease;
+      transition: opacity 0.18s ease;
     }
-    .tgn-hdr-logo:hover { transform: translateY(-1px); }
+    .tgn-hdr-logo:hover { opacity: 0.92; }
     .tgn-hdr-emblem {
       width: 38px;
       height: 38px;
-      border-radius: 12px;
-      background: radial-gradient(circle at 30% 25%, rgba(163, 255, 110, 0.36), rgba(10, 34, 20, 0.96));
-      border: 1.5px solid rgba(126, 242, 73, 0.62);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, rgba(120, 232, 60, 0.28), rgba(10, 24, 15, 0.96));
+      border: 1.5px solid rgba(120, 232, 60, 0.58);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow:
-        0 6px 14px rgba(0, 0, 0, 0.65),
-        0 0 14px rgba(126, 242, 73, 0.26),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.42);
+      box-shadow: 0 0 18px rgba(120, 232, 60, 0.2);
       flex-shrink: 0;
     }
     .tgn-hdr-brand {
       display: flex;
       flex-direction: column;
-      line-height: 1.02;
+      line-height: 1;
       white-space: nowrap;
     }
     .tgn-hdr-brand strong {
-      font-size: 1.2rem;
+      font-size: 1.26rem;
       font-weight: 900;
       font-style: italic;
       letter-spacing: 0.6px;
       color: #ffffff;
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.75);
     }
     .tgn-hdr-brand span {
       font-size: 0.52rem;
-      font-weight: 800;
-      letter-spacing: 1.45px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
       color: #a3ff6e;
-      margin-top: 2px;
-      white-space: nowrap;
-      text-shadow: 0 0 10px rgba(126, 242, 73, 0.45);
+      margin-top: 3px;
     }
 
-    /* 3. ŚRODKOWY WKLĘSŁY DOK 3D NA ZAKŁADKI */
+    /* 3. CZYSTA NAWIGACJA ŚRODKOWA (JAK NA MAKIECIE — BEZ DOKU) */
     #mainNav.tgn-hdr-nav {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.16rem;
-      padding: 4px !important;
+      gap: 0.35rem;
+      padding: 0 !important;
       margin: 0 auto !important;
-      background: rgba(3, 10, 7, 0.76) !important;
-      border: 1px solid rgba(126, 242, 73, 0.16) !important;
-      border-bottom-color: rgba(255, 255, 255, 0.1) !important;
-      border-radius: 999px !important;
-      box-shadow:
-        inset 0 3px 9px rgba(0, 0, 0, 0.82),
-        0 1px 0 rgba(255, 255, 255, 0.08) !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
       overflow: visible !important;
-      flex: 0 1 auto;
+      flex: 1;
       min-width: 0;
     }
     #mainNav.tgn-hdr-nav .tgn-nav-btn {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 0.36rem;
+      gap: 0.42rem;
       background: transparent !important;
-      border: 1px solid transparent !important;
+      border: none !important;
       color: #cbd5e1 !important;
-      padding: 0.42rem 0.72rem !important;
-      border-radius: 999px !important;
-      font-size: 0.76rem !important;
-      font-weight: 700 !important;
+      padding: 0.5rem 0.72rem !important;
+      border-radius: 10px !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
       cursor: pointer;
       white-space: nowrap;
-      transition: color 0.16s, background 0.16s, transform 0.16s, box-shadow 0.16s !important;
       box-shadow: none !important;
+      transition: color 0.16s ease, background 0.16s ease !important;
     }
     #mainNav.tgn-hdr-nav .tgn-nav-btn svg {
-      color: #94a3b8;
+      color: #9ca3af;
       flex-shrink: 0;
-      transition: color 0.16s;
+      transition: color 0.16s ease;
     }
     #mainNav.tgn-hdr-nav .tgn-nav-btn:hover {
       color: #ffffff !important;
-      background: rgba(126, 242, 73, 0.11) !important;
+      background: rgba(255, 255, 255, 0.05) !important;
     }
     #mainNav.tgn-hdr-nav .tgn-nav-btn:hover svg {
-      color: #7ef249;
+      color: #78e83c;
     }
 
-    /* Wypukła, świecąca aktywna pigułka 3D wewnątrz doku */
+    /* Aktywna zakładka — limonka + cienka neonowa linia u dołu */
     #mainNav.tgn-hdr-nav .tgn-nav-btn.active,
     #mainNav.tgn-hdr-nav .tgn-more-trigger.has-active {
-      color: #041d0a !important;
-      font-weight: 900 !important;
-      background: linear-gradient(180deg, #a3ff6e 0%, #6ce842 52%, #3bc224 100%) !important;
-      border-color: rgba(217, 255, 194, 0.72) !important;
-      box-shadow:
-        0 6px 16px rgba(88, 224, 54, 0.42),
-        0 2px 0 #1f6e13,
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.7) !important;
+      color: #8ef256 !important;
+      font-weight: 700 !important;
+      background: transparent !important;
     }
     #mainNav.tgn-hdr-nav .tgn-nav-btn.active svg,
     #mainNav.tgn-hdr-nav .tgn-more-trigger.has-active svg {
-      color: #041d0a !important;
-      filter: none !important;
+      color: #78e83c !important;
+      filter: drop-shadow(0 0 6px rgba(120, 232, 60, 0.55));
     }
     #mainNav.tgn-hdr-nav .tgn-nav-btn.active::after,
     #mainNav.tgn-hdr-nav .tgn-more-trigger.has-active::after {
-      display: none !important;
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      bottom: -9px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #78e83c;
+      box-shadow: 0 0 12px rgba(120, 232, 60, 0.9);
     }
 
     .tgn-mob-only-tab { display: none !important; }
     .tgn-nav-more-wrap { position: relative; }
 
-    /* 4. PRAWA STRONA: WYSZUKIWARKA + KOSZYK (SKLEP) + DZWONEK + PIGUŁKA GRACZA */
+    /* 4. PRAWA STRONA: WYSZUKIWARKA, KOSZYK (SKLEP), DZWONEK, AVATAR */
     .tgn-hdr-right {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       flex-shrink: 0;
-      position: relative;
-      z-index: 4;
     }
     .tgn-hdr-guest-tag {
       font-size: 0.72rem;
-      color: #a3ff6e;
-      font-weight: 700;
-      padding: 0.34rem 0.8rem;
+      color: #9ca3af;
+      font-weight: 600;
+      padding: 0.32rem 0.78rem;
       border-radius: 999px;
-      background: rgba(126, 242, 73, 0.1);
-      border: 1px solid rgba(126, 242, 73, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .tgn-hdr-search-wrap { position: relative; display: flex; align-items: center; }
@@ -208,231 +183,197 @@
       display: flex;
       align-items: center;
       gap: 0.3rem;
-      width: 175px;
-      background: rgba(3, 10, 7, 0.86);
-      border: 1px solid rgba(126, 242, 73, 0.22);
+      width: 195px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 999px;
-      padding: 0.22rem 0.28rem 0.22rem 0.78rem;
-      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.1);
-      transition: width 0.22s ease, border-color 0.2s, box-shadow 0.2s;
+      padding: 0.24rem 0.3rem 0.24rem 0.85rem;
+      transition: width 0.2s ease, border-color 0.2s, background 0.2s;
     }
     .tgn-hdr-search-box:focus-within {
-      width: 225px;
-      border-color: rgba(126, 242, 73, 0.72);
-      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8), 0 0 14px rgba(126, 242, 73, 0.24);
+      width: 240px;
+      background: rgba(11, 20, 15, 0.96);
+      border-color: rgba(120, 232, 60, 0.6);
     }
     .tgn-hdr-search-box input {
       flex: 1; background: transparent; border: none; color: #f8fafc;
-      font-size: 0.73rem; outline: none; min-width: 0;
+      font-size: 0.74rem; outline: none; min-width: 0;
     }
-    .tgn-hdr-search-box input::placeholder { color: #64748b; }
+    .tgn-hdr-search-box input::placeholder { color: #6b7280; }
     .tgn-hdr-search-btn {
       width: 26px; height: 26px; border-radius: 50%; background: transparent; border: none;
-      color: #94a3b8; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0; transition: color 0.18s;
+      color: #9ca3af; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; transition: color 0.16s;
     }
-    .tgn-hdr-search-btn:hover { color: #7ef249; }
+    .tgn-hdr-search-btn:hover { color: #78e83c; }
 
     .tgn-hdr-icon-btn {
       position: relative;
-      width: 36px; height: 36px; border-radius: 12px;
-      background: linear-gradient(180deg, rgba(24, 52, 38, 0.92), rgba(8, 20, 14, 0.96));
-      border: 1px solid rgba(126, 242, 73, 0.28);
-      border-top-color: rgba(190, 255, 165, 0.44);
-      color: #e2e8f0;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d1d5db;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), 0 2px 0 rgba(3, 10, 7, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.24);
-      transition: transform 0.16s, border-color 0.16s, color 0.16s;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
     }
-    .tgn-hdr-icon-btn:hover { transform: translateY(-1px); border-color: #7ef249; color: #a3ff6e; }
+    .tgn-hdr-icon-btn:hover {
+      background: rgba(120, 232, 60, 0.12);
+      border-color: rgba(120, 232, 60, 0.45);
+      color: #8ef256;
+    }
     .tgn-hdr-mob-search-btn { display: none; }
 
     .tgn-notif-badge {
-      position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px;
+      position: absolute; top: -2px; right: -2px; min-width: 17px; height: 17px;
       padding: 0 4px; border-radius: 999px;
-      background: linear-gradient(180deg, #f87171, #dc2626);
-      color: #ffffff; font-size: 0.58rem; font-weight: 900;
+      background: #ef4444; color: #ffffff; font-size: 0.58rem; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
-      border: 1.5px solid #091811; box-shadow: 0 2px 8px rgba(220, 38, 38, 0.65);
+      border: 2px solid #060b08;
     }
 
     .tgn-hdr-cart-pill {
       display: none; align-items: center; gap: 5px;
-      background: linear-gradient(180deg, rgba(96, 74, 16, 0.88), rgba(44, 32, 6, 0.96));
-      border: 1px solid rgba(250, 204, 21, 0.6); color: #fde047;
-      border-radius: 12px; padding: 0.38rem 0.72rem; font-size: 0.72rem; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), 0 2px 0 rgba(25, 18, 3, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.26);
-      transition: transform 0.16s;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047; border-radius: 999px;
+      padding: 0.36rem 0.78rem; font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: 0.16s;
     }
-    .tgn-hdr-cart-pill:hover { transform: translateY(-1px); }
+    .tgn-hdr-cart-pill:hover { background: #facc15; color: #051c09; }
 
-    /* Osobista pigułka gracza 3D (Awatar + Imię + HCP) */
+    /* Okrągły awatar z subtelną pigułką gracza */
     .tgn-hdr-profile-wrap, .tgn-hdr-notif-wrap { position: relative; }
     .tgn-hdr-avatar-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: linear-gradient(180deg, rgba(24, 52, 38, 0.92), rgba(8, 20, 14, 0.97));
-      border: 1px solid rgba(126, 242, 73, 0.34);
-      border-top-color: rgba(190, 255, 165, 0.5);
-      border-radius: 13px;
-      padding: 3px 9px 3px 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 999px;
+      padding: 3px 9px 3px 3px;
       cursor: pointer;
-      color: #cbd5e1;
-      box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.58),
-        0 2px 0 rgba(3, 10, 7, 0.95),
-        inset 0 1px 1px rgba(255, 255, 255, 0.26);
-      transition: transform 0.16s, border-color 0.16s;
+      color: #9ca3af;
+      transition: border-color 0.16s, background 0.16s;
     }
-    .tgn-hdr-avatar-btn:hover { transform: translateY(-1px); border-color: #7ef249; }
+    .tgn-hdr-avatar-btn:hover {
+      border-color: rgba(120, 232, 60, 0.5);
+      background: rgba(120, 232, 60, 0.08);
+    }
     .tgn-hdr-avatar-ring {
-      position: relative; width: 30px; height: 30px; border-radius: 9px;
-      overflow: hidden; border: 1.5px solid #7ef249; background: #142c20; flex-shrink: 0;
+      position: relative; width: 30px; height: 30px; border-radius: 50%;
+      overflow: hidden; border: 1.5px solid #78e83c; background: #111c16; flex-shrink: 0;
     }
     .tgn-hdr-avatar-ring.is-admin { border-color: #facc15; }
     .tgn-hdr-avatar-ring img { width: 100%; height: 100%; object-fit: cover; }
     .tgn-hdr-online-dot {
       position: absolute; bottom: 0; right: 0; width: 8px; height: 8px;
-      border-radius: 50%; background: #7ef249; border: 1.5px solid #091811;
+      border-radius: 50%; background: #78e83c; border: 1.5px solid #060b08;
     }
     .tgn-hdr-user-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.1;
-      text-align: left;
+      display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; text-align: left;
     }
-    .tgn-hdr-user-meta strong {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #ffffff;
-      white-space: nowrap;
-    }
-    .tgn-hdr-user-meta span {
-      font-size: 0.58rem;
-      font-weight: 800;
-      color: #a3ff6e;
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-    }
+    .tgn-hdr-user-meta strong { font-size: 0.72rem; font-weight: 700; color: #f8fafc; white-space: nowrap; }
+    .tgn-hdr-user-meta span { font-size: 0.58rem; font-weight: 700; color: #78e83c; white-space: nowrap; }
     .tgn-hdr-user-meta span.admin-tag { color: #facc15; }
 
-    /* SZKLANE MENU ROZWIJANE 3D */
+    /* MENU ROZWIJANE (OBSIDIAN GLASS) */
     .tgn-hdr-dropdown {
       position: absolute; top: calc(100% + 10px); right: 0; min-width: 235px;
-      background: linear-gradient(168deg, rgba(17, 38, 28, 0.98), rgba(6, 15, 11, 0.99));
-      border: 1px solid rgba(126, 242, 73, 0.36); border-top-color: rgba(190, 255, 165, 0.5);
-      border-radius: 16px; padding: 0.45rem; display: none; flex-direction: column; gap: 0.22rem;
-      z-index: 9200;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.9), 0 4px 0 rgba(3, 10, 7, 0.98), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      background: rgba(10, 18, 14, 0.98);
+      border: 1px solid rgba(120, 232, 60, 0.25);
+      border-radius: 14px; padding: 0.45rem; display: none; flex-direction: column; gap: 0.2rem;
+      z-index: 9200; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.85);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     }
     .tgn-hdr-dropdown.open { display: flex; }
 
     .tgn-dd-item {
-      width: 100%; background: transparent; border: 1px solid transparent; color: #e2e8f0;
-      padding: 0.52rem 0.7rem; border-radius: 10px; font-size: 0.76rem; font-weight: 700;
-      display: flex; align-items: center; gap: 0.55rem; cursor: pointer; text-align: left; transition: 0.16s;
+      width: 100%; background: transparent; border: none; color: #e5e7eb;
+      padding: 0.52rem 0.72rem; border-radius: 9px; font-size: 0.76rem; font-weight: 600;
+      display: flex; align-items: center; gap: 0.55rem; cursor: pointer; text-align: left; transition: 0.15s;
     }
-    .tgn-dd-item svg { color: #7ef249; flex-shrink: 0; }
-    .tgn-dd-item:hover { background: rgba(126, 242, 73, 0.13); border-color: rgba(126, 242, 73, 0.3); color: #ffffff; }
-    .tgn-dd-item.active { background: rgba(126, 242, 73, 0.18); color: #a3ff6e; }
+    .tgn-dd-item svg { color: #78e83c; flex-shrink: 0; }
+    .tgn-dd-item:hover { background: rgba(120, 232, 60, 0.12); color: #ffffff; }
     .tgn-dd-item.tgn-dd-admin { color: #fde047; }
     .tgn-dd-item.tgn-dd-admin svg { color: #facc15; }
     .tgn-dd-item.danger { color: #fca5a5; }
     .tgn-dd-item.danger svg { color: #f87171; }
-    .tgn-dd-item.danger:hover { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); }
-    .tgn-dd-head { padding: 0.5rem 0.65rem 0.55rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 0.2rem; }
-    .tgn-dd-sep { height: 1px; background: rgba(255, 255, 255, 0.08); margin: 0.25rem 0.35rem; }
+    .tgn-dd-item.danger:hover { background: rgba(239, 68, 68, 0.14); }
+    .tgn-dd-head { padding: 0.48rem 0.68rem 0.55rem; border-bottom: 1px solid rgba(255, 255, 255, 0.07); margin-bottom: 0.2rem; }
+    .tgn-dd-sep { height: 1px; background: rgba(255, 255, 255, 0.07); margin: 0.25rem 0.35rem; }
 
     .tgn-notif-row {
-      padding: 0.5rem 0.6rem; border-radius: 10px; background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.05); cursor: pointer; transition: 0.16s;
+      padding: 0.5rem 0.6rem; border-radius: 9px; background: rgba(255, 255, 255, 0.03);
+      cursor: pointer; transition: 0.15s;
     }
-    .tgn-notif-row:hover { background: rgba(126, 242, 73, 0.1); border-color: rgba(126, 242, 73, 0.3); }
+    .tgn-notif-row:hover { background: rgba(120, 232, 60, 0.1); }
     .tgn-notif-row strong { display: block; font-size: 0.73rem; color: #f8fafc; margin-bottom: 2px; }
-    .tgn-notif-row span { display: block; font-size: 0.65rem; color: #94a3b8; line-height: 1.3; }
+    .tgn-notif-row span { display: block; font-size: 0.65rem; color: #9ca3af; line-height: 1.3; }
 
     .tgn-search-results {
       position: absolute; top: calc(100% + 10px); right: 0; width: 310px; max-height: 330px;
-      overflow-y: auto; background: linear-gradient(168deg, rgba(17, 38, 28, 0.98), rgba(6, 15, 11, 0.99));
-      border: 1px solid rgba(126, 242, 73, 0.4); border-radius: 16px; padding: 0.45rem;
+      overflow-y: auto; background: rgba(10, 18, 14, 0.98);
+      border: 1px solid rgba(120, 232, 60, 0.3); border-radius: 14px; padding: 0.45rem;
       display: none; flex-direction: column; gap: 0.25rem; z-index: 9300;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.92);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.9);
     }
     .tgn-sres-row {
       padding: 0.48rem 0.6rem; border-radius: 9px; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; transition: 0.15s;
     }
-    .tgn-sres-row:hover { background: rgba(126, 242, 73, 0.14); }
+    .tgn-sres-row:hover { background: rgba(120, 232, 60, 0.12); }
     .tgn-sres-tag {
       font-size: 0.56rem; font-weight: 800; text-transform: uppercase;
-      padding: 2px 6px; border-radius: 5px; background: rgba(126, 242, 73, 0.16); color: #a3ff6e; flex-shrink: 0;
+      padding: 2px 6px; border-radius: 5px; background: rgba(120, 232, 60, 0.14); color: #8ef256; flex-shrink: 0;
     }
-    .tgn-sres-tag.gold { background: rgba(250, 204, 21, 0.18); color: #fde047; }
-    .tgn-sres-tag.blue { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .tgn-sres-tag.gold { background: rgba(250, 204, 21, 0.16); color: #fde047; }
+    .tgn-sres-tag.blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
 
     .tgn-mob-search-bar { padding: 0.55rem 0.75rem 0.65rem; border-top: 1px solid rgba(255, 255, 255, 0.06); }
     .tgn-search-results-mob {
-      margin-top: 0.45rem; background: rgba(4, 12, 8, 0.94);
-      border: 1px solid rgba(126, 242, 73, 0.28); border-radius: 12px;
+      margin-top: 0.45rem; background: rgba(8, 15, 11, 0.96);
+      border: 1px solid rgba(120, 232, 60, 0.25); border-radius: 12px;
       padding: 0.35rem; max-height: 240px; overflow-y: auto;
     }
 
     /* COMPACT DESKTOP (920px – 1180px, np. tryb "Wersja na komputer" 980px) */
     @media (max-width: 1180px) and (min-width: 920px) {
-      #tgnMainHeader.tgn-hdr-3d { padding: 0.5rem 0.75rem 0.25rem !important; }
-      .tgn-hdr-inner { padding: 0.4rem 0.7rem; gap: 0.5rem; min-height: 54px; border-radius: 15px; }
-      .tgn-hdr-emblem { width: 32px; height: 32px; border-radius: 9px; }
-      .tgn-hdr-emblem svg { width: 19px; height: 19px; }
-      .tgn-hdr-brand strong { font-size: 1.02rem; }
-      .tgn-hdr-brand span { font-size: 0.46rem; letter-spacing: 1px; }
-      #mainNav.tgn-hdr-nav { gap: 0.08rem; padding: 3px !important; }
-      #mainNav.tgn-hdr-nav .tgn-nav-btn { padding: 0.36rem 0.5rem !important; font-size: 0.7rem !important; gap: 0.26rem; }
+      .tgn-hdr-inner { padding: 0.46rem 0.85rem; gap: 0.55rem; min-height: 54px; }
+      .tgn-hdr-emblem { width: 33px; height: 33px; }
+      .tgn-hdr-brand strong { font-size: 1.06rem; }
+      .tgn-hdr-brand span { font-size: 0.47rem; letter-spacing: 1.1px; }
+      #mainNav.tgn-hdr-nav { gap: 0.12rem; }
+      #mainNav.tgn-hdr-nav .tgn-nav-btn { padding: 0.4rem 0.52rem !important; font-size: 0.73rem !important; gap: 0.3rem; }
       #mainNav.tgn-hdr-nav .tgn-nav-btn svg { width: 13px; height: 13px; }
-      .tgn-hdr-search-box { width: 122px; padding-left: 0.6rem; }
-      .tgn-hdr-search-box:focus-within { width: 170px; }
-      .tgn-hdr-search-box input { font-size: 0.68rem; }
-      .tgn-hdr-icon-btn { width: 32px; height: 32px; border-radius: 10px; }
-      .tgn-hdr-avatar-btn { padding: 2px 7px 2px 3px; border-radius: 10px; }
-      .tgn-hdr-avatar-ring { width: 26px; height: 26px; border-radius: 7px; }
-      .tgn-hdr-user-meta strong { font-size: 0.66rem; }
+      .tgn-hdr-search-box { width: 138px; padding-left: 0.65rem; }
+      .tgn-hdr-search-box:focus-within { width: 185px; }
+      .tgn-hdr-user-meta strong { font-size: 0.67rem; }
       .tgn-hdr-user-meta span { font-size: 0.54rem; }
     }
 
     /* TELEFON & TABLET (<= 919px) */
     @media (max-width: 919px) {
-      #tgnMainHeader.tgn-hdr-3d {
-        padding: 0 !important;
-        background: transparent !important;
-      }
       .tgn-hdr-inner {
         flex-wrap: wrap;
-        border-radius: 0 0 16px 16px;
-        border-left: none;
-        border-right: none;
-        border-top: none;
-        padding: 0.48rem 0.72rem 0.45rem;
+        padding: 0.5rem 0.75rem 0.48rem;
         gap: 0.45rem;
         min-height: auto;
       }
-      .tgn-hdr-logo { order: 1; padding-right: 0; }
-      .tgn-hdr-right { order: 2; gap: 0.4rem; }
+      .tgn-hdr-logo { order: 1; }
+      .tgn-hdr-right { order: 2; gap: 0.42rem; }
       .tgn-hdr-search-wrap { display: none !important; }
       .tgn-hdr-mob-search-btn { display: inline-flex; }
       .tgn-hdr-user-meta { display: none; }
 
-      .tgn-hdr-emblem { width: 33px; height: 33px; border-radius: 10px; }
+      .tgn-hdr-emblem { width: 33px; height: 33px; }
       .tgn-hdr-emblem svg { width: 19px; height: 19px; }
-      .tgn-hdr-brand strong { font-size: 1.08rem; }
+      .tgn-hdr-brand strong { font-size: 1.1rem; }
       .tgn-hdr-brand span { font-size: 0.48rem; letter-spacing: 1.2px; }
-      .tgn-hdr-icon-btn { width: 33px; height: 33px; border-radius: 10px; }
-      .tgn-hdr-avatar-btn { padding: 2px 6px 2px 2px; border-radius: 10px; }
-      .tgn-hdr-avatar-ring { width: 27px; height: 27px; border-radius: 8px; }
+      .tgn-hdr-icon-btn { width: 34px; height: 34px; }
+      .tgn-hdr-avatar-btn { padding: 2px 6px 2px 2px; }
+      .tgn-hdr-avatar-ring { width: 28px; height: 28px; }
 
-      /* Dolny wiersz zakładek na telefonie — wklęsły dok przewijany w bok */
+      /* Dolny pasek pigułek przewijany w bok */
       #mainNav.tgn-hdr-nav {
         order: 3;
         flex: 0 0 100%;
@@ -441,17 +382,26 @@
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        gap: 0.25rem;
-        padding: 3px !important;
-        border-radius: 12px !important;
-        margin-top: 0.15rem !important;
+        gap: 0.32rem;
+        padding: 0.36rem 0 0.08rem !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
       }
       #mainNav.tgn-hdr-nav::-webkit-scrollbar { display: none; }
       #mainNav.tgn-hdr-nav .tgn-nav-btn {
-        padding: 0.34rem 0.66rem !important;
-        font-size: 0.71rem !important;
-        border-radius: 9px !important;
+        padding: 0.34rem 0.7rem !important;
+        font-size: 0.72rem !important;
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(255, 255, 255, 0.07) !important;
       }
+      #mainNav.tgn-hdr-nav .tgn-nav-btn.active {
+        background: #78e83c !important;
+        color: #051c09 !important;
+        border-color: #78e83c !important;
+        font-weight: 800 !important;
+      }
+      #mainNav.tgn-hdr-nav .tgn-nav-btn.active svg { color: #051c09 !important; filter: none !important; }
+      #mainNav.tgn-hdr-nav .tgn-nav-btn.active::after { display: none !important; }
       .tgn-nav-more-wrap { display: none !important; }
       .tgn-mob-only-tab { display: inline-flex !important; }
     }
@@ -563,7 +513,7 @@ window.saveForumToDB = function() {
 };
 
 // =========================================================================
-// KONTROLER GÓRNEGO PASKA 3D v53.1
+// KONTROLER GÓRNEGO PASKA v56.0
 // =========================================================================
 window.HeaderUI = {
   unreadCount: 3,
@@ -579,7 +529,6 @@ window.HeaderUI = {
       sklep: 'Sklep',
       forum: 'Forum',
       marketplace: 'Giełda',
-      profile: 'Torba 3D',
       wydarzenia: 'Kalendarz'
     };
     document.querySelectorAll('#mainNav > .tgn-nav-btn[data-tab]').forEach(btn => {
@@ -685,13 +634,13 @@ window.HeaderUI = {
     });
 
     if (matches.length === 0) {
-      box.innerHTML = `<div style="padding:0.65rem; font-size:0.74rem; color:#94a3b8; text-align:center;">Brak wyników dla „${q}”. Naciśnij Enter, aby szukać w Sklepie.</div>`;
+      box.innerHTML = `<div style="padding:0.65rem; font-size:0.74rem; color:#9ca3af; text-align:center;">Brak wyników dla „${q}”. Naciśnij Enter, aby szukać w Sklepie.</div>`;
     } else {
       box.innerHTML = matches.slice(0, 6).map(m => `
         <div class="tgn-sres-row" onclick="${m.action}">
           <div style="min-width:0;">
             <strong style="display:block; font-size:0.74rem; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${m.title}</strong>
-            <span style="font-size:0.63rem; color:#94a3b8;">${m.meta}</span>
+            <span style="font-size:0.63rem; color:#9ca3af;">${m.meta}</span>
           </div>
           <span class="tgn-sres-tag ${m.tagClass}">${m.tag}</span>
         </div>
@@ -739,11 +688,11 @@ window.AdminDashboardComponent = {
         Brak złożonych zamówień w bazie. Dodaj dowolny produkt do koszyka w Sklepie i przejdź przez formularz zamówienia.
       </div>
     ` : orders.map((o, idx) => `
-      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:1rem; margin-bottom:0.75rem;">
+      <div style="background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.09); border-radius:12px; padding:1rem; margin-bottom:0.75rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
           <strong style="color:var(--gold); font-size:0.9rem;">Zamówienie #${o.orderId} • ${o.date}</strong>
           <div style="display:flex; gap:0.4rem; align-items:center;">
-            <span style="background:rgba(74,222,128,0.18); color:var(--accent); padding:3px 9px; border-radius:6px; font-size:0.72rem; font-weight:700;">${o.status}</span>
+            <span style="background:rgba(120,232,60,0.15); color:var(--accent); padding:3px 9px; border-radius:6px; font-size:0.72rem; font-weight:700;">${o.status}</span>
             <button type="button" class="btn-mini-tool" onclick="window.app.changeOrderStatus(${idx})">Zmień status</button>
           </div>
         </div>
@@ -761,11 +710,11 @@ window.AdminDashboardComponent = {
     `).join('');
 
     return `
-      <section class="panel-3d" style="grid-column: 1 / -1; max-width:1220px; width:100%; margin:0 auto; padding:1.35rem; border-color:var(--gold) !important;">
+      <section class="panel-3d" style="grid-column: 1 / -1; max-width:1220px; width:100%; margin:0 auto; padding:1.35rem; border-color:rgba(250,204,21,0.45) !important;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.2rem;">
           <h2 style="margin:0; color:var(--gold);">PANEL ADMINISTRATORA SKLEPU & FORUM (TGN CMS)</h2>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button type="button" class="btn-action" style="width:auto; margin:0; padding:0.45rem 0.9rem; background:var(--accent); color:#052e16;" onclick="window.app.switchTab('sklep'); setTimeout(() => window.StoreComponent && window.StoreComponent.startAddNewProduct(), 60);">
+            <button type="button" class="btn-action" style="width:auto; margin:0; padding:0.45rem 0.9rem; background:var(--accent); color:#051c09;" onclick="window.app.switchTab('sklep'); setTimeout(() => window.StoreComponent && window.StoreComponent.startAddNewProduct(), 60);">
               + Dodaj nowy produkt
             </button>
             <button type="button" class="btn-action" style="width:auto; margin:0; padding:0.45rem 0.9rem; border-color:var(--gold); color:var(--gold);" onclick="window.app.exportDatabaseJson()">
@@ -926,46 +875,41 @@ window.auth = {
       `).join('');
 
       headerInfo.innerHTML = `
-        <!-- Wyszukiwarka 3D (Desktop) -->
         <div class="tgn-hdr-search-wrap" onclick="event.stopPropagation()">
           <div class="tgn-hdr-search-box">
-            <input type="text" id="tgnDeskSearchInput" placeholder="Szukaj..." oninput="window.HeaderUI.onSearchInput(this.value, 'tgnDeskSearchRes')" onkeypress="if(event.key==='Enter'){ window.HeaderUI.submitSearch(this.value); }">
+            <input type="text" id="tgnDeskSearchInput" placeholder="Szukaj w portalu..." oninput="window.HeaderUI.onSearchInput(this.value, 'tgnDeskSearchRes')" onkeypress="if(event.key==='Enter'){ window.HeaderUI.submitSearch(this.value); }">
             <button type="button" class="tgn-hdr-search-btn" title="Szukaj" onclick="window.HeaderUI.submitSearch(document.getElementById('tgnDeskSearchInput').value)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </button>
           </div>
           <div id="tgnDeskSearchRes" class="tgn-search-results"></div>
         </div>
 
-        <!-- Lupa mobilna -->
         <button type="button" class="tgn-hdr-icon-btn tgn-hdr-mob-search-btn" title="Szukaj" onclick="event.stopPropagation(); window.HeaderUI.toggleMobileSearch()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
 
-        <!-- Koszyk (wyłącznie w zakładce Sklep) -->
         <button type="button" id="tgnHeaderCartBtn" class="tgn-hdr-cart-pill" onclick="window.StoreComponent && window.StoreComponent.openCartDrawer()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
           <span>Koszyk (${cartCount})</span>
         </button>
 
-        <!-- Powiadomienia 3D -->
         <div class="tgn-hdr-notif-wrap" onclick="event.stopPropagation()">
           <button type="button" class="tgn-hdr-icon-btn" title="Powiadomienia" onclick="window.HeaderUI.toggleMenu('notif')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
             ${notifCount > 0 ? `<span class="tgn-notif-badge">${notifCount}</span>` : ''}
           </button>
           <div id="tgnNotifDropdown" class="tgn-hdr-dropdown" style="min-width:270px;">
             <div class="tgn-dd-head" style="display:flex; justify-content:space-between; align-items:center;">
               <strong style="font-size:0.78rem; color:#fff;">Powiadomienia</strong>
-              ${notifCount > 0 ? `<button type="button" style="background:none; border:none; color:#7ef249; font-size:0.65rem; font-weight:800; cursor:pointer;" onclick="window.HeaderUI.markAllRead()">Oznacz przeczytane</button>` : `<span style="font-size:0.64rem; color:#64748b;">Wszystko przeczytane</span>`}
+              ${notifCount > 0 ? `<button type="button" style="background:none; border:none; color:#78e83c; font-size:0.65rem; font-weight:700; cursor:pointer;" onclick="window.HeaderUI.markAllRead()">Oznacz przeczytane</button>` : `<span style="font-size:0.64rem; color:#6b7280;">Wszystko przeczytane</span>`}
             </div>
             ${notifRows}
           </div>
         </div>
 
-        <!-- Pigułka Gracza 3D (Awatar + Imię + HCP) — tu znajduje się Panel CMS -->
         <div class="tgn-hdr-profile-wrap" onclick="event.stopPropagation()">
-          <button type="button" class="tgn-hdr-avatar-btn" title="Konto i ustawienia" onclick="window.HeaderUI.toggleMenu('profile')">
+          <button type="button" class="tgn-hdr-avatar-btn" title="Konto i Torba 3D" onclick="window.HeaderUI.toggleMenu('profile')">
             <span class="tgn-hdr-avatar-ring ${isAdmin ? 'is-admin' : ''}">
               <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=90&q=80" alt="Profil">
               <span class="tgn-hdr-online-dot"></span>
@@ -974,30 +918,30 @@ window.auth = {
               <strong>${firstName}</strong>
               <span class="${isAdmin ? 'admin-tag' : ''}">${isAdmin ? 'ADMIN' : 'HCP ' + (u.hcp || 12.4)}</span>
             </div>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
           </button>
 
           <div id="tgnProfileDropdown" class="tgn-hdr-dropdown">
             <div class="tgn-dd-head">
               <strong style="display:block; font-size:0.82rem; color:#ffffff;">${u.name || 'Golfista'}</strong>
-              <span style="display:block; font-size:0.66rem; color:#94a3b8; margin-top:2px;">
-                HCP ${u.hcp || 12.4} • <strong style="color:${isAdmin ? '#facc15' : '#7ef249'};">${isAdmin ? 'Tryb: ADMIN' : 'Widok: KLIENT'}</strong>
+              <span style="display:block; font-size:0.66rem; color:#9ca3af; margin-top:2px;">
+                HCP ${u.hcp || 12.4} • <strong style="color:${isAdmin ? '#facc15' : '#78e83c'};">${isAdmin ? 'Tryb: ADMIN' : 'Widok: KLIENT'}</strong>
               </span>
             </div>
 
             <button type="button" class="tgn-dd-item" onclick="window.HeaderUI.goTab('profile')">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               <span>Moje Konto & Torba 3D</span>
             </button>
 
             <button type="button" class="tgn-dd-item" onclick="window.auth.toggleAdminRoleQuick()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <span>${isAdmin ? 'Przełącz na widok KLIENTA' : 'Przełącz na tryb ADMINA'}</span>
             </button>
 
             ${isAdmin ? `
               <button type="button" class="tgn-dd-item tgn-dd-admin" onclick="window.HeaderUI.goTab('admin')">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
                 <span>Otwórz Panel CMS</span>
               </button>
             ` : ''}
@@ -1005,7 +949,7 @@ window.auth = {
             <div class="tgn-dd-sep"></div>
 
             <button type="button" class="tgn-dd-item danger" onclick="window.auth.logout()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
               <span>Wyloguj się</span>
             </button>
           </div>
@@ -1103,7 +1047,7 @@ window.app = {
 
     try {
       if (tabName === 'profile' && typeof ProfileAndBagComponent !== 'undefined') {
-        container.style.gridTemplateColumns = "1fr 1.3fr";
+        container.style.gridTemplateColumns = "1fr";
         container.innerHTML = ProfileAndBagComponent.render();
       } else {
         container.style.gridTemplateColumns = "1fr";
@@ -1476,7 +1420,7 @@ var auth = window.auth;
 var app = window.app;
 var AdminDashboardComponent = window.AdminDashboardComponent;
 
-(function patchCartSyncForHeader3D() {
+(function patchCartSyncForHeader() {
   if (window.StoreComponent && typeof window.StoreComponent.syncGlobalCartDrawer === 'function') {
     const _origSync = window.StoreComponent.syncGlobalCartDrawer;
     window.StoreComponent.syncGlobalCartDrawer = function() {
