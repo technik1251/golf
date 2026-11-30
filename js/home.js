@@ -1,9 +1,8 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v58.0 — GOLDEN HOUR & LUMINOUS AURA EDITION
-   - Pełnoszerokościowy Hero na PC ze złotą poświatą zachodu słońca i wstęgą światła
-   - Świetlne fale SVG i szmaragdowe łuny w tle widoczne przez półprzezroczyste szkło
-   - Lewitujący pasek 5 modułów nachodzący na Hero + żywszy Kalendarz i Ranking
-   - Zachowane ciemne karty C2C/Sklepu oraz układ (PC osobno / Mobile przełącznik)
+   MODUŁ STRONY GŁÓWNEJ TGN v58.1 — GOLDEN HOUR & LUMINOUS AURA EDITION
+   - Nagłówek Hero: Pasja. (biały) Sprzęt. (zielony) Społeczność. (biały)
+   - Usunięty mały podtytuł pod nagłówkiem Hero
+   - Pełnoszerokościowy Hero na PC + świetlne fale w tle + ciemne karty C2C/Sklepu
    ========================================================================= */
 
 (function injectHomeV58Styles() {
@@ -31,7 +30,6 @@
       --tgn-hairline: rgba(255, 255, 255, 0.08);
     }
 
-    /* Bardziej świetliste, przezroczyste połączenie nagłówka z Hero na Stronie Głównej */
     body:has(.tgn-v58-wrap) #tgnMainHeader.tgn-hdr-3d {
       background:
         radial-gradient(ellipse 45% 120% at 8% 0%, rgba(126, 242, 66, 0.22), transparent 68%),
@@ -62,9 +60,7 @@
       z-index: 2;
     }
 
-    /* =====================================================================
-       0. BOGATA WARSTWA ŚWIETLNA W TLE (ŁUKI ENERGII + SZMARAGDOWE ŁUNY)
-       ===================================================================== */
+    /* 0. WARSTWA ŚWIETLNA W TLE */
     .tgn-v58-bg-fx {
       position: fixed;
       inset: 0;
@@ -106,13 +102,11 @@
       opacity: 0.55;
     }
 
-    /* =====================================================================
-       1. PEŁNOSZEROKOŚCIOWY HERO „GOLDEN HOUR” (BEZ ZAMKNIĘTEJ RAMKI NA PC)
-       ===================================================================== */
+    /* 1. HERO „GOLDEN HOUR” */
     .tgn-v58-hero {
       position: relative;
       overflow: hidden;
-      min-height: 360px;
+      min-height: 350px;
       display: flex;
       align-items: center;
       background: #060e09;
@@ -128,7 +122,6 @@
       }
     }
 
-    /* Podkręcone zdjęcie golfisty */
     .tgn-v58-hero-img {
       position: absolute;
       inset: 0;
@@ -140,8 +133,6 @@
       transform: scale(1.03);
       z-index: 0;
     }
-
-    /* Złota łuna zachodzącego słońca + szmaragdowy blask trawy (screen blend) */
     .tgn-v58-hero-sun {
       position: absolute;
       inset: 0;
@@ -153,8 +144,6 @@
         radial-gradient(ellipse 35% 45% at 14% 18%, rgba(126, 242, 66, 0.36) 0%, transparent 65%),
         radial-gradient(ellipse 46% 38% at 88% 85%, rgba(110, 240, 62, 0.34) 0%, transparent 68%);
     }
-
-    /* Płynne wtopienie boków i dołu Hero w tło strony */
     .tgn-v58-hero-vignette {
       position: absolute;
       inset: 0;
@@ -164,8 +153,6 @@
         linear-gradient(96deg, rgba(4, 10, 7, 0.94) 0%, rgba(5, 13, 9, 0.78) 36%, rgba(5, 13, 9, 0.16) 66%, rgba(4, 10, 7, 0.52) 100%),
         linear-gradient(180deg, rgba(4, 10, 7, 0.45) 0%, transparent 24%, rgba(6, 11, 8, 0.18) 64%, rgba(6, 11, 8, 0.98) 100%);
     }
-
-    /* Neonowa wstęga świetlna przecinająca dół Hero */
     .tgn-v58-hero-ribbon {
       position: absolute;
       left: 0;
@@ -188,7 +175,7 @@
       justify-content: space-between;
       gap: 1.5rem;
     }
-    .tgn-v58-hero-content { max-width: 590px; }
+    .tgn-v58-hero-content { max-width: 620px; }
 
     .tgn-v58-eyebrow {
       display: inline-block;
@@ -198,29 +185,21 @@
       text-transform: uppercase;
       color: var(--tgn-lime-bright);
       text-shadow: 0 0 16px rgba(126, 242, 66, 0.75);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
     }
     .tgn-v58-hero-h1 {
       font-size: clamp(2.15rem, 3.6vw, 3.2rem);
       font-weight: 800;
-      line-height: 1.06;
+      line-height: 1.08;
       letter-spacing: -0.8px;
       color: #ffffff;
-      margin: 0 0 0.55rem 0;
+      margin: 0 0 1.35rem 0;
       text-transform: none !important;
       text-shadow: 0 6px 26px rgba(0, 0, 0, 0.75);
     }
     .tgn-v58-hero-h1 span {
       color: var(--tgn-lime);
       text-shadow: 0 0 26px rgba(126, 242, 66, 0.48), 0 4px 16px rgba(0, 0, 0, 0.65);
-    }
-    .tgn-v58-hero-sub {
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: #e5e7eb;
-      letter-spacing: 0.3px;
-      margin: 0 0 1.45rem 0;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
     }
     .tgn-v58-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
 
@@ -266,9 +245,7 @@
       white-space: nowrap;
     }
 
-    /* =====================================================================
-       2. LEWITUJĄCY PASEK 5 MODUŁÓW (NACHODZI NA DOLNĄ ŁUNĘ HERO)
-       ===================================================================== */
+    /* 2. LEWITUJĄCY PASEK 5 MODUŁÓW */
     .tgn-v58-dock {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -321,9 +298,7 @@
     .tgn-v58-dock-chev { color: #9ca3af; flex-shrink: 0; display: flex; transition: 0.18s; }
     .tgn-v58-dock-card:hover .tgn-v58-dock-chev { color: var(--tgn-lime-bright); transform: translateX(3px); }
 
-    /* =====================================================================
-       3. SIATKA BENTO + PRZEZROCZYSTE SZKŁO PRZEPUSZCZAJĄCE ŚWIATŁO TŁA
-       ===================================================================== */
+    /* 3. SIATKA BENTO */
     .tgn-v58-bento {
       display: grid;
       grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
@@ -362,7 +337,6 @@
       box-sizing: border-box;
     }
 
-    /* Charakterystyczna szmaragdowa łuna z wizualizacji w panelu Top Użytkownicy */
     .tgn-v58-panel.rank-glow {
       background:
         radial-gradient(ellipse 85% 75% at 96% 96%, rgba(110, 238, 56, 0.28) 0%, rgba(34, 197, 94, 0.1) 45%, transparent 72%),
@@ -406,9 +380,7 @@
     }
     .tgn-v58-sw-btn.active { background: var(--tgn-lime); color: #051c09; font-weight: 800; }
 
-    /* =====================================================================
-       4. CIEMNE SZKLANE KARTY PRODUKTÓW & GIEŁDY C2C
-       ===================================================================== */
+    /* 4. CIEMNE SZKLANE KARTY PRODUKTÓW & GIEŁDY C2C */
     .tgn-v58-track-wrap { position: relative; display: flex; align-items: center; flex: 1; }
     .tgn-v58-track {
       display: flex; gap: 0.78rem; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -504,9 +476,7 @@
     }
     .tgn-v58-next-btn:hover { background: var(--tgn-lime); color: #051c09; }
 
-    /* =====================================================================
-       5. KALENDARZ 2027 — ŻYWE TŁO ZE SŁONECZNĄ PIŁKĄ GOLFOWĄ PO PRAWEJ
-       ===================================================================== */
+    /* 5. KALENDARZ 2027 */
     .tgn-v58-cal-card {
       position: relative;
       border: 1px solid rgba(126, 242, 66, 0.28);
@@ -685,7 +655,7 @@
     /* RESPONSYWNOŚĆ */
     @media (max-width: 1120px) and (min-width: 861px) {
       #appContainer:has(.tgn-v58-wrap) { padding: 0 0.8rem 2rem !important; }
-      .tgn-v58-hero { min-height: 310px; padding: 1.8rem 0.8rem 3.8rem; }
+      .tgn-v58-hero { min-height: 300px; padding: 1.8rem 0.8rem 3.8rem; }
       .tgn-v58-dock { margin-top: -2.6rem; gap: 0.6rem; }
       .tgn-v58-dock-card { padding: 0.72rem 0.75rem; }
       .tgn-v58-dock-ico { width: 32px; height: 32px; }
@@ -724,15 +694,14 @@
       .tgn-v58-bento { gap: 0.72rem; }
 
       .tgn-v58-hero {
-        min-height: 162px;
+        min-height: 150px;
         padding: 1.05rem 1.05rem 1.15rem;
         border-radius: 16px;
         border: 1px solid rgba(126, 242, 66, 0.22);
       }
       .tgn-v58-hero-ribbon { height: 70px; }
-      .tgn-v58-eyebrow { font-size: 0.58rem; letter-spacing: 1.6px; margin-bottom: 0.2rem; }
-      .tgn-v58-hero-h1 { font-size: 1.42rem; margin-bottom: 0.25rem; }
-      .tgn-v58-hero-sub { font-size: 0.73rem; margin-bottom: 0.8rem; }
+      .tgn-v58-eyebrow { font-size: 0.58rem; letter-spacing: 1.6px; margin-bottom: 0.25rem; }
+      .tgn-v58-hero-h1 { font-size: 1.44rem; margin-bottom: 0.85rem; }
       .tgn-v58-cta-pill { padding: 0.48rem 1rem; font-size: 0.74rem; gap: 5px; }
       .tgn-v58-avatars img { width: 24px; height: 24px; margin-left: -6px; }
       .tgn-v58-members span { font-size: 0.66rem; }
@@ -1184,7 +1153,7 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v58.0
+// 3. RENDERER STRONY GŁÓWNEJ v58.1
 // =========================================================================
 window.HomeComponent = {
   forumTab: 'NEW',
@@ -1391,7 +1360,7 @@ window.HomeComponent = {
     setTimeout(() => window.FloatingAiWidget && window.FloatingAiWidget.sync(), 20);
 
     return `
-      <!-- Świetlna scena w tle (łuki energii + szmaragdowe łuny za szkłem) -->
+      <!-- Świetlna scena w tle -->
       <div class="tgn-v58-bg-fx" aria-hidden="true">
         <div class="tgn-v58-orb orb-1"></div>
         <div class="tgn-v58-orb orb-2"></div>
@@ -1415,7 +1384,7 @@ window.HomeComponent = {
 
       <div class="tgn-v58-wrap">
 
-        <!-- 1. PEŁNOSZEROKOŚCIOWY HERO „GOLDEN HOUR” -->
+        <!-- 1. HERO „GOLDEN HOUR” -->
         <section class="tgn-v58-hero">
           <img class="tgn-v58-hero-img" src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1600&q=85" alt="TGN Global Golf">
           <div class="tgn-v58-hero-sun"></div>
@@ -1437,8 +1406,7 @@ window.HomeComponent = {
           <div class="tgn-v58-hero-inner">
             <div class="tgn-v58-hero-content">
               <span class="tgn-v58-eyebrow">TGN GLOBAL GOLF</span>
-              <h1 class="tgn-v58-hero-h1">Pasja. Sprzęt. <span>Społeczność.</span></h1>
-              <p class="tgn-v58-hero-sub">Giełda C2C • Sklep • Forum • Pola</p>
+              <h1 class="tgn-v58-hero-h1">Pasja. <span>Sprzęt.</span> Społeczność.</h1>
               <div class="tgn-v58-hero-actions">
                 <button type="button" class="tgn-v58-cta-pill" onclick="window.app.switchTab('marketplace')">
                   Przeglądaj giełdę ${_v58Icons.arrow}
@@ -1499,7 +1467,7 @@ window.HomeComponent = {
             </div>
           </section>
 
-          <!-- KALENDARZ 2027 (Z WIDOCZNĄ SŁONECZNĄ PIŁKĄ GOLFOWĄ) -->
+          <!-- KALENDARZ 2027 -->
           <section class="tgn-v58-cal-card tgn-area-calendar">
             <img class="tgn-v58-cal-bg" src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=800&q=80" alt="Turniej golfowy">
             <div class="tgn-v58-cal-overlay"></div>
@@ -1573,7 +1541,7 @@ window.HomeComponent = {
             </div>
           </section>
 
-          <!-- TOP UŻYTKOWNICY (ZE SZMARAGDOWĄ ŁUNĄ W NAROŻNIKU) -->
+          <!-- TOP UŻYTKOWNICY -->
           <section class="tgn-v58-panel rank-glow tgn-area-ranking">
             <div>
               <div class="tgn-v58-panel-head" style="margin-bottom:0.6rem;">
