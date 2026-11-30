@@ -1,9 +1,8 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v63.0 — COMPACT ROYAL BOTTLE GREEN & GOLD
-   - Dynamiczne CTA w Hero: „Dołącz do nas” (gość -> rejestracja) / „Przeglądaj giełdę” (zalogowany)
-   - Poprawiony pasek pod Hero: Trade-In • Gwarancja CPO • Weryfikacja PGA Pro (bez 25 pól)
-   - Wyraźnie niższe dolne bloki (Trade-In + Modry Las), aby cały pasek gwarancji
-     mieścił się w kadrze bez przycinania
+   MODUŁ STRONY GŁÓWNEJ TGN v63.1 — ADAPTIVE ROYAL BOTTLE GREEN & GOLD
+   - Elastyczne skalowanie do ekranu (clamp + min-height 100dvh, bez pustki na dole)
+   - Zbalansowany, większy rozmiar dolnych bloków i kart (złoty środek v62/v63)
+   - Naprawiony napis „Golf łączy ludzi” (bez ucinania) oraz układ cen w Sklepie
    ========================================================================= */
 
 (function loadPremiumFontsAndStylesV63() {
@@ -112,22 +111,25 @@
     #appContainer:has(.tgn-v63-wrap) {
       max-width: 1460px !important;
       width: 100% !important;
-      padding: 0 1.2rem 1.4rem !important;
+      padding: 0 clamp(0.75rem, 1.6vw, 1.35rem) 1.5rem !important;
       margin: 0 auto !important;
       overflow: visible !important;
     }
 
+    /* Elastyczne wypełnienie wysokości ekranu bez pustej dziury u dołu */
     .tgn-v63-wrap {
       max-width: 1420px;
       width: 100%;
+      min-height: calc(100dvh - 64px);
       margin: 0 auto;
-      padding: 0 0 1.5rem !important;
+      padding: 0 0 1.4rem !important;
       grid-column: 1 / -1;
       min-width: 0;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      justify-content: space-between;
+      gap: clamp(0.85rem, 1.4vh, 1.25rem);
       position: relative;
       z-index: 2;
     }
@@ -152,12 +154,12 @@
     .tgn-v63-bg-waves { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.42; }
 
     /* =====================================================================
-       1. KINOWY HERO FLAGOWY
+       1. KINOWY HERO FLAGOWY — SKALOWANY PROPORCJONALNIE DO EKRANU
        ===================================================================== */
     .tgn-v63-hero {
       position: relative;
       overflow: hidden;
-      min-height: 335px;
+      min-height: clamp(295px, 24vh, 390px);
       display: flex;
       align-items: center;
       background: #051f15;
@@ -169,13 +171,13 @@
         margin-right: calc(50% - 50vw);
         border-radius: 0;
         border: none;
-        padding: 1.9rem 1.2rem 4.1rem;
+        padding: clamp(1.7rem, 2.5vh, 2.5rem) clamp(1rem, 2vw, 1.5rem) clamp(3.9rem, 4.8vh, 4.9rem);
       }
     }
 
     .tgn-v63-hero-img {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: 64% 35%;
+      object-fit: cover; object-position: 64% 34%;
       filter: contrast(1.06) saturate(1.08) brightness(0.96); z-index: 0;
     }
     .tgn-v63-hero-light {
@@ -193,14 +195,16 @@
 
     .tgn-v63-hero-inner {
       position: relative; z-index: 4; width: 100%; max-width: 1420px; margin: 0 auto;
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem;
+      padding: 0 0.4rem;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 1.2rem;
+      box-sizing: border-box;
     }
-    .tgn-v63-hero-content { max-width: 660px; }
+    .tgn-v63-hero-content { max-width: 660px; min-width: 0; }
 
     .tgn-v63-eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 3.2px;
-      text-transform: uppercase; color: var(--tgn-gold-light); margin-bottom: 0.45rem;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 3.1px;
+      text-transform: uppercase; color: var(--tgn-gold-light); margin-bottom: 0.5rem;
     }
     .tgn-v63-eyebrow::before {
       content: ""; width: 22px; height: 1px;
@@ -208,21 +212,21 @@
     }
     .tgn-v63-hero-h1 {
       font-family: var(--tgn-font-display) !important;
-      font-size: clamp(2.2rem, 3.8vw, 3.45rem);
+      font-size: clamp(2.25rem, 3.8vw, 3.65rem);
       font-weight: 700; line-height: 1.06; letter-spacing: -0.4px;
-      color: #ffffff; margin: 0 0 1.15rem 0; text-transform: none !important;
+      color: #ffffff; margin: 0 0 1.25rem 0; text-transform: none !important;
       text-shadow: 0 0 32px rgba(245, 226, 184, 0.24), 0 6px 26px rgba(0, 0, 0, 0.72);
     }
     .tgn-v63-hero-actions {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.15rem;
     }
 
     .tgn-v63-cta-gold {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, #f6e4bc 0%, #d8b56c 52%, #b58d3d 100%);
       color: #062117; border: 1px solid rgba(255, 246, 224, 0.72);
-      border-radius: 999px; padding: 0.72rem 1.6rem;
-      font-size: 0.84rem; font-weight: 800; letter-spacing: 0.25px;
+      border-radius: 999px; padding: 0.76rem 1.65rem;
+      font-size: 0.85rem; font-weight: 800; letter-spacing: 0.25px;
       cursor: pointer; display: inline-flex; align-items: center; gap: 9px;
       box-shadow: 0 0 28px rgba(214, 178, 103, 0.42), 0 12px 26px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.75);
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
@@ -241,38 +245,41 @@
       display: inline-flex; align-items: center; gap: 0.6rem;
       background: rgba(6, 30, 21, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 0.26rem 0.88rem 0.26rem 0.32rem; border-radius: 999px;
+      padding: 0.28rem 0.9rem 0.28rem 0.34rem; border-radius: 999px;
     }
     .tgn-v63-avatars { display: flex; align-items: center; }
     .tgn-v63-avatars img {
-      width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+      width: 29px; height: 29px; border-radius: 50%; object-fit: cover;
       border: 2px solid #f5e2b8; margin-left: -8px; background: #0c4430;
     }
     .tgn-v63-avatars img:first-child { margin-left: 0; }
-    .tgn-v63-members span { font-size: 0.74rem; font-weight: 600; color: #ffffff; }
+    .tgn-v63-members span { font-size: 0.75rem; font-weight: 600; color: #ffffff; }
 
     .tgn-v63-trust-row {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem;
-      padding-top: 0.65rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex; align-items: center; flex-wrap: wrap; gap: 1.15rem;
+      padding-top: 0.72rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .tgn-v63-trust-item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.71rem; color: #d6e8e0; font-weight: 500; }
+    .tgn-v63-trust-item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.73rem; color: #d6e8e0; font-weight: 500; }
     .tgn-v63-trust-item strong { color: var(--tgn-gold-light); font-weight: 700; }
     .tgn-v63-trust-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--tgn-gold-mid); opacity: 0.75; }
 
+    /* Bez ucinania po prawej krawędzi */
     .tgn-v63-script-quote {
       font-family: var(--tgn-font-display) !important; font-style: italic; font-weight: 500;
-      font-size: 1.65rem; letter-spacing: 0.4px; color: rgba(245, 226, 184, 0.92);
+      font-size: clamp(1.25rem, 1.9vw, 1.75rem); letter-spacing: 0.35px;
+      color: rgba(245, 226, 184, 0.92);
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85); pointer-events: none;
-      margin-bottom: 0.25rem; white-space: nowrap;
+      margin-bottom: 0.25rem; padding-right: 0.5rem; white-space: nowrap; flex-shrink: 0;
     }
 
     /* =====================================================================
        2. LEWITUJĄCY PASEK 5 MODUŁÓW
        ===================================================================== */
     .tgn-v63-dock {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.78rem; position: relative; z-index: 5;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(0.6rem, 1vw, 0.9rem);
+      position: relative; z-index: 5;
     }
-    @media (min-width: 769px) { .tgn-v63-dock { margin-top: -2.95rem; } }
+    @media (min-width: 769px) { .tgn-v63-dock { margin-top: clamp(-3.4rem, -3.8vh, -2.6rem); } }
 
     .tgn-v63-dock-card {
       position: relative;
@@ -281,7 +288,7 @@
         linear-gradient(158deg, rgba(11, 56, 40, 0.86), rgba(5, 29, 20, 0.95));
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(214, 178, 103, 0.24); border-top-color: rgba(255, 255, 255, 0.34);
-      border-radius: 14px; padding: 0.76rem 0.92rem;
+      border-radius: 15px; padding: clamp(0.72rem, 1.1vh, 0.95rem) clamp(0.75rem, 1vw, 1.05rem);
       display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
       cursor: pointer; min-width: 0;
       box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(22, 128, 88, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -294,17 +301,17 @@
         linear-gradient(158deg, rgba(16, 76, 54, 0.94), rgba(7, 39, 28, 0.98));
       box-shadow: 0 18px 34px rgba(0, 0, 0, 0.58), 0 0 26px rgba(214, 178, 103, 0.22);
     }
-    .tgn-v63-dock-left { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+    .tgn-v63-dock-left { display: flex; align-items: center; gap: 0.72rem; min-width: 0; }
     .tgn-v63-dock-ico {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(214, 178, 103, 0.38);
       color: var(--tgn-gold-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       box-shadow: 0 0 14px rgba(214, 178, 103, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
-    .tgn-v63-dock-ico svg { width: 18px; height: 18px; }
+    .tgn-v63-dock-ico svg { width: 19px; height: 19px; }
     .tgn-v63-dock-txt { min-width: 0; }
-    .tgn-v63-dock-txt strong { display: block; font-size: 0.84rem; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v63-dock-txt span { display: block; font-size: 0.66rem; color: #bfd8ce; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-dock-txt strong { display: block; font-size: 0.85rem; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-dock-txt span { display: block; font-size: 0.67rem; color: #bfd8ce; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v63-dock-chev { color: rgba(245, 226, 184, 0.65); flex-shrink: 0; display: flex; transition: 0.18s; }
     .tgn-v63-dock-card:hover .tgn-v63-dock-chev { color: #ffffff; transform: translateX(3px); }
 
@@ -318,7 +325,7 @@
         "c2c calendar"
         "shop ranking"
         "forum forum";
-      gap: 0.85rem;
+      gap: clamp(0.85rem, 1.3vh, 1.15rem);
       align-items: stretch;
       position: relative;
       z-index: 3;
@@ -339,7 +346,7 @@
         linear-gradient(166deg, rgba(10, 50, 36, 0.86) 0%, rgba(5, 26, 19, 0.94) 100%);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(156, 224, 196, 0.22); border-top-color: rgba(255, 255, 255, 0.28);
-      border-radius: 17px; padding: 0.96rem 1.15rem;
+      border-radius: 18px; padding: clamp(0.95rem, 1.4vh, 1.25rem) clamp(1rem, 1.4vw, 1.3rem);
       box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.68), 0 0 24px rgba(22, 128, 88, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       min-width: 0; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box;
@@ -366,22 +373,22 @@
 
     .tgn-v63-panel-head {
       display: flex; justify-content: space-between; align-items: center;
-      gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.72rem;
+      gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.8rem;
     }
-    .tgn-v63-head-right { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .tgn-v63-head-right { display: inline-flex; align-items: center; gap: 0.48rem; }
     .tgn-v63-panel-title {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.96rem !important; font-weight: 700 !important; text-transform: none !important;
+      display: inline-flex; align-items: center; gap: 0.52rem;
+      font-size: 1rem !important; font-weight: 700 !important; text-transform: none !important;
       letter-spacing: -0.2px !important; color: #ffffff !important; margin: 0 !important;
     }
     .tgn-v63-panel-title .ico { color: var(--tgn-mint-soft); display: inline-flex; }
     .tgn-v63-panel-title .ico.gold { color: var(--tgn-gold-light); filter: drop-shadow(0 0 8px rgba(214, 178, 103, 0.45)); }
-    .tgn-v63-panel-title small { font-size: 0.78rem; font-weight: 400; color: #b7d6ca; }
+    .tgn-v63-panel-title small { font-size: 0.8rem; font-weight: 400; color: #b7d6ca; }
 
     .tgn-v63-pill-btn {
       background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #ffffff; border-radius: 999px; padding: 0.3rem 0.82rem;
-      font-size: 0.71rem; font-weight: 600; cursor: pointer;
+      color: #ffffff; border-radius: 999px; padding: 0.34rem 0.86rem;
+      font-size: 0.72rem; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
       transition: background 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
     }
@@ -408,36 +415,36 @@
     }
 
     /* =====================================================================
-       4. KARTY PRODUKTÓW & GIEŁDY C2C
+       4. KARTY PRODUKTÓW & GIEŁDY C2C (CZYSTY UKŁAD CENY BEZ KOLIZJI)
        ===================================================================== */
     .tgn-v63-track-wrap { position: relative; display: flex; align-items: center; flex: 1; }
     .tgn-v63-track {
-      display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; padding: 2px 2px 4px;
+      display: flex; gap: 0.78rem; overflow-x: auto; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; padding: 3px 2px 5px;
     }
     .tgn-v63-track::-webkit-scrollbar { display: none; }
 
     .tgn-v63-card {
-      flex: 0 0 calc((100% - 2.25rem) / 4);
+      flex: 0 0 calc((100% - 2.34rem) / 4);
       min-width: 148px;
       scroll-snap-align: start;
       background: linear-gradient(180deg, #0c412e 0%, #052016 100%);
       border: 1px solid rgba(214, 178, 103, 0.22);
-      border-radius: 13px;
+      border-radius: 14px;
       overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between;
       cursor: pointer; position: relative; box-sizing: border-box;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 11px 24px rgba(0, 0, 0, 0.45);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .tgn-v63-card:hover {
       transform: translateY(-3px);
       border-color: rgba(245, 226, 184, 0.68);
-      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.58), 0 0 22px rgba(214, 178, 103, 0.22);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.58), 0 0 22px rgba(214, 178, 103, 0.22);
     }
 
     .tgn-v63-img-stage {
-      width: 100%; height: 104px;
+      width: 100%; height: clamp(98px, 11vh, 118px);
       background: radial-gradient(ellipse 75% 70% at 50% 42%, #c9d5cd 0%, #92a89c 62%, #5c7568 100%);
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
@@ -450,16 +457,16 @@
       pointer-events: none;
     }
     .tgn-v63-img-stage img {
-      width: 100%; height: 100%; object-fit: contain; padding: 9px;
+      width: 100%; height: 100%; object-fit: contain; padding: 10px;
       mix-blend-mode: multiply; filter: contrast(1.06); transition: transform 0.3s ease;
     }
     .tgn-v63-card:hover .tgn-v63-img-stage img { transform: scale(1.06); }
 
     .tgn-v63-badge {
-      position: absolute; top: 6px; left: 6px; z-index: 2;
+      position: absolute; top: 7px; left: 7px; z-index: 2;
       background: rgba(5, 29, 20, 0.88); color: var(--tgn-mint-soft);
       border: 1px solid rgba(156, 224, 196, 0.38);
-      font-size: 0.56rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      font-size: 0.57rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
       backdrop-filter: blur(6px);
     }
     .tgn-v63-badge.gold {
@@ -467,28 +474,31 @@
       color: #062117; border: none; font-weight: 800;
     }
     .tgn-v63-unpin {
-      position: absolute; top: 6px; right: 6px; z-index: 2;
+      position: absolute; top: 7px; right: 7px; z-index: 2;
       background: rgba(185, 28, 28, 0.92); color: #fff; border: none;
       border-radius: 6px; padding: 2px 6px; font-size: 0.55rem; font-weight: 800; cursor: pointer;
     }
 
-    .tgn-v63-card-body { padding: 0.6rem 0.68rem 0.64rem; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+    .tgn-v63-card-body { padding: 0.65rem 0.72rem 0.68rem; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
     .tgn-v63-card-title {
-      font-size: 0.75rem; font-weight: 600; color: #f8faf9; line-height: 1.28;
-      margin-bottom: 0.18rem; display: -webkit-box; -webkit-line-clamp: 2;
+      font-size: 0.77rem; font-weight: 600; color: #f8faf9; line-height: 1.3;
+      margin-bottom: 0.2rem; display: -webkit-box; -webkit-line-clamp: 2;
       -webkit-box-orient: vertical; overflow: hidden; min-height: 2em;
     }
-    .tgn-v63-card-sub { font-size: 0.62rem; color: #b7d6ca; margin-bottom: 0.42rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-card-sub { font-size: 0.63rem; color: #b7d6ca; margin-bottom: 0.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v63-card-foot {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.32rem;
-      padding-top: 0.42rem; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.35rem;
+      padding-top: 0.45rem; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: auto;
     }
-    .tgn-v63-price { display: flex; align-items: baseline; gap: 0.32rem; flex-wrap: wrap; }
-    .tgn-v63-price strong { font-size: 0.9rem; font-weight: 800; color: var(--tgn-gold-light); letter-spacing: -0.2px; }
-    .tgn-v63-price span { font-size: 0.62rem; color: #8fb8a8; text-decoration: line-through; }
+    /* Piętrowy układ ceny — stara cena nigdy nie nachodzi na przycisk koszyka */
+    .tgn-v63-price {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.12; min-width: 0;
+    }
+    .tgn-v63-price strong { font-size: 0.92rem; font-weight: 800; color: var(--tgn-gold-light); letter-spacing: -0.2px; white-space: nowrap; }
+    .tgn-v63-price span { font-size: 0.62rem; color: #8fb8a8; text-decoration: line-through; white-space: nowrap; }
 
     .tgn-v63-circle-act {
-      width: 28px; height: 28px; border-radius: 50%;
+      width: 30px; height: 30px; border-radius: 50%;
       background: rgba(214, 178, 103, 0.14); border: 1px solid rgba(245, 226, 184, 0.55);
       color: var(--tgn-gold-light); display: flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32); transition: 0.18s;
@@ -513,9 +523,9 @@
     .tgn-v63-cal-card {
       position: relative;
       border: 1px solid rgba(214, 178, 103, 0.24); border-top-color: rgba(255, 255, 255, 0.3);
-      border-radius: 17px; padding: 0.96rem 1.15rem;
+      border-radius: 18px; padding: clamp(0.95rem, 1.4vh, 1.25rem) clamp(1rem, 1.4vw, 1.3rem);
       box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.68), 0 0 24px rgba(22, 128, 88, 0.18);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 0.68rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.78rem;
       overflow: hidden; box-sizing: border-box; background: #072c1f;
     }
     .tgn-v63-cal-bg {
@@ -531,26 +541,26 @@
     }
     .tgn-v63-cal-card > *:not(.tgn-v63-cal-bg):not(.tgn-v63-cal-overlay) { position: relative; z-index: 2; }
 
-    .tgn-v63-cal-body { display: flex; align-items: flex-start; gap: 0.85rem; }
+    .tgn-v63-cal-body { display: flex; align-items: flex-start; gap: 0.9rem; }
     .tgn-v63-date-box {
-      width: 62px; min-width: 62px; border-radius: 12px;
+      width: 66px; min-width: 66px; border-radius: 13px;
       background: linear-gradient(180deg, rgba(8, 44, 31, 0.94), rgba(4, 24, 17, 0.96));
       border: 1px solid rgba(245, 226, 184, 0.45);
-      padding: 0.44rem 0.25rem; text-align: center;
+      padding: 0.48rem 0.25rem; text-align: center;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42), 0 0 16px rgba(214, 178, 103, 0.14);
     }
-    .tgn-v63-date-dow { font-size: 0.56rem; font-weight: 700; letter-spacing: 0.8px; color: #b7d6ca; }
-    .tgn-v63-date-num { font-family: var(--tgn-font-display) !important; font-size: 1.52rem; font-weight: 700; color: #ffffff; line-height: 1.05; margin: 1px 0; }
-    .tgn-v63-date-mon { font-size: 0.62rem; font-weight: 800; color: var(--tgn-gold-light); }
+    .tgn-v63-date-dow { font-size: 0.57rem; font-weight: 700; letter-spacing: 0.8px; color: #b7d6ca; }
+    .tgn-v63-date-num { font-family: var(--tgn-font-display) !important; font-size: 1.58rem; font-weight: 700; color: #ffffff; line-height: 1.05; margin: 1px 0; }
+    .tgn-v63-date-mon { font-size: 0.63rem; font-weight: 800; color: var(--tgn-gold-light); }
 
     .tgn-v63-cal-info { flex: 1; min-width: 0; }
-    .tgn-v63-cal-title { font-size: 0.92rem; font-weight: 700; color: #ffffff; line-height: 1.24; margin: 0 0 0.26rem 0; }
-    .tgn-v63-cal-loc { display: flex; align-items: flex-start; gap: 5px; font-size: 0.7rem; color: #dceee7; margin-bottom: 0.68rem; line-height: 1.3; }
+    .tgn-v63-cal-title { font-size: 0.95rem; font-weight: 700; color: #ffffff; line-height: 1.26; margin: 0 0 0.28rem 0; }
+    .tgn-v63-cal-loc { display: flex; align-items: flex-start; gap: 5px; font-size: 0.72rem; color: #dceee7; margin-bottom: 0.75rem; line-height: 1.32; }
     .tgn-v63-cal-loc svg { color: var(--tgn-gold-light); flex-shrink: 0; margin-top: 2px; }
     .tgn-v63-cal-btn {
       background: linear-gradient(135deg, #f5e2b8, #d6b267);
       color: #062117; border: none; border-radius: 999px;
-      padding: 0.44rem 1.02rem; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      padding: 0.48rem 1.08rem; font-size: 0.73rem; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
       box-shadow: 0 0 18px rgba(214, 178, 103, 0.35), 0 8px 18px rgba(0, 0, 0, 0.35);
       transition: 0.18s;
@@ -559,41 +569,41 @@
 
     .tgn-v63-cal-next {
       background: rgba(3, 21, 14, 0.62); backdrop-filter: blur(10px);
-      border: 1px solid rgba(214, 178, 103, 0.26); border-radius: 10px; padding: 0.5rem 0.7rem;
+      border: 1px solid rgba(214, 178, 103, 0.26); border-radius: 11px; padding: 0.55rem 0.75rem;
       display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
       cursor: pointer; transition: border-color 0.18s, background 0.18s;
     }
     .tgn-v63-cal-next:hover { border-color: var(--tgn-gold-light); background: rgba(12, 68, 48, 0.72); }
 
     /* 6. TOP UŻYTKOWNICY */
-    .tgn-v63-rank-list { display: flex; flex-direction: column; margin-bottom: 0.65rem; }
+    .tgn-v63-rank-list { display: flex; flex-direction: column; margin-bottom: 0.72rem; }
     .tgn-v63-rank-row {
       display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-      padding: 0.48rem 0.32rem; border-top: 1px solid var(--tgn-hairline);
+      padding: 0.54rem 0.34rem; border-top: 1px solid var(--tgn-hairline);
     }
     .tgn-v63-rank-row:first-child { border-top: none; }
     .tgn-v63-rank-row.me {
-      margin-top: 0.22rem; padding: 0.46rem 0.64rem; border-top: none; border-radius: 10px;
+      margin-top: 0.24rem; padding: 0.5rem 0.66rem; border-top: none; border-radius: 10px;
       background: rgba(214, 178, 103, 0.12); border: 1px solid rgba(214, 178, 103, 0.38);
     }
-    .tgn-v63-rank-left { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
-    .tgn-v63-rank-num { font-size: 0.8rem; font-weight: 700; color: #dceee7; width: 18px; text-align: center; }
-    .tgn-v63-rank-name { font-size: 0.81rem; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v63-rank-pts { font-size: 0.75rem; font-weight: 700; color: var(--tgn-gold-light); white-space: nowrap; }
+    .tgn-v63-rank-left { display: flex; align-items: center; gap: 0.58rem; min-width: 0; }
+    .tgn-v63-rank-num { font-size: 0.82rem; font-weight: 700; color: #dceee7; width: 18px; text-align: center; }
+    .tgn-v63-rank-name { font-size: 0.83rem; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-rank-pts { font-size: 0.77rem; font-weight: 700; color: var(--tgn-gold-light); white-space: nowrap; }
     .tgn-v63-rank-cta {
       width: 100%; background: rgba(214, 178, 103, 0.12); border: 1px solid rgba(245, 226, 184, 0.42);
-      color: var(--tgn-gold-light); border-radius: 999px; padding: 0.46rem; font-size: 0.74rem; font-weight: 700;
+      color: var(--tgn-gold-light); border-radius: 999px; padding: 0.5rem; font-size: 0.75rem; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
       transition: 0.18s; margin-top: auto;
     }
     .tgn-v63-rank-cta:hover { background: linear-gradient(135deg, #f5e2b8, #d6b267); color: #062117; border-color: #f5e2b8; }
 
     /* 7. FORUM GOLFOWE */
-    .tgn-v63-ftabs { display: flex; align-items: center; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; margin-bottom: 0.5rem; }
+    .tgn-v63-ftabs { display: flex; align-items: center; gap: 0.42rem; overflow-x: auto; scrollbar-width: none; margin-bottom: 0.6rem; }
     .tgn-v63-ftabs::-webkit-scrollbar { display: none; }
     .tgn-v63-ftab {
       background: transparent; border: 1px solid transparent; color: #b7d6ca;
-      border-radius: 999px; padding: 0.28rem 0.84rem; font-size: 0.72rem; font-weight: 600;
+      border-radius: 999px; padding: 0.32rem 0.88rem; font-size: 0.73rem; font-weight: 600;
       cursor: pointer; white-space: nowrap; transition: 0.18s;
     }
     .tgn-v63-ftab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
@@ -605,39 +615,40 @@
     .tgn-v63-flist { display: flex; flex-direction: column; }
     .tgn-v63-frow {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 0.78rem; padding: 0.54rem 0.44rem; border-top: 1px solid var(--tgn-hairline);
-      cursor: pointer; border-radius: 9px; transition: background 0.16s; min-width: 0;
+      gap: 0.8rem; padding: 0.62rem 0.46rem; border-top: 1px solid var(--tgn-hairline);
+      cursor: pointer; border-radius: 10px; transition: background 0.16s; min-width: 0;
     }
     .tgn-v63-frow:first-child { border-top: none; }
     .tgn-v63-frow:hover { background: rgba(255, 255, 255, 0.07); }
-    .tgn-v63-frow-left { display: flex; align-items: center; gap: 0.75rem; min-width: 0; flex: 1; }
-    .tgn-v63-fthumb { width: 54px; height: 34px; border-radius: 7px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .tgn-v63-frow-left { display: flex; align-items: center; gap: 0.78rem; min-width: 0; flex: 1; }
+    .tgn-v63-fthumb { width: 58px; height: 37px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.22); }
     .tgn-v63-fbody { min-width: 0; flex: 1; }
-    .tgn-v63-ftitle { font-size: 0.83rem; font-weight: 600; color: #ffffff; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v63-fmeta { font-size: 0.67rem; color: #b7d6ca; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-ftitle { font-size: 0.85rem; font-weight: 600; color: #ffffff; line-height: 1.28; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-fmeta { font-size: 0.68rem; color: #b7d6ca; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v63-fmeta strong { color: #e8f5ef; font-weight: 600; }
-    .tgn-v63-frow-right { display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
-    .tgn-v63-fstat { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; color: #c4dfd4; font-weight: 500; }
-    .tgn-v63-fbadge { font-size: 0.62rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; min-width: 60px; text-align: center; }
+    .tgn-v63-frow-right { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
+    .tgn-v63-fstat { display: inline-flex; align-items: center; gap: 4px; font-size: 0.71rem; color: #c4dfd4; font-weight: 500; }
+    .tgn-v63-fbadge { font-size: 0.64rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; min-width: 64px; text-align: center; }
     .tgn-v63-fbadge.hot { background: linear-gradient(135deg, #d97736, #b8531b); color: #ffffff; }
     .tgn-v63-fbadge.new { background: #126145; color: #ffffff; border: 1px solid rgba(156, 224, 196, 0.55); }
     .tgn-v63-fbadge.std { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
 
     /* =====================================================================
-       8. ULTRA-ZWARTE DOLNE BLOKI + PEŁNY PASEK 4 GWARANCJI
+       8. ZBALANSOWANE DOLNE BLOKI (TRADE-IN CPO + MODRY LAS) + PASEK GWARANCJI
        ===================================================================== */
     .tgn-v63-bottom-duo {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 0.85rem;
+      grid-template-columns: 1.18fr 1fr;
+      gap: clamp(0.85rem, 1.3vh, 1.15rem);
       position: relative;
       z-index: 3;
+      flex: 1 0 auto;
     }
 
     .tgn-v63-feature-card {
       position: relative;
-      border-radius: 16px;
-      padding: 0.85rem 1.1rem;
+      border-radius: 18px;
+      padding: clamp(1rem, 1.6vh, 1.3rem) clamp(1.05rem, 1.5vw, 1.35rem);
       overflow: hidden;
       border: 1px solid rgba(214, 178, 103, 0.28);
       border-top-color: rgba(245, 226, 184, 0.42);
@@ -645,49 +656,47 @@
         radial-gradient(ellipse 65% 70% at 95% 15%, rgba(214, 178, 103, 0.18), transparent 62%),
         radial-gradient(ellipse 60% 60% at 10% 95%, rgba(22, 128, 88, 0.34), transparent 65%),
         linear-gradient(160deg, rgba(11, 56, 40, 0.92) 0%, rgba(5, 25, 18, 0.97) 100%);
-      box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.7), 0 0 22px rgba(214, 178, 103, 0.1);
+      box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.7), 0 0 24px rgba(214, 178, 103, 0.1);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.55rem;
+      gap: clamp(0.68rem, 1.1vh, 0.95rem);
       min-width: 0;
     }
 
     .tgn-v63-feat-kicker {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 0.59rem; font-weight: 800; letter-spacing: 1.6px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.64rem; font-weight: 800; letter-spacing: 1.8px;
       text-transform: uppercase; color: var(--tgn-gold-light);
-      margin-bottom: 0.16rem;
+      margin-bottom: 0.24rem;
     }
     .tgn-v63-feat-h3 {
       font-family: var(--tgn-font-display) !important;
-      font-size: 1.16rem; font-weight: 700; color: #ffffff; line-height: 1.14;
-      margin: 0 0 0.2rem 0;
+      font-size: clamp(1.22rem, 1.8vw, 1.48rem); font-weight: 700; color: #ffffff; line-height: 1.16;
+      margin: 0 0 0.32rem 0;
     }
     .tgn-v63-feat-p {
-      font-size: 0.71rem; color: #cde2d9; line-height: 1.32; margin: 0;
+      font-size: 0.77rem; color: #cde2d9; line-height: 1.42; margin: 0;
     }
 
-    /* Kompaktowe kroki Trade-In (2 krótkie linie, zero pionowego rozciągania) */
     .tgn-v63-steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.45rem;
+      gap: 0.55rem;
     }
     .tgn-v63-step-box {
       background: rgba(3, 21, 14, 0.56);
-      border: 1px solid rgba(214, 178, 103, 0.22);
-      border-radius: 9px;
-      padding: 0.42rem 0.55rem;
+      border: 1px solid rgba(214, 178, 103, 0.24);
+      border-radius: 11px;
+      padding: 0.56rem 0.66rem;
     }
     .tgn-v63-step-box strong {
-      display: block; font-size: 0.68rem; color: var(--tgn-gold-light);
+      display: block; font-size: 0.73rem; color: var(--tgn-gold-light);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .tgn-v63-step-box span {
-      display: block; font-size: 0.6rem; color: #d6e8e0; line-height: 1.2;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      margin-top: 1px;
+      display: block; font-size: 0.64rem; color: #d6e8e0; line-height: 1.28;
+      margin-top: 2px;
     }
 
     .tgn-v63-course-bg {
@@ -702,41 +711,41 @@
     .tgn-v63-feature-card > *:not(.tgn-v63-course-bg):not(.tgn-v63-course-overlay) {
       position: relative; z-index: 2;
     }
-    .tgn-v63-course-pills { display: flex; flex-wrap: wrap; gap: 0.36rem; }
+    .tgn-v63-course-pills { display: flex; flex-wrap: wrap; gap: 0.42rem; }
     .tgn-v63-course-pill {
       background: rgba(4, 24, 17, 0.74); backdrop-filter: blur(8px);
       border: 1px solid rgba(245, 226, 184, 0.34);
-      color: var(--tgn-gold-light); font-size: 0.62rem; font-weight: 700;
-      padding: 0.2rem 0.58rem; border-radius: 999px;
+      color: var(--tgn-gold-light); font-size: 0.67rem; font-weight: 700;
+      padding: 0.26rem 0.68rem; border-radius: 999px;
     }
 
-    /* Smukły pasek 4 gwarancji — mieści się cały na ekranie */
+    /* Czytelny pasek 4 gwarancji u dołu ekranu */
     .tgn-v63-guarantees {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.7rem;
+      gap: clamp(0.6rem, 1vw, 0.85rem);
       position: relative;
       z-index: 3;
     }
     .tgn-v63-guar-item {
-      background: linear-gradient(160deg, rgba(10, 48, 34, 0.8), rgba(5, 25, 18, 0.92));
-      border: 1px solid rgba(156, 224, 196, 0.2);
-      border-radius: 12px;
-      padding: 0.58rem 0.78rem;
+      background: linear-gradient(160deg, rgba(10, 48, 34, 0.82), rgba(5, 25, 18, 0.94));
+      border: 1px solid rgba(156, 224, 196, 0.22);
+      border-radius: 14px;
+      padding: clamp(0.68rem, 1.1vh, 0.88rem) clamp(0.75rem, 1vw, 0.95rem);
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.68rem;
       min-width: 0;
     }
     .tgn-v63-guar-ico {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: rgba(214, 178, 103, 0.14); border: 1px solid rgba(214, 178, 103, 0.38);
+      width: 34px; height: 34px; border-radius: 9px;
+      background: rgba(214, 178, 103, 0.14); border: 1px solid rgba(214, 178, 103, 0.4);
       color: var(--tgn-gold-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .tgn-v63-guar-ico svg { width: 15px; height: 15px; }
+    .tgn-v63-guar-ico svg { width: 16px; height: 16px; }
     .tgn-v63-guar-txt { min-width: 0; }
-    .tgn-v63-guar-txt strong { display: block; font-size: 0.72rem; color: #ffffff; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v63-guar-txt span { display: block; font-size: 0.6rem; color: #b0cec2; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-guar-txt strong { display: block; font-size: 0.77rem; color: #ffffff; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-guar-txt span { display: block; font-size: 0.64rem; color: #b7d6ca; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* 9. MODAL WYRÓŻNIANIA C2C */
     #tgnPromoteC2cOverlay {
@@ -759,12 +768,12 @@
     .tgn-prom-grid select option { background: #072c1f; color: #fff; }
     .tgn-prom-bag-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 0.6rem 0.75rem; margin-bottom: 0.45rem; }
 
-    /* 10. PŁYWAJĄCY DYMEK AI & CZAT (SMUKŁY, NIE ZASŁANIA TREŚCI) */
+    /* 10. PŁYWAJĄCY DYMEK AI & CZAT */
     #tgnFloatingAiBtn {
       position: fixed !important; bottom: 12px !important; left: 12px !important;
       background: linear-gradient(135deg, #0c4430, #052016) !important; color: #ffffff !important;
       border: 1px solid rgba(214, 178, 103, 0.52) !important; border-radius: 999px !important;
-      padding: 0.44rem 0.88rem !important; font-size: 0.72rem !important; font-weight: 700 !important;
+      padding: 0.46rem 0.9rem !important; font-size: 0.73rem !important; font-weight: 700 !important;
       display: none; align-items: center !important; gap: 6px !important; cursor: pointer !important;
       z-index: 8600 !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 0 18px rgba(214, 178, 103, 0.22), 0 8px 22px rgba(0, 0, 0, 0.55) !important;
@@ -795,46 +804,45 @@
     .tgn-ai-pop-input input { flex: 1; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 0.44rem 0.6rem; color: #fff; font-size: 0.74rem; outline: none; min-width: 0; }
     .tgn-ai-pop-input button { border: none; border-radius: 8px; padding: 0 0.85rem; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
 
-    /* COMPACT DESKTOP (861px – 1180px — tryb komputerowy na telefonie: wszystko w 1 widoku!) */
+    /* COMPACT DESKTOP (861px – 1180px — tryb komputerowy na telefonie: naturalna wielkość) */
     @media (max-width: 1180px) and (min-width: 861px) {
-      #appContainer:has(.tgn-v63-wrap) { padding: 0 0.8rem 1.2rem !important; }
-      .tgn-v63-wrap { gap: 0.66rem; padding: 0 0 1.4rem !important; }
-      .tgn-v63-hero { min-height: 262px; padding: 1.35rem 0.8rem 3.3rem; }
-      .tgn-v63-hero-h1 { margin-bottom: 0.85rem; }
-      .tgn-v63-hero-actions { margin-bottom: 0.72rem; }
-      .tgn-v63-dock { margin-top: -2.4rem; gap: 0.55rem; }
-      .tgn-v63-dock-card { padding: 0.58rem 0.68rem; }
-      .tgn-v63-dock-ico { width: 30px; height: 30px; }
-      .tgn-v63-dock-ico svg { width: 15px; height: 15px; }
-      .tgn-v63-dock-txt strong { font-size: 0.75rem; }
-      .tgn-v63-dock-txt span { font-size: 0.6rem; }
+      #appContainer:has(.tgn-v63-wrap) { padding: 0 0.85rem 1.4rem !important; }
+      .tgn-v63-wrap { gap: 0.92rem; padding: 0 0 1.4rem !important; }
+      .tgn-v63-hero { min-height: 315px; padding: 1.75rem 0.85rem 3.85rem; }
+      .tgn-v63-dock { margin-top: -2.85rem; gap: 0.62rem; }
+      .tgn-v63-dock-card { padding: 0.74rem 0.8rem; }
+      .tgn-v63-dock-ico { width: 34px; height: 34px; }
+      .tgn-v63-dock-ico svg { width: 17px; height: 17px; }
+      .tgn-v63-dock-txt strong { font-size: 0.8rem; }
+      .tgn-v63-dock-txt span { font-size: 0.63rem; }
 
-      .tgn-v63-bento { grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); gap: 0.66rem; }
-      .tgn-v63-panel, .tgn-v63-cal-card { padding: 0.8rem 0.92rem; }
-      .tgn-v63-panel-head { margin-bottom: 0.55rem; }
-      .tgn-v63-card { min-width: 132px; }
-      .tgn-v63-img-stage { height: 86px; }
-      .tgn-v63-card-body { padding: 0.48rem 0.54rem 0.52rem; }
-      .tgn-v63-card-title { font-size: 0.7rem; }
-      .tgn-v63-frow { padding: 0.44rem 0.35rem; }
-      .tgn-v63-fthumb { width: 48px; height: 30px; }
+      .tgn-v63-bento { grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); gap: 0.9rem; }
+      .tgn-v63-panel, .tgn-v63-cal-card { padding: 0.98rem 1.08rem; }
+      .tgn-v63-card { min-width: 136px; }
+      .tgn-v63-img-stage { height: 102px; }
+      .tgn-v63-card-body { padding: 0.58rem 0.62rem 0.62rem; }
+      .tgn-v63-card-title { font-size: 0.74rem; }
+      .tgn-v63-price strong { font-size: 0.86rem; }
+      .tgn-v63-frow { padding: 0.58rem 0.4rem; }
+      .tgn-v63-fthumb { width: 54px; height: 34px; }
 
-      .tgn-v63-bottom-duo { gap: 0.66rem; }
-      .tgn-v63-feature-card { padding: 0.66rem 0.88rem; gap: 0.42rem; }
-      .tgn-v63-feat-h3 { font-size: 1.02rem; margin-bottom: 0.14rem; }
-      .tgn-v63-feat-p { font-size: 0.65rem; line-height: 1.28; }
-      .tgn-v63-step-box { padding: 0.34rem 0.46rem; }
-      .tgn-v63-step-box strong { font-size: 0.63rem; }
-      .tgn-v63-step-box span { font-size: 0.55rem; }
+      .tgn-v63-bottom-duo { gap: 0.9rem; }
+      .tgn-v63-feature-card { padding: 1.02rem 1.15rem; gap: 0.68rem; }
+      .tgn-v63-feat-h3 { font-size: 1.24rem; }
+      .tgn-v63-feat-p { font-size: 0.74rem; }
+      .tgn-v63-step-box { padding: 0.5rem 0.58rem; }
+      .tgn-v63-step-box strong { font-size: 0.7rem; }
+      .tgn-v63-step-box span { font-size: 0.61rem; }
 
-      .tgn-v63-guarantees { gap: 0.55rem; }
-      .tgn-v63-guar-item { padding: 0.46rem 0.62rem; gap: 0.48rem; }
-      .tgn-v63-guar-ico { width: 26px; height: 26px; }
-      .tgn-v63-guar-txt strong { font-size: 0.66rem; }
-      .tgn-v63-guar-txt span { font-size: 0.55rem; }
+      .tgn-v63-guarantees { gap: 0.68rem; }
+      .tgn-v63-guar-item { padding: 0.66rem 0.78rem; gap: 0.58rem; }
+      .tgn-v63-guar-ico { width: 32px; height: 32px; }
+      .tgn-v63-guar-txt strong { font-size: 0.73rem; }
+      .tgn-v63-guar-txt span { font-size: 0.61rem; }
     }
 
     @media (max-width: 860px) {
+      .tgn-v63-wrap { min-height: auto; justify-content: flex-start; }
       .tgn-v63-bento {
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -852,87 +860,87 @@
       .tgn-v63-mob-hidden { display: none !important; }
       .tgn-v63-rank-row.me { display: none; }
       .tgn-v63-card { flex: 0 0 46%; min-width: 152px; }
-      .tgn-v63-bottom-duo { grid-template-columns: 1fr; }
+      .tgn-v63-bottom-duo { grid-template-columns: 1fr; flex: none; }
       .tgn-v63-guarantees { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 768px) {
       #appContainer:has(.tgn-v63-wrap) { padding: 0.45rem 0.65rem 2rem !important; }
-      .tgn-v63-wrap { gap: 0.72rem; padding: 0 0 4.2rem !important; }
-      .tgn-v63-bento { gap: 0.72rem; }
+      .tgn-v63-wrap { gap: 0.78rem; padding: 0 0 4.4rem !important; }
+      .tgn-v63-bento { gap: 0.78rem; }
 
       .tgn-v63-hero {
-        min-height: 170px; padding: 1.08rem 1.05rem 1.12rem;
+        min-height: 176px; padding: 1.12rem 1.08rem 1.18rem;
         border-radius: 16px; border: 1px solid rgba(214, 178, 103, 0.28);
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       }
-      .tgn-v63-eyebrow { font-size: 0.56rem; letter-spacing: 2px; margin-bottom: 0.28rem; }
+      .tgn-v63-eyebrow { font-size: 0.58rem; letter-spacing: 2px; margin-bottom: 0.28rem; }
       .tgn-v63-eyebrow::before { width: 14px; }
-      .tgn-v63-hero-h1 { font-size: 1.58rem; margin-bottom: 0.85rem; }
-      .tgn-v63-hero-actions { gap: 0.58rem; margin-bottom: 0.7rem; }
-      .tgn-v63-cta-gold { padding: 0.5rem 1.05rem; font-size: 0.73rem; gap: 6px; }
-      .tgn-v63-members { padding: 0.18rem 0.6rem 0.18rem 0.22rem; }
+      .tgn-v63-hero-h1 { font-size: 1.62rem; margin-bottom: 0.85rem; }
+      .tgn-v63-hero-actions { gap: 0.58rem; margin-bottom: 0.72rem; }
+      .tgn-v63-cta-gold { padding: 0.52rem 1.08rem; font-size: 0.74rem; gap: 6px; }
+      .tgn-v63-members { padding: 0.2rem 0.62rem 0.2rem 0.24rem; }
       .tgn-v63-avatars img { width: 22px; height: 22px; margin-left: -6px; }
-      .tgn-v63-members span { font-size: 0.63rem; }
-      .tgn-v63-trust-row { gap: 0.55rem; padding-top: 0.5rem; }
-      .tgn-v63-trust-item { font-size: 0.59rem; }
+      .tgn-v63-members span { font-size: 0.64rem; }
+      .tgn-v63-trust-row { gap: 0.55rem; padding-top: 0.52rem; }
+      .tgn-v63-trust-item { font-size: 0.61rem; }
       .tgn-v63-script-quote { display: none; }
 
       .tgn-v63-dock { grid-template-columns: repeat(5, 1fr); gap: 0.38rem; margin-top: 0; }
       .tgn-v63-dock-card {
         flex-direction: column; justify-content: center; align-items: center;
-        text-align: center; padding: 0.52rem 0.2rem; border-radius: 12px; gap: 0.26rem;
+        text-align: center; padding: 0.54rem 0.2rem; border-radius: 12px; gap: 0.26rem;
       }
       .tgn-v63-dock-left { flex-direction: column; gap: 0.26rem; align-items: center; width: 100%; }
       .tgn-v63-dock-ico { width: 32px; height: 32px; border-radius: 9px; }
       .tgn-v63-dock-ico svg { width: 16px; height: 16px; }
       .tgn-v63-dock-txt { width: 100%; }
-      .tgn-v63-dock-txt strong { font-size: 0.62rem; }
+      .tgn-v63-dock-txt strong { font-size: 0.63rem; }
       .tgn-v63-dock-txt span, .tgn-v63-dock-chev { display: none; }
 
-      .tgn-v63-panel, .tgn-v63-cal-card, .tgn-v63-feature-card { padding: 0.86rem; border-radius: 15px; }
-      .tgn-v63-panel-head { margin-bottom: 0.58rem; }
+      .tgn-v63-panel, .tgn-v63-cal-card, .tgn-v63-feature-card { padding: 0.9rem; border-radius: 15px; }
+      .tgn-v63-panel-head { margin-bottom: 0.6rem; }
       .tgn-v63-panel-title { font-size: 0.88rem !important; }
       .tgn-v63-panel-title small { display: none; }
-      .tgn-v63-pill-btn { padding: 0.25rem 0.68rem; font-size: 0.64rem; }
+      .tgn-v63-pill-btn { padding: 0.26rem 0.68rem; font-size: 0.65rem; }
 
       .tgn-v63-track { gap: 0.55rem; }
       .tgn-v63-card { flex: 0 0 46.5%; min-width: 148px; border-radius: 12px; }
-      .tgn-v63-img-stage { height: 90px; }
-      .tgn-v63-card-body { padding: 0.54rem 0.58rem 0.6rem; }
+      .tgn-v63-img-stage { height: 92px; }
+      .tgn-v63-card-body { padding: 0.56rem 0.6rem 0.62rem; }
       .tgn-v63-card-title { font-size: 0.72rem; }
-      .tgn-v63-card-sub { font-size: 0.59rem; margin-bottom: 0.32rem; }
-      .tgn-v63-price strong { font-size: 0.83rem; }
-      .tgn-v63-circle-act { width: 26px; height: 26px; }
+      .tgn-v63-card-sub { font-size: 0.59rem; margin-bottom: 0.34rem; }
+      .tgn-v63-price strong { font-size: 0.84rem; }
+      .tgn-v63-circle-act { width: 27px; height: 27px; }
       .tgn-v63-next-btn { display: none; }
 
-      .tgn-v63-ftabs { margin-bottom: 0.42rem; gap: 0.26rem; }
-      .tgn-v63-ftab { padding: 0.22rem 0.62rem; font-size: 0.63rem; }
+      .tgn-v63-ftabs { margin-bottom: 0.45rem; gap: 0.26rem; }
+      .tgn-v63-ftab { padding: 0.24rem 0.62rem; font-size: 0.64rem; }
       .tgn-v63-fthumb { display: none; }
-      .tgn-v63-frow { padding: 0.5rem 0.15rem; gap: 0.45rem; }
-      .tgn-v63-ftitle { font-size: 0.75rem; }
+      .tgn-v63-frow { padding: 0.52rem 0.15rem; gap: 0.45rem; }
+      .tgn-v63-ftitle { font-size: 0.76rem; }
       .tgn-v63-fmeta { font-size: 0.6rem; }
       .tgn-v63-fstat.views { display: none; }
       .tgn-v63-fbadge { min-width: auto; font-size: 0.58rem; padding: 2px 7px; }
 
-      .tgn-v63-date-box { width: 54px; min-width: 54px; padding: 0.36rem 0.2rem; }
-      .tgn-v63-date-num { font-size: 1.28rem; }
-      .tgn-v63-cal-title { font-size: 0.85rem; }
-      .tgn-v63-cal-loc { font-size: 0.66rem; margin-bottom: 0.5rem; }
-      .tgn-v63-cal-btn { padding: 0.38rem 0.86rem; font-size: 0.67rem; }
+      .tgn-v63-date-box { width: 56px; min-width: 56px; padding: 0.38rem 0.2rem; }
+      .tgn-v63-date-num { font-size: 1.32rem; }
+      .tgn-v63-cal-title { font-size: 0.86rem; }
+      .tgn-v63-cal-loc { font-size: 0.67rem; margin-bottom: 0.55rem; }
+      .tgn-v63-cal-btn { padding: 0.4rem 0.88rem; font-size: 0.68rem; }
       .tgn-v63-cal-next { display: none; }
 
-      .tgn-v63-feat-h3 { font-size: 1.08rem; }
-      .tgn-v63-feat-p { font-size: 0.69rem; }
-      .tgn-v63-steps { grid-template-columns: 1fr; gap: 0.38rem; }
-      .tgn-v63-guarantees { grid-template-columns: 1fr 1fr; gap: 0.48rem; }
-      .tgn-v63-guar-item { padding: 0.6rem; gap: 0.48rem; }
-      .tgn-v63-guar-ico { width: 28px; height: 28px; }
-      .tgn-v63-guar-txt strong { font-size: 0.67rem; }
-      .tgn-v63-guar-txt span { font-size: 0.56rem; }
+      .tgn-v63-feat-h3 { font-size: 1.15rem; }
+      .tgn-v63-feat-p { font-size: 0.72rem; }
+      .tgn-v63-steps { grid-template-columns: 1fr; gap: 0.42rem; }
+      .tgn-v63-guarantees { grid-template-columns: 1fr 1fr; gap: 0.52rem; }
+      .tgn-v63-guar-item { padding: 0.66rem; gap: 0.5rem; }
+      .tgn-v63-guar-ico { width: 30px; height: 30px; }
+      .tgn-v63-guar-txt strong { font-size: 0.69rem; }
+      .tgn-v63-guar-txt span { font-size: 0.58rem; }
 
       .tgn-prom-grid { grid-template-columns: 1fr; }
-      #tgnFloatingAiBtn { bottom: 10px !important; left: 10px !important; padding: 0.42rem 0.8rem !important; font-size: 0.68rem !important; }
+      #tgnFloatingAiBtn { bottom: 10px !important; left: 10px !important; padding: 0.44rem 0.84rem !important; font-size: 0.7rem !important; }
       #tgnFloatingAiPopup { left: 10px !important; right: 10px !important; bottom: 54px !important; width: auto !important; }
     }
   `;
@@ -1337,7 +1345,7 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v63.0
+// 3. RENDERER STRONY GŁÓWNEJ v63.1
 // =========================================================================
 window.HomeComponent = {
   forumTab: 'NEW',
@@ -1680,7 +1688,7 @@ window.HomeComponent = {
             <div class="tgn-v63-cal-overlay"></div>
 
             <div>
-              <div class="tgn-v63-panel-head" style="margin-bottom:0.55rem;">
+              <div class="tgn-v63-panel-head" style="margin-bottom:0.65rem;">
                 <h2 class="tgn-v63-panel-title">
                   <span class="ico gold">${_v63Icons.calendar}</span>
                   Kalendarz 2027
@@ -1711,9 +1719,9 @@ window.HomeComponent = {
 
             <div class="tgn-v63-cal-next" onclick="window.app.switchTab('wydarzenia')">
               <div style="min-width:0;">
-                <span style="display:block; font-size:0.56rem; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:var(--tgn-gold-light);">Następny turniej</span>
-                <strong style="display:block; font-size:0.74rem; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v63Esc(cleanSecondTitle)}</strong>
-                <span style="font-size:0.62rem; color:#c4dfd4;">${_v63Esc(secondEvent.date)} • Wolne miejsca: ${secondEvent.spotsLeft || 12}</span>
+                <span style="display:block; font-size:0.57rem; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:var(--tgn-gold-light);">Następny turniej</span>
+                <strong style="display:block; font-size:0.75rem; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v63Esc(cleanSecondTitle)}</strong>
+                <span style="font-size:0.63rem; color:#c4dfd4;">${_v63Esc(secondEvent.date)} • Wolne miejsca: ${secondEvent.spotsLeft || 12}</span>
               </div>
               <span style="color:var(--tgn-gold-light); flex-shrink:0; display:inline-flex;">${_v63Icons.chevron}</span>
             </div>
@@ -1751,7 +1759,7 @@ window.HomeComponent = {
           <!-- TOP UŻYTKOWNICY -->
           <section class="tgn-v63-panel rank-rich tgn-area-ranking">
             <div>
-              <div class="tgn-v63-panel-head" style="margin-bottom:0.45rem;">
+              <div class="tgn-v63-panel-head" style="margin-bottom:0.55rem;">
                 <h2 class="tgn-v63-panel-title">
                   <span class="ico gold">${_v63Icons.trophy}</span>
                   Top Użytkownicy
@@ -1768,7 +1776,7 @@ window.HomeComponent = {
           <!-- FORUM GOLFOWE -->
           <section class="tgn-v63-panel tgn-area-forum">
             <div>
-              <div class="tgn-v63-panel-head" style="margin-bottom:0.45rem;">
+              <div class="tgn-v63-panel-head" style="margin-bottom:0.55rem;">
                 <h2 class="tgn-v63-panel-title">
                   <span class="ico">${_v63Icons.forum}</span>
                   Forum Golfowe
@@ -1791,7 +1799,7 @@ window.HomeComponent = {
 
         </div>
 
-        <!-- 4. ZWARTE DOLNE BLOKI: TRADE-IN CPO + POLE MIESIĄCA -->
+        <!-- 4. ZBALANSOWANE DOLNE BLOKI: TRADE-IN CPO + POLE MIESIĄCA -->
         <section class="tgn-v63-bottom-duo">
 
           <!-- Program Trade-In & Skup CPO -->
@@ -1799,7 +1807,7 @@ window.HomeComponent = {
             <div>
               <span class="tgn-v63-feat-kicker">${_v63Icons.bolt} TGN CERTIFIED PRE-OWNED</span>
               <h3 class="tgn-v63-feat-h3">Wymień stare kije na nowy sezon</h3>
-              <p class="tgn-v63-feat-p">Wycena online w minutę, odbiór kurierem DPD i przelew 24h lub rabat na nowy sprzęt.</p>
+              <p class="tgn-v63-feat-p">Wycena online w minutę, odbiór kurierem DPD i przelew 24h lub wyższy rabat na nowy sprzęt.</p>
             </div>
 
             <div class="tgn-v63-steps">
@@ -1817,11 +1825,11 @@ window.HomeComponent = {
               </div>
             </div>
 
-            <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
-              <button type="button" class="tgn-v63-cta-gold" style="padding:0.44rem 1.05rem; font-size:0.72rem;" onclick="window.app.switchTab('cpo')">
+            <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+              <button type="button" class="tgn-v63-cta-gold" style="padding:0.54rem 1.25rem; font-size:0.76rem;" onclick="window.app.switchTab('cpo')">
                 Wyceń swój kij (CPO) ${_v63Icons.arrow}
               </button>
-              <button type="button" class="tgn-v63-pill-btn" style="padding:0.3rem 0.8rem; font-size:0.69rem;" onclick="window.app.switchTab('profile')">
+              <button type="button" class="tgn-v63-pill-btn" style="padding:0.36rem 0.88rem; font-size:0.72rem;" onclick="window.app.switchTab('profile')">
                 Moja Torba 3D
               </button>
             </div>
@@ -1835,7 +1843,7 @@ window.HomeComponent = {
             <div>
               <span class="tgn-v63-feat-kicker">${_v63Icons.flag} POLE MIESIĄCA • ATLAS TGN</span>
               <h3 class="tgn-v63-feat-h3">Modry Las Golf Resort</h3>
-              <p class="tgn-v63-feat-p">Mistrzowskie pole Gary'ego Playera — sprawdź raport greenów i zarezerwuj Tee Time.</p>
+              <p class="tgn-v63-feat-p">Mistrzowskie pole Gary'ego Playera — sprawdź raport greenów, opinie graczy i zarezerwuj Tee Time.</p>
             </div>
 
             <div class="tgn-v63-course-pills">
@@ -1845,7 +1853,7 @@ window.HomeComponent = {
             </div>
 
             <div>
-              <button type="button" class="tgn-v63-cta-gold" style="padding:0.44rem 1.05rem; font-size:0.72rem;" onclick="window.app.switchTab('pola')">
+              <button type="button" class="tgn-v63-cta-gold" style="padding:0.54rem 1.25rem; font-size:0.76rem;" onclick="window.app.switchTab('pola')">
                 Otwórz Atlas Pól ${_v63Icons.arrow}
               </button>
             </div>
@@ -1853,7 +1861,7 @@ window.HomeComponent = {
 
         </section>
 
-        <!-- 5. SMUKŁY PASEK GWARANCJI TGN PRO SHOP -->
+        <!-- 5. PASEK GWARANCJI TGN PRO SHOP -->
         <section class="tgn-v63-guarantees">
           <div class="tgn-v63-guar-item">
             <span class="tgn-v63-guar-ico">${_v63Icons.shield}</span>
