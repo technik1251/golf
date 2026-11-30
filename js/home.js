@@ -1,8 +1,8 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v63.1 — ADAPTIVE ROYAL BOTTLE GREEN & GOLD
-   - Elastyczne skalowanie do ekranu (clamp + min-height 100dvh, bez pustki na dole)
-   - Zbalansowany, większy rozmiar dolnych bloków i kart (złoty środek v62/v63)
-   - Naprawiony napis „Golf łączy ludzi” (bez ucinania) oraz układ cen w Sklepie
+   MODUŁ STRONY GŁÓWNEJ TGN v63.2 — SHOWCASE-FIRST ROYAL BOTTLE GREEN & GOLD
+   - Powiększone karty i okna zdjęć w Wyróżnionych C2C oraz Sklepie Golfowym
+   - Zwarte, kompaktowe dolne bloki (Trade-In CPO + Modry Las) bez pustych przestrzeni
+   - Dynamiczne CTA w Hero (Dołącz do nas / Przeglądaj giełdę) + czyste ceny bez kolizji
    ========================================================================= */
 
 (function loadPremiumFontsAndStylesV63() {
@@ -116,20 +116,17 @@
       overflow: visible !important;
     }
 
-    /* Elastyczne wypełnienie wysokości ekranu bez pustej dziury u dołu */
     .tgn-v63-wrap {
       max-width: 1420px;
       width: 100%;
-      min-height: calc(100dvh - 64px);
       margin: 0 auto;
-      padding: 0 0 1.4rem !important;
+      padding: 0 0 2.8rem !important;
       grid-column: 1 / -1;
       min-width: 0;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: clamp(0.85rem, 1.4vh, 1.25rem);
+      gap: clamp(0.85rem, 1.3vh, 1.2rem);
       position: relative;
       z-index: 2;
     }
@@ -154,12 +151,12 @@
     .tgn-v63-bg-waves { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.42; }
 
     /* =====================================================================
-       1. KINOWY HERO FLAGOWY — SKALOWANY PROPORCJONALNIE DO EKRANU
+       1. KINOWY HERO FLAGOWY
        ===================================================================== */
     .tgn-v63-hero {
       position: relative;
       overflow: hidden;
-      min-height: clamp(295px, 24vh, 390px);
+      min-height: clamp(290px, 23vh, 375px);
       display: flex;
       align-items: center;
       background: #051f15;
@@ -171,7 +168,7 @@
         margin-right: calc(50% - 50vw);
         border-radius: 0;
         border: none;
-        padding: clamp(1.7rem, 2.5vh, 2.5rem) clamp(1rem, 2vw, 1.5rem) clamp(3.9rem, 4.8vh, 4.9rem);
+        padding: clamp(1.6rem, 2.3vh, 2.35rem) clamp(1rem, 2vw, 1.5rem) clamp(3.75rem, 4.5vh, 4.7rem);
       }
     }
 
@@ -204,7 +201,7 @@
     .tgn-v63-eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 0.7rem; font-weight: 700; letter-spacing: 3.1px;
-      text-transform: uppercase; color: var(--tgn-gold-light); margin-bottom: 0.5rem;
+      text-transform: uppercase; color: var(--tgn-gold-light); margin-bottom: 0.45rem;
     }
     .tgn-v63-eyebrow::before {
       content: ""; width: 22px; height: 1px;
@@ -212,13 +209,13 @@
     }
     .tgn-v63-hero-h1 {
       font-family: var(--tgn-font-display) !important;
-      font-size: clamp(2.25rem, 3.8vw, 3.65rem);
+      font-size: clamp(2.25rem, 3.8vw, 3.6rem);
       font-weight: 700; line-height: 1.06; letter-spacing: -0.4px;
-      color: #ffffff; margin: 0 0 1.25rem 0; text-transform: none !important;
+      color: #ffffff; margin: 0 0 1.2rem 0; text-transform: none !important;
       text-shadow: 0 0 32px rgba(245, 226, 184, 0.24), 0 6px 26px rgba(0, 0, 0, 0.72);
     }
     .tgn-v63-hero-actions {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.15rem;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.1rem;
     }
 
     .tgn-v63-cta-gold {
@@ -257,13 +254,12 @@
 
     .tgn-v63-trust-row {
       display: flex; align-items: center; flex-wrap: wrap; gap: 1.15rem;
-      padding-top: 0.72rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 0.68rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
     .tgn-v63-trust-item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.73rem; color: #d6e8e0; font-weight: 500; }
     .tgn-v63-trust-item strong { color: var(--tgn-gold-light); font-weight: 700; }
     .tgn-v63-trust-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--tgn-gold-mid); opacity: 0.75; }
 
-    /* Bez ucinania po prawej krawędzi */
     .tgn-v63-script-quote {
       font-family: var(--tgn-font-display) !important; font-style: italic; font-weight: 500;
       font-size: clamp(1.25rem, 1.9vw, 1.75rem); letter-spacing: 0.35px;
@@ -279,7 +275,7 @@
       display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(0.6rem, 1vw, 0.9rem);
       position: relative; z-index: 5;
     }
-    @media (min-width: 769px) { .tgn-v63-dock { margin-top: clamp(-3.4rem, -3.8vh, -2.6rem); } }
+    @media (min-width: 769px) { .tgn-v63-dock { margin-top: clamp(-3.25rem, -3.5vh, -2.55rem); } }
 
     .tgn-v63-dock-card {
       position: relative;
@@ -288,7 +284,7 @@
         linear-gradient(158deg, rgba(11, 56, 40, 0.86), rgba(5, 29, 20, 0.95));
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(214, 178, 103, 0.24); border-top-color: rgba(255, 255, 255, 0.34);
-      border-radius: 15px; padding: clamp(0.72rem, 1.1vh, 0.95rem) clamp(0.75rem, 1vw, 1.05rem);
+      border-radius: 15px; padding: clamp(0.7rem, 1vh, 0.92rem) clamp(0.75rem, 1vw, 1.05rem);
       display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
       cursor: pointer; min-width: 0;
       box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(22, 128, 88, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -303,7 +299,7 @@
     }
     .tgn-v63-dock-left { display: flex; align-items: center; gap: 0.72rem; min-width: 0; }
     .tgn-v63-dock-ico {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 37px; height: 37px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(214, 178, 103, 0.38);
       color: var(--tgn-gold-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       box-shadow: 0 0 14px rgba(214, 178, 103, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
@@ -316,11 +312,11 @@
     .tgn-v63-dock-card:hover .tgn-v63-dock-chev { color: #ffffff; transform: translateX(3px); }
 
     /* =====================================================================
-       3. SIATKA BENTO
+       3. SIATKA BENTO — POWIĘKSZONA GIEŁDA C2C I SKLEP GOLFOWY
        ===================================================================== */
     .tgn-v63-bento {
       display: grid;
-      grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 2.08fr) minmax(0, 1fr);
       grid-template-areas:
         "c2c calendar"
         "shop ranking"
@@ -346,7 +342,7 @@
         linear-gradient(166deg, rgba(10, 50, 36, 0.86) 0%, rgba(5, 26, 19, 0.94) 100%);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(156, 224, 196, 0.22); border-top-color: rgba(255, 255, 255, 0.28);
-      border-radius: 18px; padding: clamp(0.95rem, 1.4vh, 1.25rem) clamp(1rem, 1.4vw, 1.3rem);
+      border-radius: 18px; padding: 1.18rem 1.3rem;
       box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.68), 0 0 24px rgba(22, 128, 88, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       min-width: 0; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box;
@@ -373,22 +369,22 @@
 
     .tgn-v63-panel-head {
       display: flex; justify-content: space-between; align-items: center;
-      gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.8rem;
+      gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem;
     }
-    .tgn-v63-head-right { display: inline-flex; align-items: center; gap: 0.48rem; }
+    .tgn-v63-head-right { display: inline-flex; align-items: center; gap: 0.5rem; }
     .tgn-v63-panel-title {
       display: inline-flex; align-items: center; gap: 0.52rem;
-      font-size: 1rem !important; font-weight: 700 !important; text-transform: none !important;
+      font-size: 1.05rem !important; font-weight: 700 !important; text-transform: none !important;
       letter-spacing: -0.2px !important; color: #ffffff !important; margin: 0 !important;
     }
     .tgn-v63-panel-title .ico { color: var(--tgn-mint-soft); display: inline-flex; }
     .tgn-v63-panel-title .ico.gold { color: var(--tgn-gold-light); filter: drop-shadow(0 0 8px rgba(214, 178, 103, 0.45)); }
-    .tgn-v63-panel-title small { font-size: 0.8rem; font-weight: 400; color: #b7d6ca; }
+    .tgn-v63-panel-title small { font-size: 0.82rem; font-weight: 400; color: #b7d6ca; }
 
     .tgn-v63-pill-btn {
       background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #ffffff; border-radius: 999px; padding: 0.34rem 0.86rem;
-      font-size: 0.72rem; font-weight: 600; cursor: pointer;
+      color: #ffffff; border-radius: 999px; padding: 0.35rem 0.9rem;
+      font-size: 0.73rem; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
       transition: background 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
     }
@@ -415,41 +411,42 @@
     }
 
     /* =====================================================================
-       4. KARTY PRODUKTÓW & GIEŁDY C2C (CZYSTY UKŁAD CENY BEZ KOLIZJI)
+       4. WIĘKSZE, WYRAZISTE KARTY GIEŁDY C2C I SKLEPU GOLFOWEGO
        ===================================================================== */
-    .tgn-v63-track-wrap { position: relative; display: flex; align-items: center; flex: 1; }
+    .tgn-v63-track-wrap { position: relative; display: flex; align-items: stretch; flex: 1; }
     .tgn-v63-track {
-      display: flex; gap: 0.78rem; overflow-x: auto; scroll-snap-type: x mandatory;
+      display: flex; gap: 0.85rem; overflow-x: auto; scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; padding: 3px 2px 5px;
     }
     .tgn-v63-track::-webkit-scrollbar { display: none; }
 
     .tgn-v63-card {
-      flex: 0 0 calc((100% - 2.34rem) / 4);
-      min-width: 148px;
+      flex: 0 0 calc((100% - 2.55rem) / 4);
+      min-width: 152px;
       scroll-snap-align: start;
-      background: linear-gradient(180deg, #0c412e 0%, #052016 100%);
-      border: 1px solid rgba(214, 178, 103, 0.22);
-      border-radius: 14px;
+      background: linear-gradient(180deg, #0d4531 0%, #052016 100%);
+      border: 1px solid rgba(214, 178, 103, 0.24);
+      border-radius: 15px;
       overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between;
       cursor: pointer; position: relative; box-sizing: border-box;
-      box-shadow: 0 11px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .tgn-v63-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(245, 226, 184, 0.68);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.58), 0 0 22px rgba(214, 178, 103, 0.22);
+      transform: translateY(-4px);
+      border-color: rgba(245, 226, 184, 0.72);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.6), 0 0 24px rgba(214, 178, 103, 0.24);
     }
 
+    /* Wyraźnie większa strefa zdjęcia kijów */
     .tgn-v63-img-stage {
-      width: 100%; height: clamp(98px, 11vh, 118px);
-      background: radial-gradient(ellipse 75% 70% at 50% 42%, #c9d5cd 0%, #92a89c 62%, #5c7568 100%);
+      width: 100%; height: clamp(134px, 14vh, 156px);
+      background: radial-gradient(ellipse 75% 70% at 50% 42%, #cedad2 0%, #96aca0 62%, #5e786b 100%);
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
-      border-bottom: 1px solid rgba(214, 178, 103, 0.2);
-      box-shadow: inset 0 0 26px rgba(3, 21, 14, 0.55);
+      border-bottom: 1px solid rgba(214, 178, 103, 0.22);
+      box-shadow: inset 0 0 26px rgba(3, 21, 14, 0.52);
     }
     .tgn-v63-img-stage::after {
       content: ""; position: absolute; inset: 0;
@@ -457,16 +454,16 @@
       pointer-events: none;
     }
     .tgn-v63-img-stage img {
-      width: 100%; height: 100%; object-fit: contain; padding: 10px;
+      width: 100%; height: 100%; object-fit: contain; padding: 11px;
       mix-blend-mode: multiply; filter: contrast(1.06); transition: transform 0.3s ease;
     }
-    .tgn-v63-card:hover .tgn-v63-img-stage img { transform: scale(1.06); }
+    .tgn-v63-card:hover .tgn-v63-img-stage img { transform: scale(1.07); }
 
     .tgn-v63-badge {
-      position: absolute; top: 7px; left: 7px; z-index: 2;
+      position: absolute; top: 8px; left: 8px; z-index: 2;
       background: rgba(5, 29, 20, 0.88); color: var(--tgn-mint-soft);
       border: 1px solid rgba(156, 224, 196, 0.38);
-      font-size: 0.57rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      font-size: 0.6rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
       backdrop-filter: blur(6px);
     }
     .tgn-v63-badge.gold {
@@ -474,31 +471,30 @@
       color: #062117; border: none; font-weight: 800;
     }
     .tgn-v63-unpin {
-      position: absolute; top: 7px; right: 7px; z-index: 2;
+      position: absolute; top: 8px; right: 8px; z-index: 2;
       background: rgba(185, 28, 28, 0.92); color: #fff; border: none;
-      border-radius: 6px; padding: 2px 6px; font-size: 0.55rem; font-weight: 800; cursor: pointer;
+      border-radius: 6px; padding: 2px 6px; font-size: 0.56rem; font-weight: 800; cursor: pointer;
     }
 
-    .tgn-v63-card-body { padding: 0.65rem 0.72rem 0.68rem; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+    .tgn-v63-card-body { padding: 0.78rem 0.82rem 0.84rem; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
     .tgn-v63-card-title {
-      font-size: 0.77rem; font-weight: 600; color: #f8faf9; line-height: 1.3;
-      margin-bottom: 0.2rem; display: -webkit-box; -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical; overflow: hidden; min-height: 2em;
+      font-size: 0.83rem; font-weight: 600; color: #f8faf9; line-height: 1.32;
+      margin-bottom: 0.24rem; display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden; min-height: 2.1em;
     }
-    .tgn-v63-card-sub { font-size: 0.63rem; color: #b7d6ca; margin-bottom: 0.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-card-sub { font-size: 0.67rem; color: #b7d6ca; margin-bottom: 0.58rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v63-card-foot {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.35rem;
-      padding-top: 0.45rem; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.38rem;
+      padding-top: 0.56rem; border-top: 1px solid rgba(255, 255, 255, 0.11); margin-top: auto;
     }
-    /* Piętrowy układ ceny — stara cena nigdy nie nachodzi na przycisk koszyka */
     .tgn-v63-price {
       display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.12; min-width: 0;
     }
-    .tgn-v63-price strong { font-size: 0.92rem; font-weight: 800; color: var(--tgn-gold-light); letter-spacing: -0.2px; white-space: nowrap; }
-    .tgn-v63-price span { font-size: 0.62rem; color: #8fb8a8; text-decoration: line-through; white-space: nowrap; }
+    .tgn-v63-price strong { font-size: 1rem; font-weight: 800; color: var(--tgn-gold-light); letter-spacing: -0.2px; white-space: nowrap; }
+    .tgn-v63-price span { font-size: 0.65rem; color: #8fb8a8; text-decoration: line-through; white-space: nowrap; }
 
     .tgn-v63-circle-act {
-      width: 30px; height: 30px; border-radius: 50%;
+      width: 33px; height: 33px; border-radius: 50%;
       background: rgba(214, 178, 103, 0.14); border: 1px solid rgba(245, 226, 184, 0.55);
       color: var(--tgn-gold-light); display: flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32); transition: 0.18s;
@@ -509,23 +505,24 @@
     }
 
     .tgn-v63-next-btn {
-      position: absolute; right: -6px; width: 34px; height: 34px; border-radius: 50%;
+      position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px; border-radius: 50%;
       background: rgba(6, 33, 23, 0.94); border: 1px solid rgba(245, 226, 184, 0.62);
       color: var(--tgn-gold-light); display: flex; align-items: center; justify-content: center;
       cursor: pointer; box-shadow: 0 0 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(214, 178, 103, 0.25);
       z-index: 3; transition: 0.18s;
     }
-    .tgn-v63-next-btn:hover { background: linear-gradient(135deg, #f5e2b8, #d6b267); color: #062117; transform: scale(1.06); }
+    .tgn-v63-next-btn:hover { background: linear-gradient(135deg, #f5e2b8, #d6b267); color: #062117; transform: translateY(-50%) scale(1.06); }
 
     /* =====================================================================
-       5. KALENDARZ 2027
+       5. KALENDARZ 2027 (WYRÓWNANY Z POWIĘKSZONĄ GIEŁDĄ)
        ===================================================================== */
     .tgn-v63-cal-card {
       position: relative;
       border: 1px solid rgba(214, 178, 103, 0.24); border-top-color: rgba(255, 255, 255, 0.3);
-      border-radius: 18px; padding: clamp(0.95rem, 1.4vh, 1.25rem) clamp(1rem, 1.4vw, 1.3rem);
+      border-radius: 18px; padding: 1.18rem 1.3rem;
       box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.68), 0 0 24px rgba(22, 128, 88, 0.18);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 0.78rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
       overflow: hidden; box-sizing: border-box; background: #072c1f;
     }
     .tgn-v63-cal-bg {
@@ -541,26 +538,26 @@
     }
     .tgn-v63-cal-card > *:not(.tgn-v63-cal-bg):not(.tgn-v63-cal-overlay) { position: relative; z-index: 2; }
 
-    .tgn-v63-cal-body { display: flex; align-items: flex-start; gap: 0.9rem; }
+    .tgn-v63-cal-body { display: flex; align-items: flex-start; gap: 0.95rem; }
     .tgn-v63-date-box {
-      width: 66px; min-width: 66px; border-radius: 13px;
+      width: 70px; min-width: 70px; border-radius: 14px;
       background: linear-gradient(180deg, rgba(8, 44, 31, 0.94), rgba(4, 24, 17, 0.96));
       border: 1px solid rgba(245, 226, 184, 0.45);
-      padding: 0.48rem 0.25rem; text-align: center;
+      padding: 0.56rem 0.28rem; text-align: center;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42), 0 0 16px rgba(214, 178, 103, 0.14);
     }
-    .tgn-v63-date-dow { font-size: 0.57rem; font-weight: 700; letter-spacing: 0.8px; color: #b7d6ca; }
-    .tgn-v63-date-num { font-family: var(--tgn-font-display) !important; font-size: 1.58rem; font-weight: 700; color: #ffffff; line-height: 1.05; margin: 1px 0; }
-    .tgn-v63-date-mon { font-size: 0.63rem; font-weight: 800; color: var(--tgn-gold-light); }
+    .tgn-v63-date-dow { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.8px; color: #b7d6ca; }
+    .tgn-v63-date-num { font-family: var(--tgn-font-display) !important; font-size: 1.72rem; font-weight: 700; color: #ffffff; line-height: 1.05; margin: 2px 0; }
+    .tgn-v63-date-mon { font-size: 0.65rem; font-weight: 800; color: var(--tgn-gold-light); }
 
     .tgn-v63-cal-info { flex: 1; min-width: 0; }
-    .tgn-v63-cal-title { font-size: 0.95rem; font-weight: 700; color: #ffffff; line-height: 1.26; margin: 0 0 0.28rem 0; }
-    .tgn-v63-cal-loc { display: flex; align-items: flex-start; gap: 5px; font-size: 0.72rem; color: #dceee7; margin-bottom: 0.75rem; line-height: 1.32; }
+    .tgn-v63-cal-title { font-size: 1.02rem; font-weight: 700; color: #ffffff; line-height: 1.28; margin: 0 0 0.35rem 0; }
+    .tgn-v63-cal-loc { display: flex; align-items: flex-start; gap: 5px; font-size: 0.75rem; color: #dceee7; margin-bottom: 0.9rem; line-height: 1.35; }
     .tgn-v63-cal-loc svg { color: var(--tgn-gold-light); flex-shrink: 0; margin-top: 2px; }
     .tgn-v63-cal-btn {
       background: linear-gradient(135deg, #f5e2b8, #d6b267);
       color: #062117; border: none; border-radius: 999px;
-      padding: 0.48rem 1.08rem; font-size: 0.73rem; font-weight: 800; cursor: pointer;
+      padding: 0.54rem 1.18rem; font-size: 0.76rem; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
       box-shadow: 0 0 18px rgba(214, 178, 103, 0.35), 0 8px 18px rgba(0, 0, 0, 0.35);
       transition: 0.18s;
@@ -569,41 +566,41 @@
 
     .tgn-v63-cal-next {
       background: rgba(3, 21, 14, 0.62); backdrop-filter: blur(10px);
-      border: 1px solid rgba(214, 178, 103, 0.26); border-radius: 11px; padding: 0.55rem 0.75rem;
+      border: 1px solid rgba(214, 178, 103, 0.26); border-radius: 12px; padding: 0.68rem 0.85rem;
       display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
       cursor: pointer; transition: border-color 0.18s, background 0.18s;
     }
     .tgn-v63-cal-next:hover { border-color: var(--tgn-gold-light); background: rgba(12, 68, 48, 0.72); }
 
-    /* 6. TOP UŻYTKOWNICY */
-    .tgn-v63-rank-list { display: flex; flex-direction: column; margin-bottom: 0.72rem; }
+    /* 6. TOP UŻYTKOWNICY (WYRÓWNANY Z POWIĘKSZONYM SKLEPEM) */
+    .tgn-v63-rank-list { display: flex; flex-direction: column; margin-bottom: 0.85rem; }
     .tgn-v63-rank-row {
       display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-      padding: 0.54rem 0.34rem; border-top: 1px solid var(--tgn-hairline);
+      padding: 0.7rem 0.38rem; border-top: 1px solid var(--tgn-hairline);
     }
     .tgn-v63-rank-row:first-child { border-top: none; }
     .tgn-v63-rank-row.me {
-      margin-top: 0.24rem; padding: 0.5rem 0.66rem; border-top: none; border-radius: 10px;
+      margin-top: 0.34rem; padding: 0.64rem 0.72rem; border-top: none; border-radius: 11px;
       background: rgba(214, 178, 103, 0.12); border: 1px solid rgba(214, 178, 103, 0.38);
     }
-    .tgn-v63-rank-left { display: flex; align-items: center; gap: 0.58rem; min-width: 0; }
-    .tgn-v63-rank-num { font-size: 0.82rem; font-weight: 700; color: #dceee7; width: 18px; text-align: center; }
-    .tgn-v63-rank-name { font-size: 0.83rem; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v63-rank-pts { font-size: 0.77rem; font-weight: 700; color: var(--tgn-gold-light); white-space: nowrap; }
+    .tgn-v63-rank-left { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+    .tgn-v63-rank-num { font-size: 0.85rem; font-weight: 700; color: #dceee7; width: 20px; text-align: center; }
+    .tgn-v63-rank-name { font-size: 0.87rem; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-rank-pts { font-size: 0.8rem; font-weight: 700; color: var(--tgn-gold-light); white-space: nowrap; }
     .tgn-v63-rank-cta {
       width: 100%; background: rgba(214, 178, 103, 0.12); border: 1px solid rgba(245, 226, 184, 0.42);
-      color: var(--tgn-gold-light); border-radius: 999px; padding: 0.5rem; font-size: 0.75rem; font-weight: 700;
+      color: var(--tgn-gold-light); border-radius: 999px; padding: 0.56rem; font-size: 0.78rem; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
       transition: 0.18s; margin-top: auto;
     }
     .tgn-v63-rank-cta:hover { background: linear-gradient(135deg, #f5e2b8, #d6b267); color: #062117; border-color: #f5e2b8; }
 
     /* 7. FORUM GOLFOWE */
-    .tgn-v63-ftabs { display: flex; align-items: center; gap: 0.42rem; overflow-x: auto; scrollbar-width: none; margin-bottom: 0.6rem; }
+    .tgn-v63-ftabs { display: flex; align-items: center; gap: 0.42rem; overflow-x: auto; scrollbar-width: none; margin-bottom: 0.55rem; }
     .tgn-v63-ftabs::-webkit-scrollbar { display: none; }
     .tgn-v63-ftab {
       background: transparent; border: 1px solid transparent; color: #b7d6ca;
-      border-radius: 999px; padding: 0.32rem 0.88rem; font-size: 0.73rem; font-weight: 600;
+      border-radius: 999px; padding: 0.3rem 0.86rem; font-size: 0.73rem; font-weight: 600;
       cursor: pointer; white-space: nowrap; transition: 0.18s;
     }
     .tgn-v63-ftab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
@@ -615,13 +612,13 @@
     .tgn-v63-flist { display: flex; flex-direction: column; }
     .tgn-v63-frow {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 0.8rem; padding: 0.62rem 0.46rem; border-top: 1px solid var(--tgn-hairline);
+      gap: 0.8rem; padding: 0.58rem 0.46rem; border-top: 1px solid var(--tgn-hairline);
       cursor: pointer; border-radius: 10px; transition: background 0.16s; min-width: 0;
     }
     .tgn-v63-frow:first-child { border-top: none; }
     .tgn-v63-frow:hover { background: rgba(255, 255, 255, 0.07); }
     .tgn-v63-frow-left { display: flex; align-items: center; gap: 0.78rem; min-width: 0; flex: 1; }
-    .tgn-v63-fthumb { width: 58px; height: 37px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .tgn-v63-fthumb { width: 56px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.22); }
     .tgn-v63-fbody { min-width: 0; flex: 1; }
     .tgn-v63-ftitle { font-size: 0.85rem; font-weight: 600; color: #ffffff; line-height: 1.28; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v63-fmeta { font-size: 0.68rem; color: #b7d6ca; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -634,21 +631,21 @@
     .tgn-v63-fbadge.std { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
 
     /* =====================================================================
-       8. ZBALANSOWANE DOLNE BLOKI (TRADE-IN CPO + MODRY LAS) + PASEK GWARANCJI
+       8. ZWARTE, SMUKŁE DOLNE BLOKI (TRADE-IN CPO + MODRY LAS) — ZERO PUSTKI
        ===================================================================== */
     .tgn-v63-bottom-duo {
       display: grid;
-      grid-template-columns: 1.18fr 1fr;
+      grid-template-columns: 1.22fr 1fr;
       gap: clamp(0.85rem, 1.3vh, 1.15rem);
       position: relative;
       z-index: 3;
-      flex: 1 0 auto;
+      flex: 0 0 auto;
     }
 
     .tgn-v63-feature-card {
       position: relative;
-      border-radius: 18px;
-      padding: clamp(1rem, 1.6vh, 1.3rem) clamp(1.05rem, 1.5vw, 1.35rem);
+      border-radius: 16px;
+      padding: 0.85rem 1.1rem;
       overflow: hidden;
       border: 1px solid rgba(214, 178, 103, 0.28);
       border-top-color: rgba(245, 226, 184, 0.42);
@@ -656,47 +653,48 @@
         radial-gradient(ellipse 65% 70% at 95% 15%, rgba(214, 178, 103, 0.18), transparent 62%),
         radial-gradient(ellipse 60% 60% at 10% 95%, rgba(22, 128, 88, 0.34), transparent 65%),
         linear-gradient(160deg, rgba(11, 56, 40, 0.92) 0%, rgba(5, 25, 18, 0.97) 100%);
-      box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.7), 0 0 24px rgba(214, 178, 103, 0.1);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.7), 0 0 22px rgba(214, 178, 103, 0.1);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(0.68rem, 1.1vh, 0.95rem);
+      gap: 0.55rem;
       min-width: 0;
     }
 
     .tgn-v63-feat-kicker {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.64rem; font-weight: 800; letter-spacing: 1.8px;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.6rem; font-weight: 800; letter-spacing: 1.7px;
       text-transform: uppercase; color: var(--tgn-gold-light);
-      margin-bottom: 0.24rem;
+      margin-bottom: 0.16rem;
     }
     .tgn-v63-feat-h3 {
       font-family: var(--tgn-font-display) !important;
-      font-size: clamp(1.22rem, 1.8vw, 1.48rem); font-weight: 700; color: #ffffff; line-height: 1.16;
-      margin: 0 0 0.32rem 0;
+      font-size: 1.18rem; font-weight: 700; color: #ffffff; line-height: 1.14;
+      margin: 0 0 0.2rem 0;
     }
     .tgn-v63-feat-p {
-      font-size: 0.77rem; color: #cde2d9; line-height: 1.42; margin: 0;
+      font-size: 0.72rem; color: #cde2d9; line-height: 1.34; margin: 0;
     }
 
     .tgn-v63-steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.55rem;
+      gap: 0.45rem;
     }
     .tgn-v63-step-box {
       background: rgba(3, 21, 14, 0.56);
       border: 1px solid rgba(214, 178, 103, 0.24);
-      border-radius: 11px;
-      padding: 0.56rem 0.66rem;
+      border-radius: 9px;
+      padding: 0.42rem 0.55rem;
     }
     .tgn-v63-step-box strong {
-      display: block; font-size: 0.73rem; color: var(--tgn-gold-light);
+      display: block; font-size: 0.69rem; color: var(--tgn-gold-light);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .tgn-v63-step-box span {
-      display: block; font-size: 0.64rem; color: #d6e8e0; line-height: 1.28;
-      margin-top: 2px;
+      display: block; font-size: 0.6rem; color: #d6e8e0; line-height: 1.22;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 1px;
     }
 
     .tgn-v63-course-bg {
@@ -711,41 +709,42 @@
     .tgn-v63-feature-card > *:not(.tgn-v63-course-bg):not(.tgn-v63-course-overlay) {
       position: relative; z-index: 2;
     }
-    .tgn-v63-course-pills { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .tgn-v63-course-pills { display: flex; flex-wrap: wrap; gap: 0.38rem; }
     .tgn-v63-course-pill {
       background: rgba(4, 24, 17, 0.74); backdrop-filter: blur(8px);
       border: 1px solid rgba(245, 226, 184, 0.34);
-      color: var(--tgn-gold-light); font-size: 0.67rem; font-weight: 700;
-      padding: 0.26rem 0.68rem; border-radius: 999px;
+      color: var(--tgn-gold-light); font-size: 0.63rem; font-weight: 700;
+      padding: 0.22rem 0.6rem; border-radius: 999px;
     }
 
-    /* Czytelny pasek 4 gwarancji u dołu ekranu */
+    /* Pasek 4 gwarancji u dołu */
     .tgn-v63-guarantees {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: clamp(0.6rem, 1vw, 0.85rem);
       position: relative;
       z-index: 3;
+      flex: 0 0 auto;
     }
     .tgn-v63-guar-item {
       background: linear-gradient(160deg, rgba(10, 48, 34, 0.82), rgba(5, 25, 18, 0.94));
       border: 1px solid rgba(156, 224, 196, 0.22);
-      border-radius: 14px;
-      padding: clamp(0.68rem, 1.1vh, 0.88rem) clamp(0.75rem, 1vw, 0.95rem);
+      border-radius: 13px;
+      padding: 0.62rem 0.82rem;
       display: flex;
       align-items: center;
-      gap: 0.68rem;
+      gap: 0.62rem;
       min-width: 0;
     }
     .tgn-v63-guar-ico {
-      width: 34px; height: 34px; border-radius: 9px;
+      width: 32px; height: 32px; border-radius: 9px;
       background: rgba(214, 178, 103, 0.14); border: 1px solid rgba(214, 178, 103, 0.4);
       color: var(--tgn-gold-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .tgn-v63-guar-ico svg { width: 16px; height: 16px; }
+    .tgn-v63-guar-ico svg { width: 15px; height: 15px; }
     .tgn-v63-guar-txt { min-width: 0; }
-    .tgn-v63-guar-txt strong { display: block; font-size: 0.77rem; color: #ffffff; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tgn-v63-guar-txt span { display: block; font-size: 0.64rem; color: #b7d6ca; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-guar-txt strong { display: block; font-size: 0.74rem; color: #ffffff; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v63-guar-txt span { display: block; font-size: 0.62rem; color: #b7d6ca; line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* 9. MODAL WYRÓŻNIANIA C2C */
     #tgnPromoteC2cOverlay {
@@ -804,45 +803,46 @@
     .tgn-ai-pop-input input { flex: 1; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 0.44rem 0.6rem; color: #fff; font-size: 0.74rem; outline: none; min-width: 0; }
     .tgn-ai-pop-input button { border: none; border-radius: 8px; padding: 0 0.85rem; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
 
-    /* COMPACT DESKTOP (861px – 1180px — tryb komputerowy na telefonie: naturalna wielkość) */
+    /* COMPACT DESKTOP (861px – 1180px — tryb komputerowy na telefonie: duży Sklep/Giełda, zwarte dolne bloki) */
     @media (max-width: 1180px) and (min-width: 861px) {
       #appContainer:has(.tgn-v63-wrap) { padding: 0 0.85rem 1.4rem !important; }
-      .tgn-v63-wrap { gap: 0.92rem; padding: 0 0 1.4rem !important; }
-      .tgn-v63-hero { min-height: 315px; padding: 1.75rem 0.85rem 3.85rem; }
-      .tgn-v63-dock { margin-top: -2.85rem; gap: 0.62rem; }
-      .tgn-v63-dock-card { padding: 0.74rem 0.8rem; }
-      .tgn-v63-dock-ico { width: 34px; height: 34px; }
-      .tgn-v63-dock-ico svg { width: 17px; height: 17px; }
-      .tgn-v63-dock-txt strong { font-size: 0.8rem; }
-      .tgn-v63-dock-txt span { font-size: 0.63rem; }
+      .tgn-v63-wrap { gap: 0.86rem; padding: 0 0 2.6rem !important; }
+      .tgn-v63-hero { min-height: 305px; padding: 1.65rem 0.85rem 3.7rem; }
+      .tgn-v63-dock { margin-top: -2.75rem; gap: 0.6rem; }
+      .tgn-v63-dock-card { padding: 0.7rem 0.76rem; }
+      .tgn-v63-dock-ico { width: 33px; height: 33px; }
+      .tgn-v63-dock-ico svg { width: 16px; height: 16px; }
+      .tgn-v63-dock-txt strong { font-size: 0.79rem; }
+      .tgn-v63-dock-txt span { font-size: 0.62rem; }
 
-      .tgn-v63-bento { grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); gap: 0.9rem; }
-      .tgn-v63-panel, .tgn-v63-cal-card { padding: 0.98rem 1.08rem; }
-      .tgn-v63-card { min-width: 136px; }
-      .tgn-v63-img-stage { height: 102px; }
-      .tgn-v63-card-body { padding: 0.58rem 0.62rem 0.62rem; }
-      .tgn-v63-card-title { font-size: 0.74rem; }
-      .tgn-v63-price strong { font-size: 0.86rem; }
-      .tgn-v63-frow { padding: 0.58rem 0.4rem; }
+      .tgn-v63-bento { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0.86rem; }
+      .tgn-v63-panel, .tgn-v63-cal-card { padding: 1.08rem 1.15rem; }
+      .tgn-v63-card { min-width: 138px; }
+      .tgn-v63-img-stage { height: 136px; }
+      .tgn-v63-card-body { padding: 0.7rem 0.72rem 0.74rem; }
+      .tgn-v63-card-title { font-size: 0.79rem; }
+      .tgn-v63-price strong { font-size: 0.95rem; }
+      .tgn-v63-circle-act { width: 32px; height: 32px; }
+      .tgn-v63-frow { padding: 0.56rem 0.4rem; }
       .tgn-v63-fthumb { width: 54px; height: 34px; }
 
-      .tgn-v63-bottom-duo { gap: 0.9rem; }
-      .tgn-v63-feature-card { padding: 1.02rem 1.15rem; gap: 0.68rem; }
-      .tgn-v63-feat-h3 { font-size: 1.24rem; }
-      .tgn-v63-feat-p { font-size: 0.74rem; }
-      .tgn-v63-step-box { padding: 0.5rem 0.58rem; }
-      .tgn-v63-step-box strong { font-size: 0.7rem; }
-      .tgn-v63-step-box span { font-size: 0.61rem; }
+      /* Zwarte dolne bloki bez rozciągania */
+      .tgn-v63-bottom-duo { gap: 0.86rem; }
+      .tgn-v63-feature-card { padding: 0.78rem 1rem; gap: 0.48rem; }
+      .tgn-v63-feat-h3 { font-size: 1.12rem; margin-bottom: 0.16rem; }
+      .tgn-v63-feat-p { font-size: 0.69rem; line-height: 1.3; }
+      .tgn-v63-step-box { padding: 0.38rem 0.48rem; }
+      .tgn-v63-step-box strong { font-size: 0.66rem; }
+      .tgn-v63-step-box span { font-size: 0.58rem; }
 
-      .tgn-v63-guarantees { gap: 0.68rem; }
-      .tgn-v63-guar-item { padding: 0.66rem 0.78rem; gap: 0.58rem; }
-      .tgn-v63-guar-ico { width: 32px; height: 32px; }
-      .tgn-v63-guar-txt strong { font-size: 0.73rem; }
-      .tgn-v63-guar-txt span { font-size: 0.61rem; }
+      .tgn-v63-guarantees { gap: 0.62rem; }
+      .tgn-v63-guar-item { padding: 0.58rem 0.72rem; gap: 0.54rem; }
+      .tgn-v63-guar-ico { width: 30px; height: 30px; }
+      .tgn-v63-guar-txt strong { font-size: 0.71rem; }
+      .tgn-v63-guar-txt span { font-size: 0.59rem; }
     }
 
     @media (max-width: 860px) {
-      .tgn-v63-wrap { min-height: auto; justify-content: flex-start; }
       .tgn-v63-bento {
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -860,7 +860,7 @@
       .tgn-v63-mob-hidden { display: none !important; }
       .tgn-v63-rank-row.me { display: none; }
       .tgn-v63-card { flex: 0 0 46%; min-width: 152px; }
-      .tgn-v63-bottom-duo { grid-template-columns: 1fr; flex: none; }
+      .tgn-v63-bottom-duo { grid-template-columns: 1fr; }
       .tgn-v63-guarantees { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -900,18 +900,18 @@
 
       .tgn-v63-panel, .tgn-v63-cal-card, .tgn-v63-feature-card { padding: 0.9rem; border-radius: 15px; }
       .tgn-v63-panel-head { margin-bottom: 0.6rem; }
-      .tgn-v63-panel-title { font-size: 0.88rem !important; }
+      .tgn-v63-panel-title { font-size: 0.9rem !important; }
       .tgn-v63-panel-title small { display: none; }
       .tgn-v63-pill-btn { padding: 0.26rem 0.68rem; font-size: 0.65rem; }
 
-      .tgn-v63-track { gap: 0.55rem; }
-      .tgn-v63-card { flex: 0 0 46.5%; min-width: 148px; border-radius: 12px; }
-      .tgn-v63-img-stage { height: 92px; }
-      .tgn-v63-card-body { padding: 0.56rem 0.6rem 0.62rem; }
-      .tgn-v63-card-title { font-size: 0.72rem; }
-      .tgn-v63-card-sub { font-size: 0.59rem; margin-bottom: 0.34rem; }
-      .tgn-v63-price strong { font-size: 0.84rem; }
-      .tgn-v63-circle-act { width: 27px; height: 27px; }
+      .tgn-v63-track { gap: 0.58rem; }
+      .tgn-v63-card { flex: 0 0 47%; min-width: 150px; border-radius: 13px; }
+      .tgn-v63-img-stage { height: 112px; }
+      .tgn-v63-card-body { padding: 0.62rem 0.64rem 0.68rem; }
+      .tgn-v63-card-title { font-size: 0.75rem; }
+      .tgn-v63-card-sub { font-size: 0.6rem; margin-bottom: 0.36rem; }
+      .tgn-v63-price strong { font-size: 0.88rem; }
+      .tgn-v63-circle-act { width: 28px; height: 28px; }
       .tgn-v63-next-btn { display: none; }
 
       .tgn-v63-ftabs { margin-bottom: 0.45rem; gap: 0.26rem; }
@@ -930,14 +930,14 @@
       .tgn-v63-cal-btn { padding: 0.4rem 0.88rem; font-size: 0.68rem; }
       .tgn-v63-cal-next { display: none; }
 
-      .tgn-v63-feat-h3 { font-size: 1.15rem; }
-      .tgn-v63-feat-p { font-size: 0.72rem; }
-      .tgn-v63-steps { grid-template-columns: 1fr; gap: 0.42rem; }
-      .tgn-v63-guarantees { grid-template-columns: 1fr 1fr; gap: 0.52rem; }
-      .tgn-v63-guar-item { padding: 0.66rem; gap: 0.5rem; }
-      .tgn-v63-guar-ico { width: 30px; height: 30px; }
-      .tgn-v63-guar-txt strong { font-size: 0.69rem; }
-      .tgn-v63-guar-txt span { font-size: 0.58rem; }
+      .tgn-v63-feat-h3 { font-size: 1.08rem; }
+      .tgn-v63-feat-p { font-size: 0.69rem; }
+      .tgn-v63-steps { grid-template-columns: 1fr; gap: 0.38rem; }
+      .tgn-v63-guarantees { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .tgn-v63-guar-item { padding: 0.6rem; gap: 0.48rem; }
+      .tgn-v63-guar-ico { width: 28px; height: 28px; }
+      .tgn-v63-guar-txt strong { font-size: 0.68rem; }
+      .tgn-v63-guar-txt span { font-size: 0.57rem; }
 
       .tgn-prom-grid { grid-template-columns: 1fr; }
       #tgnFloatingAiBtn { bottom: 10px !important; left: 10px !important; padding: 0.44rem 0.84rem !important; font-size: 0.7rem !important; }
@@ -969,9 +969,9 @@ const _v63GetFallback = (name) => {
 
 const _v63Icons = {
   cart: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
-  cartSm: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
+  cartSm: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
   forum: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
-  msgSm: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  msgSm: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
   eye: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
   trade: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>`,
   flag: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>`,
@@ -1345,7 +1345,7 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v63.1
+// 3. RENDERER STRONY GŁÓWNEJ v63.2
 // =========================================================================
 window.HomeComponent = {
   forumTab: 'NEW',
@@ -1646,7 +1646,7 @@ window.HomeComponent = {
           ${dockHTML}
         </section>
 
-        <!-- 3. SIATKA BENTO -->
+        <!-- 3. SIATKA BENTO (POWIĘKSZONA GIEŁDA C2C I SKLEP) -->
         <div class="tgn-v63-bento">
 
           <!-- WYRÓŻNIONE C2C -->
@@ -1688,7 +1688,7 @@ window.HomeComponent = {
             <div class="tgn-v63-cal-overlay"></div>
 
             <div>
-              <div class="tgn-v63-panel-head" style="margin-bottom:0.65rem;">
+              <div class="tgn-v63-panel-head" style="margin-bottom:0.75rem;">
                 <h2 class="tgn-v63-panel-title">
                   <span class="ico gold">${_v63Icons.calendar}</span>
                   Kalendarz 2027
@@ -1719,9 +1719,9 @@ window.HomeComponent = {
 
             <div class="tgn-v63-cal-next" onclick="window.app.switchTab('wydarzenia')">
               <div style="min-width:0;">
-                <span style="display:block; font-size:0.57rem; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:var(--tgn-gold-light);">Następny turniej</span>
-                <strong style="display:block; font-size:0.75rem; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v63Esc(cleanSecondTitle)}</strong>
-                <span style="font-size:0.63rem; color:#c4dfd4;">${_v63Esc(secondEvent.date)} • Wolne miejsca: ${secondEvent.spotsLeft || 12}</span>
+                <span style="display:block; font-size:0.58rem; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:var(--tgn-gold-light);">Następny turniej</span>
+                <strong style="display:block; font-size:0.78rem; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v63Esc(cleanSecondTitle)}</strong>
+                <span style="font-size:0.65rem; color:#c4dfd4;">${_v63Esc(secondEvent.date)} • Wolne miejsca: ${secondEvent.spotsLeft || 12}</span>
               </div>
               <span style="color:var(--tgn-gold-light); flex-shrink:0; display:inline-flex;">${_v63Icons.chevron}</span>
             </div>
@@ -1759,7 +1759,7 @@ window.HomeComponent = {
           <!-- TOP UŻYTKOWNICY -->
           <section class="tgn-v63-panel rank-rich tgn-area-ranking">
             <div>
-              <div class="tgn-v63-panel-head" style="margin-bottom:0.55rem;">
+              <div class="tgn-v63-panel-head" style="margin-bottom:0.65rem;">
                 <h2 class="tgn-v63-panel-title">
                   <span class="ico gold">${_v63Icons.trophy}</span>
                   Top Użytkownicy
@@ -1799,7 +1799,7 @@ window.HomeComponent = {
 
         </div>
 
-        <!-- 4. ZBALANSOWANE DOLNE BLOKI: TRADE-IN CPO + POLE MIESIĄCA -->
+        <!-- 4. ZWARTE DOLNE BLOKI: TRADE-IN CPO + POLE MIESIĄCA -->
         <section class="tgn-v63-bottom-duo">
 
           <!-- Program Trade-In & Skup CPO -->
@@ -1807,7 +1807,7 @@ window.HomeComponent = {
             <div>
               <span class="tgn-v63-feat-kicker">${_v63Icons.bolt} TGN CERTIFIED PRE-OWNED</span>
               <h3 class="tgn-v63-feat-h3">Wymień stare kije na nowy sezon</h3>
-              <p class="tgn-v63-feat-p">Wycena online w minutę, odbiór kurierem DPD i przelew 24h lub wyższy rabat na nowy sprzęt.</p>
+              <p class="tgn-v63-feat-p">Wycena online w minutę, odbiór kurierem DPD i przelew 24h lub rabat na nowy sprzęt.</p>
             </div>
 
             <div class="tgn-v63-steps">
@@ -1825,11 +1825,11 @@ window.HomeComponent = {
               </div>
             </div>
 
-            <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-              <button type="button" class="tgn-v63-cta-gold" style="padding:0.54rem 1.25rem; font-size:0.76rem;" onclick="window.app.switchTab('cpo')">
+            <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+              <button type="button" class="tgn-v63-cta-gold" style="padding:0.46rem 1.1rem; font-size:0.73rem;" onclick="window.app.switchTab('cpo')">
                 Wyceń swój kij (CPO) ${_v63Icons.arrow}
               </button>
-              <button type="button" class="tgn-v63-pill-btn" style="padding:0.36rem 0.88rem; font-size:0.72rem;" onclick="window.app.switchTab('profile')">
+              <button type="button" class="tgn-v63-pill-btn" style="padding:0.32rem 0.82rem; font-size:0.7rem;" onclick="window.app.switchTab('profile')">
                 Moja Torba 3D
               </button>
             </div>
@@ -1843,7 +1843,7 @@ window.HomeComponent = {
             <div>
               <span class="tgn-v63-feat-kicker">${_v63Icons.flag} POLE MIESIĄCA • ATLAS TGN</span>
               <h3 class="tgn-v63-feat-h3">Modry Las Golf Resort</h3>
-              <p class="tgn-v63-feat-p">Mistrzowskie pole Gary'ego Playera — sprawdź raport greenów, opinie graczy i zarezerwuj Tee Time.</p>
+              <p class="tgn-v63-feat-p">Mistrzowskie pole Gary'ego Playera — sprawdź raport greenów i zarezerwuj Tee Time.</p>
             </div>
 
             <div class="tgn-v63-course-pills">
@@ -1853,7 +1853,7 @@ window.HomeComponent = {
             </div>
 
             <div>
-              <button type="button" class="tgn-v63-cta-gold" style="padding:0.54rem 1.25rem; font-size:0.76rem;" onclick="window.app.switchTab('pola')">
+              <button type="button" class="tgn-v63-cta-gold" style="padding:0.46rem 1.1rem; font-size:0.73rem;" onclick="window.app.switchTab('pola')">
                 Otwórz Atlas Pól ${_v63Icons.arrow}
               </button>
             </div>
