@@ -1,13 +1,11 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v56.0 — SLEEK OBSIDIAN & EMERALD GLASS
-   - Kolorystyka i lekkość wizualizacji (czyste szkło 1px + białe karty ofert)
-   - Zachowany nasz układ:
-     * Komputer (>860px): Wyróżnione C2C + Kalendarz | Sklep + Top Użytkownicy | Forum 100%
-     * Telefon (<=860px): 5 ikon w 1 rzędzie + przełącznik Wyróżnione C2C / Pro Shop
-   - Samodzielny pływający dymek AI & Czat (lewy dolny róg)
+   MODUŁ STRONY GŁÓWNEJ TGN v57.0 — SLEEK OBSIDIAN CARDS EDITION
+   - Ciemne szklane karty w Wyróżnionych C2C i Sklepie Golfowym (koniec z białymi blokami)
+   - Matowa strefa studyjna dla zdjęć z płynnym wtapianiem tła (mix-blend-mode: multiply)
+   - Zachowany układ: PC (Giełda + Sklep osobno) | Mobile (przełącznik + 5 ikon w 1 rzędzie)
    ========================================================================= */
 
-(function injectHomeV56Styles() {
+(function injectHomeV57Styles() {
   [
     'tgnHomeV25Styles', 'tgnHomeV26Styles', 'tgnHomeV27Styles',
     'tgnCleanHomeV38Styles', 'tgnHomeV39Styles', 'tgnHomeV40Styles',
@@ -15,21 +13,20 @@
     'tgnHomeV43Styles', 'tgnHomeV44Styles', 'tgnHomeV45Styles',
     'tgnHomeV46Styles', 'tgnHomeV47Styles', 'tgnHomeV48Styles',
     'tgnHomeV49Styles', 'tgnHomeV50Styles', 'tgnHomeV51Styles',
-    'tgnHomeV56Styles'
+    'tgnHomeV56Styles', 'tgnHomeV57Styles'
   ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.remove();
   });
 
   const style = document.createElement('style');
-  style.id = 'tgnHomeV56Styles';
+  style.id = 'tgnHomeV57Styles';
   style.textContent = `
     :root {
       --tgn-lime: #78e83c;
       --tgn-lime-hover: #8ef256;
       --tgn-gold: #facc15;
       --tgn-obsidian: #060b08;
-      --tgn-panel-bg: rgba(11, 20, 15, 0.86);
       --tgn-panel-border: rgba(120, 232, 60, 0.16);
       --tgn-hairline: rgba(255, 255, 255, 0.08);
     }
@@ -55,7 +52,7 @@
       position: relative;
     }
 
-    /* 1. HERO BANNER — ciepłe światło, miękkie wtopienie w tło bez twardej ramki */
+    /* 1. HERO BANNER */
     .tgn-v56-hero {
       position: relative;
       border-radius: 22px;
@@ -74,77 +71,34 @@
         url('https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1600&q=85') center 28%/cover no-repeat;
       box-shadow: 0 24px 55px -16px rgba(0, 0, 0, 0.8);
     }
-    .tgn-v56-hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 580px;
-    }
+    .tgn-v56-hero-content { position: relative; z-index: 2; max-width: 580px; }
     .tgn-v56-eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 2.6px;
-      text-transform: uppercase;
-      color: var(--tgn-lime);
-      margin-bottom: 0.45rem;
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 2.6px;
+      text-transform: uppercase; color: var(--tgn-lime); margin-bottom: 0.45rem;
     }
     .tgn-v56-hero-h1 {
-      font-size: clamp(2rem, 3.3vw, 2.95rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.7px;
-      color: #ffffff;
-      margin: 0 0 0.5rem 0;
-      text-transform: none !important;
+      font-size: clamp(2rem, 3.3vw, 2.95rem); font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.7px; color: #ffffff; margin: 0 0 0.5rem 0; text-transform: none !important;
     }
     .tgn-v56-hero-h1 span { color: var(--tgn-lime); }
-    .tgn-v56-hero-sub {
-      font-size: 1rem;
-      font-weight: 500;
-      color: #d1d5db;
-      letter-spacing: 0.25px;
-      margin: 0 0 1.4rem 0;
-    }
-    .tgn-v56-hero-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
+    .tgn-v56-hero-sub { font-size: 1rem; font-weight: 500; color: #d1d5db; letter-spacing: 0.25px; margin: 0 0 1.4rem 0; }
+    .tgn-v56-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
     .tgn-v56-cta-pill {
-      background: linear-gradient(135deg, #8af24f, #52d62e);
-      color: #051c09;
-      border: none;
-      border-radius: 999px;
-      padding: 0.72rem 1.45rem;
-      font-size: 0.86rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      background: linear-gradient(135deg, #8af24f, #52d62e); color: #051c09; border: none;
+      border-radius: 999px; padding: 0.72rem 1.45rem; font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
       box-shadow: 0 8px 24px rgba(120, 232, 60, 0.32);
       transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
     }
-    .tgn-v56-cta-pill:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-      box-shadow: 0 12px 28px rgba(120, 232, 60, 0.44);
-    }
-    .tgn-v56-members {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
+    .tgn-v56-cta-pill:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 12px 28px rgba(120, 232, 60, 0.44); }
+    .tgn-v56-members { display: inline-flex; align-items: center; gap: 0.55rem; }
     .tgn-v56-avatars { display: flex; align-items: center; }
     .tgn-v56-avatars img {
       width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
       border: 2px solid #09130d; margin-left: -8px; background: #1e293b;
     }
     .tgn-v56-avatars img:first-child { margin-left: 0; }
-    .tgn-v56-members span {
-      font-size: 0.76rem; font-weight: 600; color: #e5e7eb;
-    }
+    .tgn-v56-members span { font-size: 0.76rem; font-weight: 600; color: #e5e7eb; }
     .tgn-v56-script-quote {
       position: absolute; right: 2.4rem; bottom: 1.4rem;
       font-family: 'Brush Script MT', 'Segoe Script', 'Snell Roundhand', cursive;
@@ -153,54 +107,35 @@
       transform: rotate(-7deg); pointer-events: none; z-index: 2;
     }
 
-    /* 2. PASEK 5 KAFELKÓW — lekkie ciemne szkło 1px jak na makiecie */
-    .tgn-v56-dock {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.8rem;
-    }
+    /* 2. PASEK 5 KAFELKÓW */
+    .tgn-v56-dock { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; }
     .tgn-v56-dock-card {
       background: linear-gradient(155deg, rgba(16, 30, 22, 0.86), rgba(9, 17, 13, 0.92));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(120, 232, 60, 0.2);
-      border-radius: 14px;
-      padding: 0.85rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      cursor: pointer;
-      min-width: 0;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(120, 232, 60, 0.2); border-radius: 14px;
+      padding: 0.85rem 1rem; display: flex; align-items: center; justify-content: space-between;
+      gap: 0.65rem; cursor: pointer; min-width: 0;
       transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
     .tgn-v56-dock-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(120, 232, 60, 0.58);
+      transform: translateY(-2px); border-color: rgba(120, 232, 60, 0.58);
       background: linear-gradient(155deg, rgba(20, 39, 28, 0.92), rgba(10, 20, 15, 0.96));
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(120, 232, 60, 0.1);
     }
     .tgn-v56-dock-left { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
     .tgn-v56-dock-ico {
       width: 36px; height: 36px; border-radius: 10px;
-      background: rgba(120, 232, 60, 0.1);
-      color: var(--tgn-lime);
+      background: rgba(120, 232, 60, 0.1); color: var(--tgn-lime);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .tgn-v56-dock-ico svg { filter: drop-shadow(0 0 8px rgba(120, 232, 60, 0.35)); }
     .tgn-v56-dock-txt { min-width: 0; }
-    .tgn-v56-dock-txt strong {
-      display: block; font-size: 0.86rem; font-weight: 700; color: #f8fafc;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .tgn-v56-dock-txt span {
-      display: block; font-size: 0.68rem; color: #9ca3af;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .tgn-v56-dock-txt strong { display: block; font-size: 0.86rem; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tgn-v56-dock-txt span { display: block; font-size: 0.68rem; color: #9ca3af; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v56-dock-chev { color: #6b7280; flex-shrink: 0; display: flex; transition: 0.18s; }
     .tgn-v56-dock-card:hover .tgn-v56-dock-chev { color: var(--tgn-lime); transform: translateX(2px); }
 
-    /* 3. SIATKA BENTO — DESKTOP: GIEŁDA & SKLEP OSOBNO + FORUM 100% */
+    /* 3. SIATKA BENTO */
     .tgn-v56-bento {
       display: grid;
       grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
@@ -220,90 +155,59 @@
     .tgn-v56-mob-subbar { display: none; }
     .tgn-v56-desk-only  { display: inline-flex; }
 
-    /* Szklany panel w stylu makiety (cienkie krawędzie, zero ciężkich rantów) */
     .tgn-v56-panel {
       position: relative;
       background:
         radial-gradient(circle at 0% 0%, rgba(120, 232, 60, 0.06), transparent 44%),
         linear-gradient(170deg, rgba(13, 23, 18, 0.88) 0%, rgba(8, 14, 11, 0.94) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--tgn-panel-border);
       border-radius: 18px;
       padding: 1.15rem 1.25rem;
       box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
-      min-width: 0;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      min-width: 0; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
       box-sizing: border-box;
     }
     .tgn-v56-panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.9rem;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem;
     }
     .tgn-v56-head-right { display: inline-flex; align-items: center; gap: 0.5rem; }
     .tgn-v56-panel-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 1rem !important;
-      font-weight: 700 !important;
-      text-transform: none !important;
-      letter-spacing: -0.2px !important;
-      color: #f8fafc !important;
-      margin: 0 !important;
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-size: 1rem !important; font-weight: 700 !important; text-transform: none !important;
+      letter-spacing: -0.2px !important; color: #f8fafc !important; margin: 0 !important;
     }
     .tgn-v56-panel-title .ico { color: var(--tgn-lime); display: inline-flex; }
     .tgn-v56-panel-title .ico.gold { color: var(--tgn-gold); }
     .tgn-v56-panel-title small { font-size: 0.8rem; font-weight: 400; color: #9ca3af; }
 
-    /* Smukłe pigułki nawigacyjne jak na makiecie ("Zobacz sklep ->") */
     .tgn-v56-pill-btn {
-      background: rgba(120, 232, 60, 0.08);
-      border: 1px solid rgba(120, 232, 60, 0.34);
-      color: #d9f99d;
-      border-radius: 999px;
-      padding: 0.34rem 0.85rem;
-      font-size: 0.73rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
+      background: rgba(120, 232, 60, 0.08); border: 1px solid rgba(120, 232, 60, 0.34);
+      color: #d9f99d; border-radius: 999px; padding: 0.34rem 0.85rem;
+      font-size: 0.73rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
       transition: background 0.18s, color 0.18s, border-color 0.18s;
     }
     .tgn-v56-pill-btn:hover { background: var(--tgn-lime); color: #051c09; border-color: var(--tgn-lime); }
-    .tgn-v56-pill-btn.gold {
-      background: rgba(250, 204, 21, 0.09);
-      border-color: rgba(250, 204, 21, 0.38);
-      color: #fde047;
-    }
+    .tgn-v56-pill-btn.gold { background: rgba(250, 204, 21, 0.09); border-color: rgba(250, 204, 21, 0.38); color: #fde047; }
     .tgn-v56-pill-btn.gold:hover { background: var(--tgn-gold); color: #051c09; border-color: var(--tgn-gold); }
 
-    /* Przełącznik mobilny */
     .tgn-v56-switch {
-      display: inline-flex;
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+      display: inline-flex; background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 999px; padding: 3px; gap: 2px;
     }
     .tgn-v56-sw-btn {
-      background: transparent; border: none; color: #9ca3af;
-      font-size: 0.7rem; font-weight: 700; padding: 0.28rem 0.78rem;
-      border-radius: 999px; cursor: pointer; transition: 0.18s; white-space: nowrap;
+      background: transparent; border: none; color: #9ca3af; font-size: 0.7rem;
+      font-weight: 700; padding: 0.28rem 0.78rem; border-radius: 999px; cursor: pointer;
+      transition: 0.18s; white-space: nowrap;
     }
     .tgn-v56-sw-btn.active { background: var(--tgn-lime); color: #051c09; font-weight: 800; }
 
-    /* 4. BIAŁE, KONTRASTOWE KARTY PRODUKTÓW I GIEŁDY C2C (1:1 JAK NA MAKIECIE) */
+    /* =====================================================================
+       4. CIEMNE SZKLANE KARTY PRODUKTÓW & GIEŁDY C2C (v57.0)
+       ===================================================================== */
     .tgn-v56-track-wrap { position: relative; display: flex; align-items: center; flex: 1; }
     .tgn-v56-track {
       display: flex; gap: 0.78rem; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -311,61 +215,102 @@
     }
     .tgn-v56-track::-webkit-scrollbar { display: none; }
 
-    .tgn-v56-white-card {
+    .tgn-v57-dark-card {
       flex: 0 0 calc((100% - 2.34rem) / 4);
-      min-width: 148px;
+      min-width: 150px;
       scroll-snap-align: start;
-      background: #ffffff;
+      background: linear-gradient(180deg, rgba(19, 32, 25, 0.92) 0%, rgba(10, 17, 13, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
-      padding: 0.72rem;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       position: relative;
       box-sizing: border-box;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .tgn-v56-white-card:hover {
+    .tgn-v57-dark-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.48);
+      border-color: rgba(120, 232, 60, 0.45);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6), 0 0 18px rgba(120, 232, 60, 0.08);
+    }
+    .tgn-v57-dark-card.is-c2c:hover {
+      border-color: rgba(250, 204, 21, 0.48);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6), 0 0 18px rgba(250, 204, 21, 0.08);
     }
 
-    .tgn-v56-img-box {
+    /* Stonowana, platynowa strefa zdjęcia — białe tła zdjęć wtapiają się przez multiply */
+    .tgn-v57-img-stage {
       width: 100%;
       height: 112px;
+      background: radial-gradient(circle at 50% 45%, #edf2ef 0%, #d4ded8 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      margin-bottom: 0.55rem;
       overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .tgn-v56-img-box img {
-      width: 100%; height: 100%; object-fit: contain; padding: 4px;
-      transition: transform 0.25s ease;
+    .tgn-v57-img-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      mix-blend-mode: multiply;
+      transition: transform 0.28s ease;
     }
-    .tgn-v56-white-card:hover .tgn-v56-img-box img { transform: scale(1.05); }
+    .tgn-v57-dark-card:hover .tgn-v57-img-stage img { transform: scale(1.06); }
 
-    .tgn-v56-badge {
-      position: absolute; top: 0; right: 0;
-      background: var(--tgn-lime); color: #051c09;
-      font-size: 0.62rem; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+    /* Dyskretne ciemne plakietki na zdjęciu */
+    .tgn-v57-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: rgba(8, 15, 11, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(120, 232, 60, 0.4);
+      color: #8ef256;
+      font-size: 0.58rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.2px;
     }
-    .tgn-v56-badge.gold { background: #facc15; color: #1c1917; }
-    .tgn-v56-unpin {
-      position: absolute; top: 0; left: 0;
-      background: #dc2626; color: #fff; border: none; border-radius: 6px;
-      padding: 2px 6px; font-size: 0.58rem; font-weight: 800; cursor: pointer;
+    .tgn-v57-badge.gold {
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fde047;
+    }
+    .tgn-v57-unpin {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.56rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .tgn-v56-card-title {
+    /* Ciemne wnętrze karty */
+    .tgn-v57-card-body {
+      padding: 0.65rem 0.72rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .tgn-v57-card-title {
       font-size: 0.77rem;
-      font-weight: 700;
-      color: #111827;
-      line-height: 1.28;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.3;
       margin-bottom: 0.22rem;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -373,45 +318,69 @@
       overflow: hidden;
       min-height: 2em;
     }
-    .tgn-v56-card-sub {
+    .tgn-v57-card-sub {
       font-size: 0.64rem;
-      color: #6b7280;
-      margin-bottom: 0.45rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .tgn-v56-card-foot {
+    .tgn-v57-card-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.35rem;
-      margin-top: 0.25rem;
+      padding-top: 0.48rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      margin-top: auto;
     }
-    .tgn-v56-price {
+    .tgn-v57-price {
       display: flex;
       align-items: baseline;
       gap: 0.35rem;
       flex-wrap: wrap;
     }
-    .tgn-v56-price strong {
-      font-size: 0.92rem;
+    .tgn-v57-price strong {
+      font-size: 0.9rem;
       font-weight: 800;
-      color: #15803d;
+      color: var(--tgn-lime);
     }
-    .tgn-v56-price span {
-      font-size: 0.68rem;
-      color: #9ca3af;
+    .is-c2c .tgn-v57-price strong { color: #fde047; }
+    .tgn-v57-price span {
+      font-size: 0.65rem;
+      color: #6b7280;
       text-decoration: line-through;
     }
 
-    .tgn-v56-circle-act {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: #0a2415; color: var(--tgn-lime); border: none;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0; transition: 0.18s;
+    .tgn-v57-circle-act {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(120, 232, 60, 0.14);
+      border: 1px solid rgba(120, 232, 60, 0.38);
+      color: var(--tgn-lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.18s;
     }
-    .tgn-v56-circle-act:hover { background: var(--tgn-lime); color: #051c09; transform: scale(1.06); }
+    .tgn-v57-circle-act:hover {
+      background: var(--tgn-lime);
+      color: #051c09;
+      transform: scale(1.06);
+    }
+    .is-c2c .tgn-v57-circle-act {
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.38);
+      color: #fde047;
+    }
+    .is-c2c .tgn-v57-circle-act:hover {
+      background: var(--tgn-gold);
+      color: #051c09;
+    }
 
     .tgn-v56-next-btn {
       position: absolute; right: -6px; width: 34px; height: 34px; border-radius: 50%;
@@ -421,7 +390,7 @@
     }
     .tgn-v56-next-btn:hover { background: var(--tgn-lime); color: #051c09; }
 
-    /* 5. KALENDARZ 2027 — tło z piłką po prawej + czysty blok daty */
+    /* 5. KALENDARZ 2027 */
     .tgn-v56-cal-card {
       position: relative;
       background:
@@ -431,12 +400,8 @@
       border-radius: 18px;
       padding: 1.15rem 1.25rem;
       box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-      overflow: hidden;
-      box-sizing: border-box;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+      overflow: hidden; box-sizing: border-box;
     }
     .tgn-v56-cal-body { display: flex; align-items: flex-start; gap: 0.95rem; }
     .tgn-v56-date-box {
@@ -466,21 +431,16 @@
     }
     .tgn-v56-cal-next:hover { border-color: rgba(120, 232, 60, 0.45); }
 
-    /* 6. TOP UŻYTKOWNICY — lekka tabela z koronami */
+    /* 6. TOP UŻYTKOWNICY */
     .tgn-v56-rank-list { display: flex; flex-direction: column; margin-bottom: 0.85rem; }
     .tgn-v56-rank-row {
       display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-      padding: 0.58rem 0.35rem;
-      border-top: 1px solid var(--tgn-hairline);
+      padding: 0.58rem 0.35rem; border-top: 1px solid var(--tgn-hairline);
     }
     .tgn-v56-rank-row:first-child { border-top: none; }
     .tgn-v56-rank-row.me {
-      margin-top: 0.25rem;
-      padding: 0.52rem 0.65rem;
-      border-top: none;
-      border-radius: 10px;
-      background: rgba(120, 232, 60, 0.09);
-      border: 1px solid rgba(120, 232, 60, 0.22);
+      margin-top: 0.25rem; padding: 0.52rem 0.65rem; border-top: none; border-radius: 10px;
+      background: rgba(120, 232, 60, 0.09); border: 1px solid rgba(120, 232, 60, 0.22);
     }
     .tgn-v56-rank-left { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
     .tgn-v56-rank-num { font-size: 0.84rem; font-weight: 700; color: #d1d5db; width: 18px; text-align: center; }
@@ -494,7 +454,7 @@
     }
     .tgn-v56-rank-cta:hover { background: rgba(120, 232, 60, 0.14); color: var(--tgn-lime); }
 
-    /* 7. FORUM GOLFOWE — płaskie, czytelne wiersze oddzielone cienką linią */
+    /* 7. FORUM GOLFOWE */
     .tgn-v56-ftabs { display: flex; align-items: center; gap: 0.45rem; overflow-x: auto; scrollbar-width: none; margin-bottom: 0.7rem; }
     .tgn-v56-ftabs::-webkit-scrollbar { display: none; }
     .tgn-v56-ftab {
@@ -508,8 +468,7 @@
     .tgn-v56-flist { display: flex; flex-direction: column; }
     .tgn-v56-frow {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 0.85rem; padding: 0.72rem 0.45rem;
-      border-top: 1px solid var(--tgn-hairline);
+      gap: 0.85rem; padding: 0.72rem 0.45rem; border-top: 1px solid var(--tgn-hairline);
       cursor: pointer; border-radius: 10px; transition: background 0.16s; min-width: 0;
     }
     .tgn-v56-frow:first-child { border-top: none; }
@@ -527,7 +486,7 @@
     .tgn-v56-fbadge.new { background: linear-gradient(135deg, #4ade80, #16a34a); color: #051c09; }
     .tgn-v56-fbadge.std { background: rgba(255, 255, 255, 0.08); color: #d1d5db; }
 
-    /* 8. MODAL WYRÓŻNIANIA OGŁOSZENIA C2C */
+    /* 8. MODAL WYRÓŻNIANIA C2C */
     #tgnPromoteC2cOverlay {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -547,7 +506,7 @@
     .tgn-prom-grid select option { background: #0b140f; color: #fff; }
     .tgn-prom-bag-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.6rem 0.75rem; margin-bottom: 0.45rem; }
 
-    /* 9. PŁYWAJĄCY DYMEK AI & CZAT (STYL OBSIDIAN GLASS) */
+    /* 9. PŁYWAJĄCY DYMEK AI & CZAT */
     #tgnFloatingAiBtn {
       position: fixed !important; bottom: 16px !important; left: 16px !important;
       background: rgba(11, 20, 15, 0.94) !important; color: #f8fafc !important;
@@ -582,16 +541,17 @@
     .tgn-ai-pop-input input { flex: 1; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 8px; padding: 0.44rem 0.6rem; color: #fff; font-size: 0.74rem; outline: none; min-width: 0; }
     .tgn-ai-pop-input button { border: none; border-radius: 8px; padding: 0 0.85rem; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
 
-    /* RESPONSYWNOŚĆ — COMPACT DESKTOP & MOBILE */
+    /* RESPONSYWNOŚĆ */
     @media (max-width: 1120px) and (min-width: 861px) {
       #appContainer:has(.tgn-v56-wrap) { padding: 0.4rem 0.8rem 2rem !important; }
       .tgn-v56-dock-card { padding: 0.7rem 0.75rem; }
       .tgn-v56-dock-ico { width: 32px; height: 32px; }
       .tgn-v56-dock-txt strong { font-size: 0.78rem; }
       .tgn-v56-bento { grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); gap: 0.85rem; }
-      .tgn-v56-white-card { padding: 0.55rem; min-width: 132px; }
-      .tgn-v56-img-box { height: 92px; }
-      .tgn-v56-card-title { font-size: 0.72rem; }
+      .tgn-v57-dark-card { min-width: 134px; }
+      .tgn-v57-img-stage { height: 96px; }
+      .tgn-v57-card-body { padding: 0.55rem 0.6rem 0.6rem; }
+      .tgn-v57-card-title { font-size: 0.72rem; }
     }
 
     @media (max-width: 860px) {
@@ -605,17 +565,13 @@
           "ranking";
       }
       .tgn-v56-mob-subbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        margin-bottom: 0.7rem;
-        flex-wrap: wrap;
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 0.5rem; margin-bottom: 0.7rem; flex-wrap: wrap;
       }
       .tgn-v56-desk-only { display: none !important; }
       .tgn-v56-mob-hidden { display: none !important; }
       .tgn-v56-rank-row.me { display: none; }
-      .tgn-v56-white-card { flex: 0 0 46%; min-width: 152px; }
+      .tgn-v57-dark-card { flex: 0 0 46%; min-width: 152px; }
     }
 
     @media (max-width: 768px) {
@@ -632,7 +588,6 @@
       .tgn-v56-members span { font-size: 0.66rem; }
       .tgn-v56-script-quote { display: none; }
 
-      /* 5 równych ikon w 1 rzędzie na telefonie */
       .tgn-v56-dock { grid-template-columns: repeat(5, 1fr); gap: 0.38rem; }
       .tgn-v56-dock-card {
         flex-direction: column; justify-content: center; align-items: center;
@@ -652,12 +607,13 @@
       .tgn-v56-pill-btn { padding: 0.26rem 0.68rem; font-size: 0.65rem; }
 
       .tgn-v56-track { gap: 0.55rem; }
-      .tgn-v56-white-card { flex: 0 0 46.5%; min-width: 148px; padding: 0.58rem; border-radius: 12px; }
-      .tgn-v56-img-box { height: 86px; margin-bottom: 0.4rem; }
-      .tgn-v56-card-title { font-size: 0.72rem; }
-      .tgn-v56-card-sub { font-size: 0.59rem; margin-bottom: 0.3rem; }
-      .tgn-v56-price strong { font-size: 0.82rem; }
-      .tgn-v56-circle-act { width: 26px; height: 26px; }
+      .tgn-v57-dark-card { flex: 0 0 46.5%; min-width: 148px; border-radius: 12px; }
+      .tgn-v57-img-stage { height: 90px; }
+      .tgn-v57-card-body { padding: 0.55rem 0.58rem 0.6rem; }
+      .tgn-v57-card-title { font-size: 0.72rem; }
+      .tgn-v57-card-sub { font-size: 0.59rem; margin-bottom: 0.32rem; }
+      .tgn-v57-price strong { font-size: 0.82rem; }
+      .tgn-v57-circle-act { width: 26px; height: 26px; }
       .tgn-v56-next-btn { display: none; }
 
       .tgn-v56-ftabs { margin-bottom: 0.45rem; gap: 0.28rem; }
@@ -684,27 +640,27 @@
   document.head.appendChild(style);
 })();
 
-const _v56Esc = (str) => String(str || '')
+const _v57Esc = (str) => String(str || '')
   .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
   .replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const _v56StripEmoji = (str) => String(str || '').replace(/^[^\p{L}\p{N}\[]+/u, '').trim();
+const _v57StripEmoji = (str) => String(str || '').replace(/^[^\p{L}\p{N}\[]+/u, '').trim();
 
-const _v56GetImg = (name, imgUrl) => {
+const _v57GetImg = (name, imgUrl) => {
   if (typeof ClubImageEngine !== 'undefined' && typeof ClubImageEngine.getClubVisualUrl === 'function') {
     return ClubImageEngine.getClubVisualUrl(name || 'Golf Club', imgUrl);
   }
   return imgUrl || 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=500&q=80';
 };
 
-const _v56GetFallback = (name) => {
+const _v57GetFallback = (name) => {
   if (typeof ClubImageEngine !== 'undefined' && typeof ClubImageEngine.getFallbackPhoto === 'function') {
     return ClubImageEngine.getFallbackPhoto(name || 'Golf Club');
   }
   return 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=500&q=80';
 };
 
-const _v56Icons = {
+const _v57Icons = {
   cart: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
   cartSm: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
   forum: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
@@ -835,8 +791,8 @@ window.HomeFeaturedC2C = {
       : bag.map(c => `
           <div class="tgn-prom-bag-row">
             <div style="min-width:0;">
-              <strong style="font-size:0.78rem; color:#fff; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v56Esc(c.name)}</strong>
-              <span style="font-size:0.66rem; color:#9ca3af;">${_v56Esc(c.loft)} • Stan: ${_v56Esc(c.cond)} • ${_v56Esc(c.val)}</span>
+              <strong style="font-size:0.78rem; color:#fff; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v57Esc(c.name)}</strong>
+              <span style="font-size:0.66rem; color:#9ca3af;">${_v57Esc(c.loft)} • Stan: ${_v57Esc(c.cond)} • ${_v57Esc(c.val)}</span>
             </div>
             <button type="button" class="tgn-v56-pill-btn" style="flex-shrink:0;" onclick="window.HomeFeaturedC2C.promoteFromBag(${c.id})">Wyróżnij →</button>
           </div>
@@ -889,7 +845,7 @@ window.HomeFeaturedC2C = {
             </div>
             <div>
               <label>Miasto</label>
-              <input type="text" id="promAdCity" value="${_v56Esc(u.city || 'Szczecin')}">
+              <input type="text" id="promAdCity" value="${_v57Esc(u.city || 'Szczecin')}">
             </div>
             <div style="grid-column:span 2;">
               <label>Link URL zdjęcia (opcjonalnie — puste pobierze automatycznie)</label>
@@ -936,7 +892,7 @@ window.FloatingAiWidget = {
       btn.onclick = () => window.FloatingAiWidget.toggle();
       document.body.appendChild(btn);
     }
-    btn.innerHTML = `<span class="tgn-ai-dot"></span>${_v56Icons.msgSm}<span>AI & Czat</span>`;
+    btn.innerHTML = `<span class="tgn-ai-dot"></span>${_v57Icons.msgSm}<span>AI & Czat</span>`;
 
     let popup = document.getElementById('tgnFloatingAiPopup');
     if (!popup) {
@@ -1040,8 +996,8 @@ window.FloatingAiWidget = {
     const isAi = window.AppData.homeHubState.activeMode === 'AI';
 
     const msgsHTML = isAi
-      ? (window.AppData.homeHubState.aiMessages || []).map(m => `<div class="tgn-pop-msg ${m.type === 'user' ? 'user' : 'bot'}"><strong>${_v56Esc(m.sender)}:</strong> ${_v56Esc(m.text)}</div>`).join('')
-      : (window.AppData.chatMessages || []).map(m => `<div class="tgn-pop-msg ${m.type === 'outgoing' ? 'user' : 'incoming'}"><strong>${_v56Esc(m.sender)}:</strong> ${_v56Esc(m.text)}</div>`).join('');
+      ? (window.AppData.homeHubState.aiMessages || []).map(m => `<div class="tgn-pop-msg ${m.type === 'user' ? 'user' : 'bot'}"><strong>${_v57Esc(m.sender)}:</strong> ${_v57Esc(m.text)}</div>`).join('')
+      : (window.AppData.chatMessages || []).map(m => `<div class="tgn-pop-msg ${m.type === 'outgoing' ? 'user' : 'incoming'}"><strong>${_v57Esc(m.sender)}:</strong> ${_v57Esc(m.text)}</div>`).join('');
 
     popup.innerHTML = `
       <div class="tgn-ai-pop-head">
@@ -1078,7 +1034,7 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v56.0
+// 3. RENDERER STRONY GŁÓWNEJ v57.0
 // =========================================================================
 window.HomeComponent = {
   forumTab: 'NEW',
@@ -1120,13 +1076,12 @@ window.HomeComponent = {
       title: 'TGN Spring Open — Modry Las', date: '15–17 Maja 2027', spotsLeft: 14
     };
 
-    // 5 kafelków (z Polami golfowymi)
     const dockItems = [
-      { tab: 'sklep', icon: _v56Icons.cart, title: 'Sklep', sub: 'Najlepszy sprzęt' },
-      { tab: 'marketplace', icon: _v56Icons.trade, title: 'Giełda C2C', sub: 'Kupuj i sprzedawaj' },
-      { tab: 'forum', icon: _v56Icons.forum, title: 'Forum', sub: 'Dyskutuj z nami' },
-      { tab: 'pola', icon: _v56Icons.flag, title: 'Pola', sub: 'Atlas 25 pól' },
-      { tab: 'profile', icon: _v56Icons.bag, title: 'Moja Torba 3D', sub: 'Sprawdź swój sprzęt' }
+      { tab: 'sklep', icon: _v57Icons.cart, title: 'Sklep', sub: 'Najlepszy sprzęt' },
+      { tab: 'marketplace', icon: _v57Icons.trade, title: 'Giełda C2C', sub: 'Kupuj i sprzedawaj' },
+      { tab: 'forum', icon: _v57Icons.forum, title: 'Forum', sub: 'Dyskutuj z nami' },
+      { tab: 'pola', icon: _v57Icons.flag, title: 'Pola', sub: 'Atlas 25 pól' },
+      { tab: 'profile', icon: _v57Icons.bag, title: 'Moja Torba 3D', sub: 'Sprawdź swój sprzęt' }
     ];
 
     const dockHTML = dockItems.map(item => `
@@ -1138,41 +1093,43 @@ window.HomeComponent = {
             <span>${item.sub}</span>
           </div>
         </div>
-        <span class="tgn-v56-dock-chev">${_v56Icons.chevron}</span>
+        <span class="tgn-v56-dock-chev">${_v57Icons.chevron}</span>
       </div>
     `).join('');
 
-    // Białe karty — Wyróżnione C2C
+    // Ciemne szklane karty — Wyróżnione C2C
     const c2cCardsHTML = featuredAds.slice(0, 8).map(ad => {
-      const imgUrl = _v56GetImg(ad.title, ad.imgUrl);
-      const fallbackUrl = _v56GetFallback(ad.title);
+      const imgUrl = _v57GetImg(ad.title, ad.imgUrl);
+      const fallbackUrl = _v57GetFallback(ad.title);
       const safeSellerJs = String(ad.seller || 'Sprzedawca').replace(/['"\\]/g, '');
 
       return `
-        <div class="tgn-v56-white-card" onclick="window.app.switchTab('marketplace')">
-          <div>
-            <div class="tgn-v56-img-box">
-              <img src="${_v56Esc(imgUrl)}" alt="${_v56Esc(ad.title)}" onerror="this.onerror=null; this.src='${_v56Esc(fallbackUrl)}';">
-              <span class="tgn-v56-badge gold">C2C • ${_v56Esc(ad.cond || '9/10')}</span>
-              ${isAdmin ? `<button type="button" class="tgn-v56-unpin" onclick="event.stopPropagation(); window.HomeFeaturedC2C.removeAd(${Number(ad.id)})">✕</button>` : ''}
-            </div>
-            <div class="tgn-v56-card-title">${_v56Esc(ad.title)}</div>
-            <div class="tgn-v56-card-sub">${_v56Esc(ad.seller)} • ${_v56Esc(ad.city)}</div>
+        <div class="tgn-v57-dark-card is-c2c" onclick="window.app.switchTab('marketplace')">
+          <div class="tgn-v57-img-stage">
+            <img src="${_v57Esc(imgUrl)}" alt="${_v57Esc(ad.title)}" onerror="this.onerror=null; this.src='${_v57Esc(fallbackUrl)}';">
+            <span class="tgn-v57-badge gold">${_v57Esc(ad.cond || '9/10')}</span>
+            ${isAdmin ? `<button type="button" class="tgn-v57-unpin" onclick="event.stopPropagation(); window.HomeFeaturedC2C.removeAd(${Number(ad.id)})">✕</button>` : ''}
           </div>
-          <div class="tgn-v56-card-foot">
-            <div class="tgn-v56-price"><strong>${ad.price} zł</strong></div>
-            <button type="button" class="tgn-v56-circle-act" title="Napisz do sprzedawcy" onclick="event.stopPropagation(); window.app.openChat('${safeSellerJs}');">
-              ${_v56Icons.msgSm}
-            </button>
+          <div class="tgn-v57-card-body">
+            <div>
+              <div class="tgn-v57-card-title">${_v57Esc(ad.title)}</div>
+              <div class="tgn-v57-card-sub">${_v57Esc(ad.seller)} • ${_v57Esc(ad.city)}</div>
+            </div>
+            <div class="tgn-v57-card-foot">
+              <div class="tgn-v57-price"><strong>${ad.price} zł</strong></div>
+              <button type="button" class="tgn-v57-circle-act" title="Napisz do sprzedawcy" onclick="event.stopPropagation(); window.app.openChat('${safeSellerJs}');">
+                ${_v57Icons.msgSm}
+              </button>
+            </div>
           </div>
         </div>
       `;
     }).join('');
 
-    // Białe karty — Sklep Golfowy (Pro Shop)
+    // Ciemne szklane karty — Sklep Golfowy (Pro Shop)
     const shopCardsHTML = products.slice(0, 8).map(prod => {
-      const imgUrl = _v56GetImg(prod.name, prod.imgUrl);
-      const fallbackUrl = _v56GetFallback(prod.name);
+      const imgUrl = _v57GetImg(prod.name, prod.imgUrl);
+      const fallbackUrl = _v57GetFallback(prod.name);
       const discPct = (prod.oldPrice && prod.oldPrice > prod.price)
         ? Math.round(((prod.oldPrice - prod.price) / prod.oldPrice) * 100)
         : 0;
@@ -1181,22 +1138,25 @@ window.HomeComponent = {
         : `window.app.switchTab('sklep')`;
 
       return `
-        <div class="tgn-v56-white-card" onclick="${openFn}">
-          <div>
-            <div class="tgn-v56-img-box">
-              <img src="${_v56Esc(imgUrl)}" alt="${_v56Esc(prod.name)}" onerror="this.onerror=null; this.src='${_v56Esc(fallbackUrl)}';">
-              ${discPct > 0 ? `<span class="tgn-v56-badge">-${discPct}%</span>` : (prod.section === 'USED' ? `<span class="tgn-v56-badge gold">CPO</span>` : '')}
-            </div>
-            <div class="tgn-v56-card-title">${_v56Esc(prod.name)}</div>
+        <div class="tgn-v57-dark-card" onclick="${openFn}">
+          <div class="tgn-v57-img-stage">
+            <img src="${_v57Esc(imgUrl)}" alt="${_v57Esc(prod.name)}" onerror="this.onerror=null; this.src='${_v57Esc(fallbackUrl)}';">
+            ${discPct > 0 ? `<span class="tgn-v57-badge">-${discPct}%</span>` : (prod.section === 'USED' ? `<span class="tgn-v57-badge gold">CPO</span>` : '')}
           </div>
-          <div class="tgn-v56-card-foot">
-            <div class="tgn-v56-price">
-              <strong>${prod.price} zł</strong>
-              ${prod.oldPrice && prod.oldPrice > prod.price ? `<span>${prod.oldPrice} zł</span>` : ''}
+          <div class="tgn-v57-card-body">
+            <div>
+              <div class="tgn-v57-card-title">${_v57Esc(prod.name)}</div>
+              <div class="tgn-v57-card-sub">${_v57Esc(prod.brand || 'Pro Shop')}${prod.loft ? ' • ' + _v57Esc(prod.loft) : ''}</div>
             </div>
-            <button type="button" class="tgn-v56-circle-act" title="Dodaj do koszyka" onclick="event.stopPropagation(); window.StoreComponent && window.StoreComponent.addItem(${Number(prod.id)}, false);">
-              ${_v56Icons.cartSm}
-            </button>
+            <div class="tgn-v57-card-foot">
+              <div class="tgn-v57-price">
+                <strong>${prod.price} zł</strong>
+                ${prod.oldPrice && prod.oldPrice > prod.price ? `<span>${prod.oldPrice} zł</span>` : ''}
+              </div>
+              <button type="button" class="tgn-v57-circle-act" title="Dodaj do koszyka" onclick="event.stopPropagation(); window.StoreComponent && window.StoreComponent.addItem(${Number(prod.id)}, false);">
+                ${_v57Icons.cartSm}
+              </button>
+            </div>
           </div>
         </div>
       `;
@@ -1220,7 +1180,7 @@ window.HomeComponent = {
 
     const forumRowsHTML = visiblePosts.slice(0, 3).map((post, idx) => {
       const thumb = forumThumbs[idx % forumThumbs.length];
-      const cleanCat = _v56StripEmoji(post.category || 'Forum');
+      const cleanCat = _v57StripEmoji(post.category || 'Forum');
       const repliesCount = (post.comments || []).length || (idx === 0 ? 62 : idx === 1 ? 21 : 15);
       const viewsTxt = post.views || (idx === 0 ? '4.8k' : idx === 1 ? '1.2k' : '912');
       const badgeHTML = idx === 0
@@ -1234,15 +1194,15 @@ window.HomeComponent = {
           <div class="tgn-v56-frow-left">
             <img class="tgn-v56-fthumb" src="${thumb}" alt="Wątek">
             <div class="tgn-v56-fbody">
-              <div class="tgn-v56-ftitle">${_v56Esc(post.title)}</div>
+              <div class="tgn-v56-ftitle">${_v57Esc(post.title)}</div>
               <div class="tgn-v56-fmeta">
-                <strong>${_v56Esc(cleanCat)}</strong> • ${_v56Esc(post.date || 'Dzisiaj')} • przez ${_v56Esc(post.author || 'Gracz TGN')}
+                <strong>${_v57Esc(cleanCat)}</strong> • ${_v57Esc(post.date || 'Dzisiaj')} • przez ${_v57Esc(post.author || 'Gracz TGN')}
               </div>
             </div>
           </div>
           <div class="tgn-v56-frow-right">
-            <span class="tgn-v56-fstat">${_v56Icons.msgSm} ${repliesCount}</span>
-            <span class="tgn-v56-fstat views">${_v56Icons.eye} ${viewsTxt}</span>
+            <span class="tgn-v56-fstat">${_v57Icons.msgSm} ${repliesCount}</span>
+            <span class="tgn-v56-fstat views">${_v57Icons.eye} ${viewsTxt}</span>
             ${badgeHTML}
           </div>
         </div>
@@ -1252,8 +1212,8 @@ window.HomeComponent = {
     const dateTokens = String(nextEvent.date || '24 Kwietnia 2027').trim().split(/\s+/);
     const evDayNum = (dateTokens[0] || '24').split(/[–-]/)[0];
     const evMonthShort = (dateTokens[1] || 'KWI').slice(0, 3).toUpperCase();
-    const cleanEvTitle = _v56StripEmoji(nextEvent.title);
-    const cleanSecondTitle = _v56StripEmoji(secondEvent.title);
+    const cleanEvTitle = _v57StripEmoji(nextEvent.title);
+    const cleanSecondTitle = _v57StripEmoji(secondEvent.title);
 
     const topUsers = [
       { rank: 1, name: 'GolfMaster', pts: '12 450 pkt', crownColor: '#facc15' },
@@ -1265,7 +1225,7 @@ window.HomeComponent = {
       <div class="tgn-v56-rank-row">
         <div class="tgn-v56-rank-left">
           <span class="tgn-v56-rank-num">${item.rank}</span>
-          <span style="color:${item.crownColor}; display:inline-flex;">${_v56Icons.crown}</span>
+          <span style="color:${item.crownColor}; display:inline-flex;">${_v57Icons.crown}</span>
           <span class="tgn-v56-rank-name">${item.name}</span>
         </div>
         <span class="tgn-v56-rank-pts">${item.pts}</span>
@@ -1274,9 +1234,9 @@ window.HomeComponent = {
       <div class="tgn-v56-rank-row me" onclick="window.app.switchTab('profile')" style="cursor:pointer;">
         <div class="tgn-v56-rank-left">
           <span class="tgn-v56-rank-num" style="color:var(--tgn-lime);">#14</span>
-          <span class="tgn-v56-rank-name">${_v56Esc(userFirstName)} (Ty)</span>
+          <span class="tgn-v56-rank-name">${_v57Esc(userFirstName)} (Ty)</span>
         </div>
-        <span class="tgn-v56-rank-pts" style="color:var(--tgn-lime);">HCP ${_v56Esc(u.hcp || 12.4)}</span>
+        <span class="tgn-v56-rank-pts" style="color:var(--tgn-lime);">HCP ${_v57Esc(u.hcp || 12.4)}</span>
       </div>
     `;
 
@@ -1294,7 +1254,7 @@ window.HomeComponent = {
             <p class="tgn-v56-hero-sub">Giełda C2C • Sklep • Forum • Pola</p>
             <div class="tgn-v56-hero-actions">
               <button type="button" class="tgn-v56-cta-pill" onclick="window.app.switchTab('marketplace')">
-                Przeglądaj giełdę ${_v56Icons.arrow}
+                Przeglądaj giełdę ${_v57Icons.arrow}
               </button>
               <div class="tgn-v56-members">
                 <div class="tgn-v56-avatars">
@@ -1323,13 +1283,13 @@ window.HomeComponent = {
             <div>
               <div class="tgn-v56-panel-head">
                 <h2 class="tgn-v56-panel-title">
-                  <span class="ico gold">${_v56Icons.trade}</span>
+                  <span class="ico gold">${_v57Icons.trade}</span>
                   Wyróżnione <small>— Giełda C2C</small>
                 </h2>
                 <div class="tgn-v56-head-right">
                   <button type="button" class="tgn-v56-pill-btn gold tgn-v56-desk-only" onclick="window.HomeFeaturedC2C.openModal('NEW')">+ Wyróżnij</button>
                   <button type="button" class="tgn-v56-pill-btn gold" onclick="window.app.switchTab('marketplace')">
-                    Cała giełda ${_v56Icons.arrow}
+                    Cała giełda ${_v57Icons.arrow}
                   </button>
                 </div>
               </div>
@@ -1344,9 +1304,9 @@ window.HomeComponent = {
             </div>
 
             <div class="tgn-v56-track-wrap">
-              <div class="tgn-v56-track" id="tgnV56C2cTrack">${c2cCardsHTML}</div>
-              <button type="button" class="tgn-v56-next-btn" aria-label="Przewiń w prawo" onclick="window.HomeComponent.scrollTrack('tgnV56C2cTrack')">
-                ${_v56Icons.arrow}
+              <div class="tgn-v56-track" id="tgnV57C2cTrack">${c2cCardsHTML}</div>
+              <button type="button" class="tgn-v56-next-btn" aria-label="Przewiń w prawo" onclick="window.HomeComponent.scrollTrack('tgnV57C2cTrack')">
+                ${_v57Icons.arrow}
               </button>
             </div>
           </section>
@@ -1356,28 +1316,28 @@ window.HomeComponent = {
             <div>
               <div class="tgn-v56-panel-head" style="margin-bottom:0.75rem;">
                 <h2 class="tgn-v56-panel-title">
-                  <span class="ico">${_v56Icons.calendar}</span>
+                  <span class="ico">${_v57Icons.calendar}</span>
                   Kalendarz 2027
                 </h2>
                 <button type="button" class="tgn-v56-pill-btn" onclick="window.app.switchTab('wydarzenia')">
-                  Zobacz pełny ${_v56Icons.arrow}
+                  Zobacz pełny ${_v57Icons.arrow}
                 </button>
               </div>
 
               <div class="tgn-v56-cal-body">
                 <div class="tgn-v56-date-box">
                   <div class="tgn-v56-date-dow">SOB</div>
-                  <div class="tgn-v56-date-num">${_v56Esc(evDayNum)}</div>
-                  <div class="tgn-v56-date-mon">${_v56Esc(evMonthShort)}</div>
+                  <div class="tgn-v56-date-num">${_v57Esc(evDayNum)}</div>
+                  <div class="tgn-v56-date-mon">${_v57Esc(evMonthShort)}</div>
                 </div>
                 <div class="tgn-v56-cal-info">
-                  <h3 class="tgn-v56-cal-title">${_v56Esc(cleanEvTitle)}</h3>
+                  <h3 class="tgn-v56-cal-title">${_v57Esc(cleanEvTitle)}</h3>
                   <div class="tgn-v56-cal-loc">
-                    ${_v56Icons.pin}
-                    <span>${_v56Esc(nextEvent.location)}</span>
+                    ${_v57Icons.pin}
+                    <span>${_v57Esc(nextEvent.location)}</span>
                   </div>
                   <button type="button" class="tgn-v56-cal-btn" onclick="window.app.switchTab('wydarzenia')">
-                    ${_v56Icons.calSm} Dodaj do kalendarza
+                    ${_v57Icons.calSm} Dodaj do kalendarza
                   </button>
                 </div>
               </div>
@@ -1386,23 +1346,23 @@ window.HomeComponent = {
             <div class="tgn-v56-cal-next" onclick="window.app.switchTab('wydarzenia')">
               <div style="min-width:0;">
                 <span style="display:block; font-size:0.58rem; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:var(--tgn-lime);">Następny turniej</span>
-                <strong style="display:block; font-size:0.76rem; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v56Esc(cleanSecondTitle)}</strong>
-                <span style="font-size:0.64rem; color:#9ca3af;">${_v56Esc(secondEvent.date)} • Wolne miejsca: ${secondEvent.spotsLeft || 12}</span>
+                <strong style="display:block; font-size:0.76rem; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_v57Esc(cleanSecondTitle)}</strong>
+                <span style="font-size:0.64rem; color:#9ca3af;">${_v57Esc(secondEvent.date)} • Wolne miejsca: ${secondEvent.spotsLeft || 12}</span>
               </div>
-              <span style="color:var(--tgn-lime); flex-shrink:0; display:inline-flex;">${_v56Icons.chevron}</span>
+              <span style="color:var(--tgn-lime); flex-shrink:0; display:inline-flex;">${_v57Icons.chevron}</span>
             </div>
           </section>
 
-          <!-- SKLEP GOLFOWY (OSOBNO NA PC, DRUGA ZAKŁADKA NA TELEFONIE) -->
+          <!-- SKLEP GOLFOWY -->
           <section class="tgn-v56-panel tgn-area-shop ${isC2cActiveMobile ? 'tgn-v56-mob-hidden' : ''}">
             <div>
               <div class="tgn-v56-panel-head">
                 <h2 class="tgn-v56-panel-title">
-                  <span class="ico">${_v56Icons.cart}</span>
+                  <span class="ico">${_v57Icons.cart}</span>
                   Sklep Golfowy <small>— Wybrane produkty</small>
                 </h2>
                 <button type="button" class="tgn-v56-pill-btn" onclick="window.app.switchTab('sklep')">
-                  Zobacz sklep ${_v56Icons.arrow}
+                  Zobacz sklep ${_v57Icons.arrow}
                 </button>
               </div>
 
@@ -1415,9 +1375,9 @@ window.HomeComponent = {
             </div>
 
             <div class="tgn-v56-track-wrap">
-              <div class="tgn-v56-track" id="tgnV56ShopTrack">${shopCardsHTML}</div>
-              <button type="button" class="tgn-v56-next-btn" aria-label="Przewiń w prawo" onclick="window.HomeComponent.scrollTrack('tgnV56ShopTrack')">
-                ${_v56Icons.arrow}
+              <div class="tgn-v56-track" id="tgnV57ShopTrack">${shopCardsHTML}</div>
+              <button type="button" class="tgn-v56-next-btn" aria-label="Przewiń w prawo" onclick="window.HomeComponent.scrollTrack('tgnV57ShopTrack')">
+                ${_v57Icons.arrow}
               </button>
             </div>
           </section>
@@ -1427,7 +1387,7 @@ window.HomeComponent = {
             <div>
               <div class="tgn-v56-panel-head" style="margin-bottom:0.6rem;">
                 <h2 class="tgn-v56-panel-title">
-                  <span class="ico gold">${_v56Icons.trophy}</span>
+                  <span class="ico gold">${_v57Icons.trophy}</span>
                   Top Użytkownicy
                 </h2>
               </div>
@@ -1435,7 +1395,7 @@ window.HomeComponent = {
             </div>
 
             <button type="button" class="tgn-v56-rank-cta" onclick="window.app.switchTab('forum')">
-              Zobacz ranking ${_v56Icons.arrow}
+              Zobacz ranking ${_v57Icons.arrow}
             </button>
           </section>
 
@@ -1444,11 +1404,11 @@ window.HomeComponent = {
             <div>
               <div class="tgn-v56-panel-head" style="margin-bottom:0.6rem;">
                 <h2 class="tgn-v56-panel-title">
-                  <span class="ico">${_v56Icons.forum}</span>
+                  <span class="ico">${_v57Icons.forum}</span>
                   Forum Golfowe
                 </h2>
                 <button type="button" class="tgn-v56-pill-btn" onclick="window.app.switchTab('forum')">
-                  Zobacz wszystkie ${_v56Icons.arrow}
+                  Zobacz wszystkie ${_v57Icons.arrow}
                 </button>
               </div>
 
