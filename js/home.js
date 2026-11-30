@@ -1,8 +1,8 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v60.0 — ROYAL BOTTLE GREEN & CRISP WHITE
-   - Prawdziwa, głęboka butelkowa zieleń (#06291d / #0d4b36 / #167a56)
-   - Czysta biel + szampańskie złoto (#e6cc8f) zamiast wypranej szarości i neonu
-   - Nagłówek: Pasja. (biały) Sprzęt. (butelkowa zieleń) Społeczność. (biały)
+   MODUŁ STRONY GŁÓWNEJ TGN v60.1 — ROYAL BOTTLE GREEN + SOFT BACKLIGHT
+   - Nagłówek Hero w całości biały: „Pasja. Sprzęt. Społeczność.” z lekką poświatą
+   - Delikatne podświetlenie paneli, górnych krawędzi szkła, ikon i przycisków CTA
+   - Prawdziwa butelkowa zieleń (#041811 / #083324 / #0d4b36) + czysta biel
    - Pełne dopasowanie górnego paska na Stronie Głównej w 1 pliku
    ========================================================================= */
 
@@ -31,62 +31,71 @@
       --tgn-bottle-rich: #136b4c;
       --tgn-bottle-accent: #1d966b;
       --tgn-mint-soft: #9ce0c4;
+      --tgn-glow-soft: rgba(32, 163, 116, 0.28);
+      --tgn-glow-mint: rgba(156, 224, 196, 0.34);
       --tgn-champagne: #e6cc8f;
       --tgn-white: #ffffff;
-      --tgn-panel-border: rgba(156, 224, 196, 0.22);
+      --tgn-panel-border: rgba(156, 224, 196, 0.26);
       --tgn-hairline: rgba(255, 255, 255, 0.11);
     }
 
-    /* Głęboka butelkowa zieleń w tle całej strony */
+    /* Głęboka butelkowa zieleń z miękką poświatą w tle */
     body:has(.tgn-v60-wrap) {
       background-color: var(--tgn-bg-bottle) !important;
       background-image:
-        radial-gradient(ellipse 85% 48% at 50% 0%, rgba(19, 107, 76, 0.42) 0%, transparent 66%),
-        radial-gradient(ellipse 60% 45% at 92% 38%, rgba(22, 122, 86, 0.24) 0%, transparent 62%),
-        radial-gradient(ellipse 65% 48% at 10% 85%, rgba(13, 75, 54, 0.38) 0%, transparent 66%) !important;
+        radial-gradient(ellipse 85% 50% at 50% 0%, rgba(25, 138, 98, 0.46) 0%, transparent 66%),
+        radial-gradient(ellipse 60% 45% at 92% 38%, rgba(28, 150, 107, 0.28) 0%, transparent 62%),
+        radial-gradient(ellipse 65% 48% at 10% 85%, rgba(16, 94, 67, 0.42) 0%, transparent 66%) !important;
     }
 
-    /* Zharmonizowanie górnego paska z butelkową zielenią */
+    /* Zharmonizowanie górnego paska + delikatne podświetlenie logo i aktywnej zakładki */
     body:has(.tgn-v60-wrap) #tgnMainHeader.tgn-hdr-3d {
       background:
-        radial-gradient(ellipse 40% 120% at 10% 0%, rgba(22, 122, 86, 0.34), transparent 70%),
-        rgba(5, 29, 21, 0.88) !important;
-      border-bottom: 1px solid rgba(156, 224, 196, 0.18) !important;
+        radial-gradient(ellipse 42% 130% at 10% 0%, rgba(28, 150, 107, 0.38), transparent 70%),
+        rgba(5, 29, 21, 0.86) !important;
+      border-bottom: 1px solid rgba(156, 224, 196, 0.22) !important;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), 0 1px 18px rgba(29, 150, 107, 0.16) !important;
     }
     body:has(.tgn-v60-wrap) .tgn-hdr-emblem {
-      background: radial-gradient(circle at 35% 25%, rgba(29, 150, 107, 0.42), rgba(7, 42, 30, 0.98)) !important;
-      border-color: rgba(156, 224, 196, 0.62) !important;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+      background: radial-gradient(circle at 35% 25%, rgba(36, 173, 124, 0.48), rgba(7, 42, 30, 0.98)) !important;
+      border-color: rgba(156, 224, 196, 0.68) !important;
+      box-shadow: 0 0 18px rgba(32, 163, 116, 0.42), 0 4px 14px rgba(0, 0, 0, 0.4) !important;
     }
     body:has(.tgn-v60-wrap) .tgn-hdr-brand span,
     body:has(.tgn-v60-wrap) .tgn-hdr-user-meta span:not(.admin-tag) {
       color: var(--tgn-mint-soft) !important;
+      text-shadow: 0 0 10px rgba(156, 224, 196, 0.35) !important;
     }
     body:has(.tgn-v60-wrap) .tgn-hdr-avatar-ring:not(.is-admin) {
       border-color: var(--tgn-mint-soft) !important;
+      box-shadow: 0 0 12px rgba(156, 224, 196, 0.3) !important;
     }
     body:has(.tgn-v60-wrap) .tgn-hdr-online-dot {
-      background: #25b37f !important;
+      background: #28c28a !important;
+      box-shadow: 0 0 6px rgba(40, 194, 138, 0.8) !important;
     }
     body:has(.tgn-v60-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active {
       color: #ffffff !important;
+      text-shadow: 0 0 14px rgba(156, 224, 196, 0.45) !important;
     }
     body:has(.tgn-v60-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active svg {
       color: var(--tgn-mint-soft) !important;
-      filter: none !important;
+      filter: drop-shadow(0 0 7px rgba(156, 224, 196, 0.65)) !important;
     }
     body:has(.tgn-v60-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active::after {
-      background: var(--tgn-mint-soft) !important;
-      box-shadow: 0 0 10px rgba(156, 224, 196, 0.65) !important;
+      background: linear-gradient(90deg, transparent, var(--tgn-mint-soft), #ffffff, var(--tgn-mint-soft), transparent) !important;
+      box-shadow: 0 0 14px rgba(156, 224, 196, 0.85) !important;
     }
     @media (max-width: 919px) {
       body:has(.tgn-v60-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active {
         background: #ffffff !important;
         color: #083324 !important;
         border-color: #ffffff !important;
+        box-shadow: 0 0 14px rgba(156, 224, 196, 0.4) !important;
       }
       body:has(.tgn-v60-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active svg {
         color: #083324 !important;
+        filter: none !important;
       }
     }
 
@@ -113,7 +122,7 @@
       z-index: 2;
     }
 
-    /* 0. SUBTELNA GŁĘBIA BUTELKOWA W TLE */
+    /* 0. MIĘKKIE PODŚWIETLENIE W TLE */
     .tgn-v60-bg-fx {
       position: fixed;
       inset: 0;
@@ -124,32 +133,32 @@
     .tgn-v60-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(95px);
+      filter: blur(90px);
     }
     .tgn-v60-orb.orb-1 {
-      width: 580px; height: 440px;
-      top: 10%; left: -110px;
-      background: radial-gradient(circle, rgba(21, 122, 86, 0.42), transparent 72%);
+      width: 600px; height: 460px;
+      top: 8%; left: -110px;
+      background: radial-gradient(circle, rgba(28, 152, 108, 0.48), transparent 72%);
     }
     .tgn-v60-orb.orb-2 {
-      width: 540px; height: 440px;
-      top: 40%; right: -120px;
-      background: radial-gradient(circle, rgba(16, 102, 72, 0.34), transparent 70%);
+      width: 560px; height: 460px;
+      top: 38%; right: -120px;
+      background: radial-gradient(circle, rgba(22, 130, 92, 0.38), transparent 70%);
     }
     .tgn-v60-orb.orb-3 {
-      width: 620px; height: 380px;
-      bottom: -80px; left: 22%;
-      background: radial-gradient(circle, rgba(25, 134, 95, 0.28), transparent 72%);
+      width: 640px; height: 400px;
+      bottom: -80px; left: 20%;
+      background: radial-gradient(circle, rgba(32, 163, 116, 0.32), transparent 72%);
     }
     .tgn-v60-bg-waves {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.42;
+      opacity: 0.48;
     }
 
-    /* 1. HERO — BUTELKOWA GŁĘBIA + CIEPŁY BLASK */
+    /* 1. HERO — BUTELKOWA GŁĘBIA + DELIKATNA POŚWIATA */
     .tgn-v60-hero {
       position: relative;
       overflow: hidden;
@@ -186,8 +195,8 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 46% 62% at 64% 34%, rgba(255, 236, 200, 0.34) 0%, transparent 64%),
-        radial-gradient(ellipse 45% 55% at 14% 22%, rgba(19, 107, 76, 0.42) 0%, transparent 66%);
+        radial-gradient(ellipse 46% 62% at 64% 34%, rgba(255, 238, 206, 0.36) 0%, transparent 64%),
+        radial-gradient(ellipse 45% 55% at 14% 22%, rgba(25, 138, 98, 0.46) 0%, transparent 66%);
     }
     .tgn-v60-hero-vignette {
       position: absolute;
@@ -225,8 +234,10 @@
       letter-spacing: 2.8px;
       text-transform: uppercase;
       color: var(--tgn-mint-soft);
+      text-shadow: 0 0 14px rgba(156, 224, 196, 0.55);
       margin-bottom: 0.5rem;
     }
+    /* Cały nagłówek w czystej bieli z miękkim podświetleniem */
     .tgn-v60-hero-h1 {
       font-size: clamp(2.15rem, 3.6vw, 3.2rem);
       font-weight: 800;
@@ -235,20 +246,19 @@
       color: #ffffff;
       margin: 0 0 1.4rem 0;
       text-transform: none !important;
-      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 0 26px rgba(156, 224, 196, 0.32), 0 4px 20px rgba(0, 0, 0, 0.65);
     }
-    /* „Sprzęt.” — wyrazista, szlachetna butelkowa zieleń */
     .tgn-v60-hero-h1 span {
-      color: #20a374;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+      color: #ffffff;
+      text-shadow: 0 0 28px rgba(156, 224, 196, 0.45), 0 4px 20px rgba(0, 0, 0, 0.65);
     }
     .tgn-v60-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
 
-    /* Główny przycisk — głęboka aksamitna butelkowa zieleń + biały napis */
+    /* Główny przycisk z miękkim podświetleniem butelkowym */
     .tgn-v60-cta-pill {
-      background: linear-gradient(135deg, #167a56, #0b4a33);
+      background: linear-gradient(135deg, #198760, #0c5239);
       color: #ffffff;
-      border: 1px solid rgba(156, 224, 196, 0.45);
+      border: 1px solid rgba(156, 224, 196, 0.58);
       border-radius: 999px;
       padding: 0.76rem 1.58rem;
       font-size: 0.87rem;
@@ -257,13 +267,19 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 0 26px rgba(32, 163, 116, 0.48),
+        0 10px 26px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
     .tgn-v60-cta-pill:hover {
       transform: translateY(-2px);
-      background: linear-gradient(135deg, #1d966b, #0f6143);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(135deg, #20a374, #106949);
+      box-shadow:
+        0 0 34px rgba(156, 224, 196, 0.55),
+        0 14px 30px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .tgn-v60-members {
@@ -273,9 +289,10 @@
       background: rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 0.28rem 0.88rem 0.28rem 0.34rem;
       border-radius: 999px;
+      box-shadow: 0 0 18px rgba(29, 150, 107, 0.2);
     }
     .tgn-v60-avatars { display: flex; align-items: center; }
     .tgn-v60-avatars img {
@@ -290,14 +307,14 @@
       font-style: italic;
       font-size: 2.25rem;
       color: rgba(255, 255, 255, 0.94);
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 0 20px rgba(156, 224, 196, 0.38), 0 4px 18px rgba(0, 0, 0, 0.65);
       transform: rotate(-7deg);
       pointer-events: none;
       margin-bottom: 0.4rem;
       white-space: nowrap;
     }
 
-    /* 2. PASEK 5 MODUŁÓW — SZKLANE KAFELKI W BUTELKOWEJ ZIELENI */
+    /* 2. PASEK 5 MODUŁÓW — DELIKATNE PODŚWIETLENIE KAFELKÓW I IKON */
     .tgn-v60-dock {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -310,11 +327,14 @@
     }
 
     .tgn-v60-dock-card {
-      background: linear-gradient(158deg, rgba(14, 72, 52, 0.86), rgba(7, 39, 28, 0.94));
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 50%, rgba(32, 163, 116, 0.24), transparent 62%),
+        linear-gradient(158deg, rgba(14, 72, 52, 0.86), rgba(7, 39, 28, 0.94));
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(156, 224, 196, 0.24);
-      border-top-color: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(156, 224, 196, 0.3);
+      border-top-color: rgba(255, 255, 255, 0.36);
       border-radius: 15px;
       padding: 0.9rem 1rem;
       display: flex;
@@ -323,23 +343,33 @@
       gap: 0.7rem;
       cursor: pointer;
       min-width: 0;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.45),
+        0 0 22px rgba(29, 150, 107, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
     .tgn-v60-dock-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.55);
-      background: linear-gradient(158deg, rgba(19, 98, 70, 0.94), rgba(9, 52, 37, 0.98));
+      border-color: rgba(255, 255, 255, 0.62);
+      background:
+        radial-gradient(circle at 18% 50%, rgba(40, 194, 138, 0.34), transparent 65%),
+        linear-gradient(158deg, rgba(19, 98, 70, 0.94), rgba(9, 52, 37, 0.98));
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.52),
+        0 0 28px rgba(156, 224, 196, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
     .tgn-v60-dock-left { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
     .tgn-v60-dock-ico {
       width: 38px; height: 38px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(156, 224, 196, 0.35);
+      border: 1px solid rgba(156, 224, 196, 0.45);
       color: #ffffff;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(156, 224, 196, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
-    .tgn-v60-dock-ico svg { width: 20px; height: 20px; }
+    .tgn-v60-dock-ico svg { width: 20px; height: 20px; filter: drop-shadow(0 0 7px rgba(156, 224, 196, 0.55)); }
     .tgn-v60-dock-txt { min-width: 0; }
     .tgn-v60-dock-txt strong { display: block; font-size: 0.87rem; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgn-v60-dock-txt span { display: block; font-size: 0.68rem; color: #c4dfd4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -368,26 +398,43 @@
     .tgn-v60-mob-subbar { display: none; }
     .tgn-v60-desk-only  { display: inline-flex; }
 
-    /* Panele w głębokiej butelkowej zieleni */
+    /* Panele w głębokiej butelkowej zieleni z subtelnym podświetleniem od góry */
     .tgn-v60-panel {
       position: relative;
       background:
-        radial-gradient(ellipse 65% 55% at 0% 0%, rgba(29, 150, 107, 0.18), transparent 58%),
+        radial-gradient(ellipse 65% 55% at 0% 0%, rgba(32, 163, 116, 0.24), transparent 58%),
         linear-gradient(166deg, rgba(12, 62, 45, 0.86) 0%, rgba(6, 33, 24, 0.94) 100%);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--tgn-panel-border);
-      border-top-color: rgba(255, 255, 255, 0.24);
+      border-top-color: rgba(255, 255, 255, 0.3);
       border-radius: 18px;
       padding: 1.15rem 1.25rem;
-      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 20px 44px -14px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(25, 138, 98, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
       min-width: 0; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between;
       box-sizing: border-box;
     }
+    /* Miękka linia świetlna wzdłuż górnej krawędzi szkła */
+    .tgn-v60-panel::before,
+    .tgn-v60-cal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(156, 224, 196, 0.72), rgba(255, 255, 255, 0.8), rgba(156, 224, 196, 0.72), transparent);
+      z-index: 4;
+      pointer-events: none;
+    }
+
     .tgn-v60-panel.rank-rich {
       background:
-        radial-gradient(ellipse 80% 70% at 96% 96%, rgba(25, 134, 95, 0.36) 0%, transparent 72%),
+        radial-gradient(ellipse 80% 70% at 96% 96%, rgba(32, 163, 116, 0.42) 0%, transparent 72%),
         linear-gradient(166deg, rgba(12, 62, 45, 0.88) 0%, rgba(6, 33, 24, 0.95) 100%);
     }
 
@@ -401,11 +448,11 @@
       font-size: 1rem !important; font-weight: 700 !important; text-transform: none !important;
       letter-spacing: -0.2px !important; color: #ffffff !important; margin: 0 !important;
     }
-    .tgn-v60-panel-title .ico { color: var(--tgn-mint-soft); display: inline-flex; }
-    .tgn-v60-panel-title .ico.champagne { color: var(--tgn-champagne); }
+    .tgn-v60-panel-title .ico { color: var(--tgn-mint-soft); display: inline-flex; filter: drop-shadow(0 0 8px rgba(156, 224, 196, 0.55)); }
+    .tgn-v60-panel-title .ico.champagne { color: var(--tgn-champagne); filter: drop-shadow(0 0 8px rgba(230, 204, 143, 0.5)); }
     .tgn-v60-panel-title small { font-size: 0.8rem; font-weight: 400; color: #b7d6ca; }
 
-    /* Białe szklane pigułki nawigacyjne */
+    /* Białe szklane pigułki nawigacyjne z delikatnym podświetleniem na hover */
     .tgn-v60-pill-btn {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.32);
@@ -419,33 +466,46 @@
       align-items: center;
       gap: 5px;
       white-space: nowrap;
-      transition: background 0.18s, color 0.18s, border-color 0.18s;
+      transition: background 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s;
     }
-    .tgn-v60-pill-btn:hover { background: #ffffff; color: #083324; border-color: #ffffff; }
+    .tgn-v60-pill-btn:hover {
+      background: #ffffff;
+      color: #083324;
+      border-color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+    }
     .tgn-v60-pill-btn.bottle {
-      background: rgba(22, 122, 86, 0.48);
-      border-color: rgba(156, 224, 196, 0.5);
+      background: rgba(22, 122, 86, 0.5);
+      border-color: rgba(156, 224, 196, 0.55);
       color: #ffffff;
+      box-shadow: 0 0 14px rgba(32, 163, 116, 0.25);
     }
-    .tgn-v60-pill-btn.bottle:hover { background: #1d966b; border-color: #ffffff; }
+    .tgn-v60-pill-btn.bottle:hover {
+      background: #1d966b;
+      border-color: #ffffff;
+      box-shadow: 0 0 20px rgba(156, 224, 196, 0.45);
+    }
 
     /* Przełącznik mobilny */
     .tgn-v60-switch {
       display: inline-flex; background: rgba(4, 24, 17, 0.6);
-      border: 1px solid rgba(156, 224, 196, 0.22); border-radius: 999px; padding: 3px; gap: 2px;
+      border: 1px solid rgba(156, 224, 196, 0.25); border-radius: 999px; padding: 3px; gap: 2px;
     }
     .tgn-v60-sw-btn {
       background: transparent; border: none; color: #c4dfd4; font-size: 0.7rem;
       font-weight: 700; padding: 0.28rem 0.8rem; border-radius: 999px; cursor: pointer;
       transition: 0.18s; white-space: nowrap;
     }
-    .tgn-v60-sw-btn.active { background: #ffffff; color: #083324; font-weight: 800; }
+    .tgn-v60-sw-btn.active {
+      background: #ffffff; color: #083324; font-weight: 800;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+    }
 
-    /* 4. KARTY PRODUKTÓW & GIEŁDY C2C — BUTELKOWY DÓŁ + ŚWIEŻE BIAŁE STUDIO */
+    /* 4. KARTY PRODUKTÓW & GIEŁDY C2C — BUTELKOWY DÓŁ + DELIKATNA POŚWIATA */
     .tgn-v60-track-wrap { position: relative; display: flex; align-items: center; flex: 1; }
     .tgn-v60-track {
       display: flex; gap: 0.78rem; overflow-x: auto; scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; padding: 2px 2px 4px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; padding: 4px 2px 6px;
     }
     .tgn-v60-track::-webkit-scrollbar { display: none; }
 
@@ -454,7 +514,7 @@
       min-width: 150px;
       scroll-snap-align: start;
       background: linear-gradient(180deg, #0e4a35 0%, #07291d 100%);
-      border: 1px solid rgba(156, 224, 196, 0.24);
+      border: 1px solid rgba(156, 224, 196, 0.28);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
@@ -463,13 +523,13 @@
       cursor: pointer;
       position: relative;
       box-sizing: border-box;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 14px rgba(25, 138, 98, 0.14);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .tgn-v60-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.55);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.52);
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.52), 0 0 24px rgba(156, 224, 196, 0.28);
     }
 
     .tgn-v60-img-stage {
@@ -523,27 +583,30 @@
       background: #ffffff; border: none; color: #093b29;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.28);
       transition: 0.18s;
     }
-    .tgn-v60-circle-act:hover { background: var(--tgn-mint-soft); color: #05261a; transform: scale(1.07); }
+    .tgn-v60-circle-act:hover { background: var(--tgn-mint-soft); color: #05261a; transform: scale(1.07); box-shadow: 0 0 16px rgba(156, 224, 196, 0.55); }
 
     .tgn-v60-next-btn {
       position: absolute; right: -6px; width: 34px; height: 34px; border-radius: 50%;
       background: #ffffff; border: none; color: #093b29;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48); z-index: 3; transition: 0.18s;
+      cursor: pointer; box-shadow: 0 0 16px rgba(156, 224, 196, 0.35), 0 8px 20px rgba(0, 0, 0, 0.48);
+      z-index: 3; transition: 0.18s;
     }
     .tgn-v60-next-btn:hover { background: var(--tgn-mint-soft); transform: scale(1.06); }
 
-    /* 5. KALENDARZ 2027 — BUTELKOWE TŁO + BIAŁA KARTA DATY */
+    /* 5. KALENDARZ 2027 — BUTELKOWE TŁO + PODŚWIETLENIE + BIAŁA KARTA DATY */
     .tgn-v60-cal-card {
       position: relative;
       border: 1px solid var(--tgn-panel-border);
-      border-top-color: rgba(255, 255, 255, 0.26);
+      border-top-color: rgba(255, 255, 255, 0.3);
       border-radius: 18px;
       padding: 1.15rem 1.25rem;
-      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65);
+      box-shadow:
+        0 20px 44px -14px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(25, 138, 98, 0.2);
       display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
       overflow: hidden; box-sizing: border-box;
       background: #083324;
@@ -551,12 +614,14 @@
     .tgn-v60-cal-bg {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: 82% 65%;
-      filter: contrast(1.08) saturate(1.05) brightness(0.9);
+      filter: contrast(1.08) saturate(1.05) brightness(0.92);
       z-index: 0;
     }
     .tgn-v60-cal-overlay {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(110deg, rgba(6, 36, 26, 0.95) 0%, rgba(10, 52, 37, 0.84) 52%, rgba(10, 52, 37, 0.36) 100%);
+      background:
+        radial-gradient(circle at 86% 62%, rgba(32, 163, 116, 0.24), transparent 52%),
+        linear-gradient(110deg, rgba(6, 36, 26, 0.95) 0%, rgba(10, 52, 37, 0.84) 52%, rgba(10, 52, 37, 0.36) 100%);
     }
     .tgn-v60-cal-card > *:not(.tgn-v60-cal-bg):not(.tgn-v60-cal-overlay) { position: relative; z-index: 2; }
 
@@ -565,7 +630,7 @@
       width: 68px; min-width: 68px; border-radius: 14px;
       background: #ffffff;
       padding: 0.52rem 0.3rem; text-align: center;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.24), 0 10px 22px rgba(0, 0, 0, 0.35);
     }
     .tgn-v60-date-dow { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.8px; color: #477362; }
     .tgn-v60-date-num { font-size: 1.55rem; font-weight: 900; color: #07291d; line-height: 1.08; margin: 2px 0; }
@@ -576,22 +641,23 @@
     .tgn-v60-cal-loc { display: flex; align-items: flex-start; gap: 5px; font-size: 0.73rem; color: #dceee7; margin-bottom: 0.85rem; line-height: 1.35; }
     .tgn-v60-cal-loc svg { color: var(--tgn-mint-soft); flex-shrink: 0; margin-top: 2px; }
     .tgn-v60-cal-btn {
-      background: linear-gradient(135deg, #167a56, #0b4a33);
-      color: #ffffff; border: 1px solid rgba(156, 224, 196, 0.48); border-radius: 999px;
+      background: linear-gradient(135deg, #198760, #0c5239);
+      color: #ffffff; border: 1px solid rgba(156, 224, 196, 0.58); border-radius: 999px;
       padding: 0.5rem 1.08rem; font-size: 0.74rem; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); transition: 0.18s;
+      box-shadow: 0 0 22px rgba(32, 163, 116, 0.42), 0 8px 18px rgba(0, 0, 0, 0.35);
+      transition: 0.18s;
     }
-    .tgn-v60-cal-btn:hover { background: #ffffff; color: #07291d; border-color: #ffffff; }
+    .tgn-v60-cal-btn:hover { background: #ffffff; color: #07291d; border-color: #ffffff; box-shadow: 0 0 24px rgba(255, 255, 255, 0.4); }
 
     .tgn-v60-cal-next {
       background: rgba(4, 24, 17, 0.62); backdrop-filter: blur(10px);
-      border: 1px solid rgba(156, 224, 196, 0.24);
+      border: 1px solid rgba(156, 224, 196, 0.28);
       border-radius: 12px; padding: 0.6rem 0.78rem;
       display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
-      cursor: pointer; transition: border-color 0.18s, background 0.18s;
+      cursor: pointer; transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
     }
-    .tgn-v60-cal-next:hover { border-color: #ffffff; background: rgba(13, 75, 54, 0.72); }
+    .tgn-v60-cal-next:hover { border-color: #ffffff; background: rgba(13, 75, 54, 0.74); box-shadow: 0 0 18px rgba(156, 224, 196, 0.25); }
 
     /* 6. TOP UŻYTKOWNICY */
     .tgn-v60-rank-list { display: flex; flex-direction: column; margin-bottom: 0.85rem; }
@@ -602,7 +668,8 @@
     .tgn-v60-rank-row:first-child { border-top: none; }
     .tgn-v60-rank-row.me {
       margin-top: 0.25rem; padding: 0.52rem 0.65rem; border-top: none; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(156, 224, 196, 0.4);
+      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(156, 224, 196, 0.45);
+      box-shadow: 0 0 16px rgba(32, 163, 116, 0.22);
     }
     .tgn-v60-rank-left { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
     .tgn-v60-rank-num { font-size: 0.84rem; font-weight: 700; color: #dceee7; width: 18px; text-align: center; }
@@ -614,7 +681,7 @@
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
       transition: 0.18s; margin-top: auto;
     }
-    .tgn-v60-rank-cta:hover { background: #ffffff; color: #07291d; }
+    .tgn-v60-rank-cta:hover { background: #ffffff; color: #07291d; box-shadow: 0 0 18px rgba(255, 255, 255, 0.35); }
 
     /* 7. FORUM GOLFOWE */
     .tgn-v60-ftabs { display: flex; align-items: center; gap: 0.45rem; overflow-x: auto; scrollbar-width: none; margin-bottom: 0.7rem; }
@@ -625,7 +692,10 @@
       cursor: pointer; white-space: nowrap; transition: 0.18s;
     }
     .tgn-v60-ftab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
-    .tgn-v60-ftab.active { background: #ffffff; color: #083324; font-weight: 800; }
+    .tgn-v60-ftab.active {
+      background: #ffffff; color: #083324; font-weight: 800;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.32);
+    }
 
     .tgn-v60-flist { display: flex; flex-direction: column; }
     .tgn-v60-frow {
@@ -634,7 +704,7 @@
       cursor: pointer; border-radius: 10px; transition: background 0.16s; min-width: 0;
     }
     .tgn-v60-frow:first-child { border-top: none; }
-    .tgn-v60-frow:hover { background: rgba(255, 255, 255, 0.07); }
+    .tgn-v60-frow:hover { background: rgba(255, 255, 255, 0.08); }
     .tgn-v60-frow-left { display: flex; align-items: center; gap: 0.82rem; min-width: 0; flex: 1; }
     .tgn-v60-fthumb { width: 60px; height: 38px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.24); }
     .tgn-v60-fbody { min-width: 0; flex: 1; }
@@ -645,7 +715,7 @@
     .tgn-v60-fstat { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; color: #c4dfd4; font-weight: 500; }
     .tgn-v60-fbadge { font-size: 0.65rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; min-width: 64px; text-align: center; }
     .tgn-v60-fbadge.hot { background: #c4622d; color: #ffffff; }
-    .tgn-v60-fbadge.new { background: #136b4c; color: #ffffff; border: 1px solid rgba(156, 224, 196, 0.5); }
+    .tgn-v60-fbadge.new { background: #136b4c; color: #ffffff; border: 1px solid rgba(156, 224, 196, 0.55); box-shadow: 0 0 10px rgba(32, 163, 116, 0.3); }
     .tgn-v60-fbadge.std { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
 
     /* 8. MODAL WYRÓŻNIANIA C2C */
@@ -656,8 +726,9 @@
     }
     .tgn-prom-modal {
       width: 100%; max-width: 500px; max-height: 90dvh; overflow-y: auto;
-      background: #083324; border: 1px solid rgba(156, 224, 196, 0.38);
-      border-radius: 18px; padding: 1.2rem 1.3rem; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.88);
+      background: #083324; border: 1px solid rgba(156, 224, 196, 0.45);
+      border-radius: 18px; padding: 1.2rem 1.3rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.88), 0 0 32px rgba(32, 163, 116, 0.28);
     }
     .tgn-prom-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; background: rgba(4, 24, 17, 0.65); padding: 0.25rem; border-radius: 10px; margin: 0.75rem 0 0.9rem; }
     .tgn-prom-tab { background: transparent; border: none; color: #b7d6ca; padding: 0.46rem; border-radius: 7px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
@@ -668,24 +739,24 @@
     .tgn-prom-grid select option { background: #083324; color: #fff; }
     .tgn-prom-bag-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 0.6rem 0.75rem; margin-bottom: 0.45rem; }
 
-    /* 9. PŁYWAJĄCY DYMEK AI & CZAT (BUTELKOWA ZIELEŃ + BIEL) */
+    /* 9. PŁYWAJĄCY DYMEK AI & CZAT */
     #tgnFloatingAiBtn {
       position: fixed !important; bottom: 16px !important; left: 16px !important;
       background: linear-gradient(135deg, #0d4b36, #07291d) !important; color: #ffffff !important;
-      border: 1px solid rgba(156, 224, 196, 0.48) !important; border-radius: 999px !important;
+      border: 1px solid rgba(156, 224, 196, 0.55) !important; border-radius: 999px !important;
       padding: 0.52rem 0.98rem !important; font-size: 0.75rem !important; font-weight: 700 !important;
       display: none; align-items: center !important; gap: 7px !important; cursor: pointer !important;
       z-index: 8600 !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55) !important;
-      transition: transform 0.18s !important;
+      box-shadow: 0 0 22px rgba(32, 163, 116, 0.35), 0 10px 26px rgba(0, 0, 0, 0.55) !important;
+      transition: transform 0.18s, box-shadow 0.18s !important;
     }
-    #tgnFloatingAiBtn:hover { transform: translateY(-2px) !important; border-color: #ffffff !important; }
-    .tgn-ai-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tgn-mint-soft); flex-shrink: 0; }
+    #tgnFloatingAiBtn:hover { transform: translateY(-2px) !important; border-color: #ffffff !important; box-shadow: 0 0 26px rgba(156, 224, 196, 0.48), 0 12px 28px rgba(0, 0, 0, 0.6) !important; }
+    .tgn-ai-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tgn-mint-soft); box-shadow: 0 0 8px rgba(156, 224, 196, 0.9); flex-shrink: 0; }
     #tgnFloatingAiPopup {
       position: fixed !important; bottom: 68px !important; left: 16px !important;
       width: 360px; max-width: calc(100vw - 24px);
-      background: #083324; border: 1px solid rgba(156, 224, 196, 0.36);
-      border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      background: #083324; border: 1px solid rgba(156, 224, 196, 0.42);
+      border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 28px rgba(32, 163, 116, 0.25);
       z-index: 9500 !important; display: none; flex-direction: column; overflow: hidden;
     }
     .tgn-ai-pop-head { padding: 0.75rem 0.95rem; background: rgba(4, 24, 17, 0.6); border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; }
@@ -749,7 +820,8 @@
         min-height: 152px;
         padding: 1.05rem 1.05rem 1.15rem;
         border-radius: 16px;
-        border: 1px solid rgba(156, 224, 196, 0.24);
+        border: 1px solid rgba(156, 224, 196, 0.28);
+        box-shadow: 0 0 24px rgba(25, 138, 98, 0.22);
       }
       .tgn-v60-hero-ribbon { height: 70px; }
       .tgn-v60-eyebrow { font-size: 0.58rem; letter-spacing: 1.6px; margin-bottom: 0.25rem; }
@@ -1206,7 +1278,7 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v60.0 (ROYAL BOTTLE GREEN)
+// 3. RENDERER STRONY GŁÓWNEJ v60.1 (ROYAL BOTTLE GREEN + SOFT BACKLIGHT)
 // =========================================================================
 window.HomeComponent = {
   forumTab: 'NEW',
@@ -1413,7 +1485,7 @@ window.HomeComponent = {
     setTimeout(() => window.FloatingAiWidget && window.FloatingAiWidget.sync(), 20);
 
     return `
-      <!-- Głębokie tło w butelkowej zieleni -->
+      <!-- Głębokie tło w butelkowej zieleni z miękkim podświetleniem -->
       <div class="tgn-v60-bg-fx" aria-hidden="true">
         <div class="tgn-v60-orb orb-1"></div>
         <div class="tgn-v60-orb orb-2"></div>
@@ -1422,12 +1494,14 @@ window.HomeComponent = {
           <defs>
             <linearGradient id="tgnBottleWave" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#9ce0c4" stop-opacity="0"/>
-              <stop offset="38%" stop-color="#9ce0c4" stop-opacity="0.38"/>
-              <stop offset="72%" stop-color="#ffffff" stop-opacity="0.22"/>
+              <stop offset="38%" stop-color="#9ce0c4" stop-opacity="0.45"/>
+              <stop offset="72%" stop-color="#ffffff" stop-opacity="0.28"/>
               <stop offset="100%" stop-color="#9ce0c4" stop-opacity="0"/>
             </linearGradient>
+            <filter id="tgnBottleGlow"><feGaussianBlur stdDeviation="3.5"/></filter>
           </defs>
-          <path d="M-80,230 C260,360 540,120 940,260 C1180,345 1320,245 1520,170" fill="none" stroke="url(#tgnBottleWave)" stroke-width="1.6"/>
+          <path d="M-80,230 C260,360 540,120 940,260 C1180,345 1320,245 1520,170" fill="none" stroke="url(#tgnBottleWave)" stroke-width="4" filter="url(#tgnBottleGlow)"/>
+          <path d="M-80,230 C260,360 540,120 940,260 C1180,345 1320,245 1520,170" fill="none" stroke="url(#tgnBottleWave)" stroke-width="1.4"/>
           <path d="M-60,640 C300,510 680,770 1080,595 C1280,505 1400,565 1520,515" fill="none" stroke="url(#tgnBottleWave)" stroke-width="1.4"/>
         </svg>
       </div>
@@ -1443,12 +1517,14 @@ window.HomeComponent = {
             <defs>
               <linearGradient id="tgnHeroBottleRib" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#9ce0c4" stop-opacity="0.06"/>
-                <stop offset="35%" stop-color="#9ce0c4" stop-opacity="0.5"/>
-                <stop offset="70%" stop-color="#ffffff" stop-opacity="0.38"/>
-                <stop offset="100%" stop-color="#9ce0c4" stop-opacity="0.1"/>
+                <stop offset="35%" stop-color="#9ce0c4" stop-opacity="0.58"/>
+                <stop offset="70%" stop-color="#ffffff" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#9ce0c4" stop-opacity="0.12"/>
               </linearGradient>
+              <filter id="tgnRibSoftGlow"><feGaussianBlur stdDeviation="3.5"/></filter>
             </defs>
-            <path d="M-40,118 C280,145 560,34 980,94 C1200,125 1350,76 1480,44" fill="none" stroke="url(#tgnHeroBottleRib)" stroke-width="1.6"/>
+            <path d="M-40,118 C280,145 560,34 980,94 C1200,125 1350,76 1480,44" fill="none" stroke="url(#tgnHeroBottleRib)" stroke-width="4.5" filter="url(#tgnRibSoftGlow)"/>
+            <path d="M-40,118 C280,145 560,34 980,94 C1200,125 1350,76 1480,44" fill="none" stroke="url(#tgnHeroBottleRib)" stroke-width="1.5"/>
           </svg>
 
           <div class="tgn-v60-hero-inner">
