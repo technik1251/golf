@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#070f14">
+  <meta name="theme-color" content="#04140e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TGN Golf">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <title>TGN Global Golf – Oficjalny Sklep Golfowy, Komis CPO & Forum</title>
   <link rel="stylesheet" href="./style.css?v=52.0">
 </head>
@@ -241,5 +247,31 @@
   <script src="./js/market.js?v=43.0"></script>
   <script src="./js/home.js?v=76.0"></script>
   <script src="./js/app.js?v=56.0"></script>
+
+  <!-- Rejestracja PWA (Manifest + Service Worker) -->
+  <script>
+    let tgnDeferredPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      tgnDeferredPrompt = e;
+    });
+
+    window.installTgnPwa = async function () {
+      if (tgnDeferredPrompt) {
+        tgnDeferredPrompt.prompt();
+        await tgnDeferredPrompt.userChoice;
+        tgnDeferredPrompt = null;
+      } else if (window.app && typeof window.app.showToast === 'function') {
+        window.app.showToast('Aby zainstalować: otwórz menu przeglądarki (⋮) lub Udostępnij → „Dodaj do ekranu głównego”.');
+      }
+    };
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
