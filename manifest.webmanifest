@@ -1,0 +1,26 @@
+{
+  "name": "TGN Global Golf",
+  "short_name": "TGN Golf",
+  "description": "Pasja. Sprzęt. Społeczność. Sklep Pro Shop, Giełda C2C, Forum i Moja Torba 3D.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04140e",
+  "theme_color": "#04140e",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
