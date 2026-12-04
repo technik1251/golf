@@ -10,17 +10,17 @@
   <meta name="apple-mobile-web-app-title" content="TGN Golf">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <title>TGN Global Golf – Oficjalny Sklep Golfowy, Komis CPO & Forum</title>
+  <title>TGN Global Golf – Pro Shop, Giełda C2C & Forum</title>
   <link rel="stylesheet" href="./style.css?v=52.0">
 </head>
 <body>
 
-  <!-- Pasek górny 3D (v55.0 — bez Torby, Czatu i CMS na pasku) -->
+  <!-- Pasek górny 3D -->
   <header id="tgnMainHeader" class="tgn-hdr-3d">
     <div class="tgn-hdr-inner">
 
       <!-- 1. Logo 3D z emblematem golfisty -->
-      <div class="tgn-hdr-logo" id="logoBtn" title="Strona Główna TGN">
+      <div class="tgn-hdr-logo" id="logoBtn" title="TGN Global Golf">
         <div class="tgn-hdr-emblem" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <circle cx="13.5" cy="5.2" r="2" fill="#a3ff6e"/>
@@ -36,7 +36,7 @@
         </div>
       </div>
 
-      <!-- 2. Główna nawigacja (czysta: Start, Sklep, Forum, Giełda, Kalendarz + Więcej) -->
+      <!-- 2. Główna nawigacja (Start, Sklep, Forum, Giełda, Kalendarz + Więcej: Pola) -->
       <nav id="mainNav" class="tgn-hdr-nav" style="display:none;">
         <button type="button" class="tgn-nav-btn active" data-tab="home">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -63,7 +63,7 @@
           <span>Kalendarz</span>
         </button>
 
-        <!-- Rozwijane "Więcej" na komputerze (Pola i Skup CPO) -->
+        <!-- Rozwijane "Więcej" na komputerze (Atlas Pól) -->
         <div class="tgn-nav-more-wrap">
           <button type="button" id="tgnMoreToggleBtn" class="tgn-nav-btn tgn-more-trigger" onclick="event.stopPropagation(); window.HeaderUI && window.HeaderUI.toggleMenu('more')">
             <span>Więcej</span>
@@ -74,25 +74,17 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
               <span>Pola w Polsce (Atlas 25)</span>
             </button>
-            <button type="button" class="tgn-dd-item" data-tab="cpo" onclick="window.HeaderUI.goTab('cpo')">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span>Wyceń swój kij (Skup CPO)</span>
-            </button>
           </div>
         </div>
 
-        <!-- Bezpośrednie skróty w pasku mobilnym -->
+        <!-- Bezpośredni skrót Pola w pasku mobilnym -->
         <button type="button" class="tgn-nav-btn tgn-mob-only-tab" data-tab="pola">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
           <span>Pola</span>
         </button>
-        <button type="button" class="tgn-nav-btn tgn-mob-only-tab" data-tab="cpo">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <span>Skup CPO</span>
-        </button>
       </nav>
 
-      <!-- 3. Prawa strona: wyszukiwarka 3D, koszyk (tylko w Sklepie), powiadomienia i profil -->
+      <!-- 3. Prawa strona: przełącznik PL/EN/DE + wyszukiwarka + profil -->
       <div id="headerRightInfo" class="tgn-hdr-right">
         <span class="tgn-hdr-guest-tag">Pro Shop & Społeczność</span>
       </div>
@@ -177,34 +169,17 @@
   <footer id="mainFooter" style="display:none; background:rgba(6, 14, 18, 0.96); border-top:1px solid var(--glass-border); padding:1.5rem 2rem; margin-top:2rem; font-size:0.75rem; color:var(--text-muted);">
     <div style="max-width:1550px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
       <div>
-        <strong style="color:var(--text-main);">TGN GLOBAL GOLF POLSKA – Pro Shop, Komis CPO & Społeczność</strong><br>
+        <strong style="color:var(--text-main);">TGN GLOBAL GOLF POLSKA – Pro Shop, Giełda C2C & Społeczność</strong><br>
         <span>Bezpieczne płatności: BLIK • Przelewy24 • Visa / Mastercard • Dostawa: Kurier DPD Dłużyca / InPost Paczkomaty</span>
       </div>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
         <a href="javascript:void(0)" style="color:var(--accent); text-decoration:none;" onclick="window.app && window.app.openLegalModal('REGULAMIN')">📜 Regulamin Sklepu i Forum</a>
         <a href="javascript:void(0)" style="color:var(--accent); text-decoration:none;" onclick="window.app && window.app.openLegalModal('ZWROTY')">🔄 Zwroty i Reklamacje (14 dni)</a>
         <a href="javascript:void(0)" style="color:var(--accent); text-decoration:none;" onclick="window.app && window.app.openLegalModal('RODO')">🔒 Polityka Prywatności (RODO)</a>
-        <a href="javascript:void(0)" style="color:var(--gold); text-decoration:none;" onclick="window.app && window.app.openLegalModal('KONTAKT')">📞 Kontakt & Serwis Fittingu</a>
+        <a href="javascript:void(0)" style="color:var(--gold); text-decoration:none;" onclick="window.app && window.app.openLegalModal('KONTAKT')">📞 Kontakt & Obsługa Sklepu</a>
       </div>
     </div>
   </footer>
-
-  <!-- Modal AI Gapping Assistant -->
-  <div id="aiModalOverlay" class="modal-overlay">
-    <div class="ai-popup-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 0.8rem;">
-        <h3 style="color: var(--gold); font-size: 0.95rem; text-transform:uppercase;">🌟 Rekomendacja Fittingu AI – Sezon 2026/2027</h3>
-        <span style="cursor:pointer; color:var(--text-muted); font-size:1.2rem;" onclick="window.app && window.app.closeAiModal()">✕</span>
-      </div>
-      <p style="font-size: 0.82rem; color: var(--text-main); line-height: 1.55; margin-bottom: 1rem;">
-        Analiza Twojej torby (HCP 12.4, Swing 96 mph) wykazała lukę dystansową 15m pomiędzy Pitching Wedge a Sand Wedge.<br><br>
-        Rekomendowany zakup: <strong>Gap Wedge 52° (Titleist Vokey SM10 lub Cleveland RTX 6 ZipCore)</strong>. Możesz obniżyć cenę zakupu oddając swój nieużywany sprzęt w rozliczeniu Trade-In.
-      </p>
-      <button type="button" class="btn-action" style="background: rgba(250,204,21,0.16); border-color: var(--gold); color: var(--gold);" onclick="window.app && window.app.closeAiModal(); window.app && window.app.switchTab('sklep'); window.StoreComponent && window.StoreComponent.setCategory('WEDGE');">
-        [ PRZEJDŹ DO DZIAŁU WEDGE 52° W SKLEPIE ]
-      </button>
-    </div>
-  </div>
 
   <!-- Modal powiększenia zdjęcia kija HD -->
   <div id="photoZoomModal" class="modal-overlay" onclick="window.app && window.app.closePhotoZoom()">
@@ -237,7 +212,8 @@
 
   <div id="toast">Powiadomienie</div>
 
-  <!-- Ładowanie modułów produkcyjnych TGN v55.0 -->
+  <!-- Ładowanie modułów produkcyjnych TGN -->
+  <script src="./js/i18n.js?v=1.1"></script>
   <script src="./js/data.js?v=43.0"></script>
   <script src="./js/profile.js?v=55.0"></script>
   <script src="./js/courses.js?v=43.0"></script>
@@ -245,7 +221,7 @@
   <script src="./js/store.js?v=43.0"></script>
   <script src="./js/forum.js?v=43.0"></script>
   <script src="./js/market.js?v=43.0"></script>
-  <script src="./js/home.js?v=76.0"></script>
+  <script src="./js/home.js?v=78.0"></script>
   <script src="./js/app.js?v=56.0"></script>
 
   <!-- Rejestracja PWA (Manifest + Service Worker) -->
