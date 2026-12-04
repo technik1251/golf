@@ -1,9 +1,8 @@
 /* =========================================================================
-   MODUŁ STRONY GŁÓWNEJ TGN v78.0 — MARKETPLACE + FORUM + PRO SHOP (PL/EN/DE)
-   - Usunięta wycena AI oraz skup używanych kijów (CPO / Trade-In)
-   - Pasek 5 modułów: Sklep | Giełda C2C | Forum | Pola | Moja Torba 3D
-   - Dolny blok promujący Giełdę Graczy C2C obok Pola Miesiąca (Modry Las)
-   - Dymek w lewym dolnym rogu jako czysty Czat Live graczy i wsparcia
+   MODUŁ STRONY GŁÓWNEJ TGN v78.1 — MARKETPLACE + FORUM + PRO SHOP (PL/EN/DE)
+   - Usunięty zbędny przycisk „Forum Golfowe” z karty Giełdy Graczy C2C
+   - Symetryczne dolne karty (po jednym złotym CTA) + poprawiony dolny odstęp
+     na mobile pod pływającym przyciskiem Czat Live
    ========================================================================= */
 
 (function loadPremiumFontsAndStylesV78() {
@@ -29,14 +28,14 @@
     'tgnHomeV68Styles', 'tgnHomeV69Styles', 'tgnHomeV70Styles',
     'tgnHomeV71Styles', 'tgnHomeV72Styles', 'tgnHomeV73Styles',
     'tgnHomeV74Styles', 'tgnHomeV75Styles', 'tgnHomeV76Styles',
-    'tgnHomeV77Styles', 'tgnHomeV78Styles'
+    'tgnHomeV77Styles', 'tgnHomeV78Styles', 'tgnHomeV781Styles'
   ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.remove();
   });
 
   const style = document.createElement('style');
-  style.id = 'tgnHomeV78Styles';
+  style.id = 'tgnHomeV781Styles';
   style.textContent = `
     :root {
       --tgn-bg-bottle: #04140e;
@@ -854,7 +853,7 @@
 
     @media (max-width: 768px) {
       #appContainer:has(.tgn-v78-wrap) { padding: 0.5rem 0.68rem 2.2rem !important; }
-      .tgn-v78-wrap { gap: 0.88rem; padding: 0 0 4.5rem !important; }
+      .tgn-v78-wrap { gap: 0.88rem; padding: 0 0 5.5rem !important; }
       .tgn-v78-bento { gap: 0.88rem; }
 
       .tgn-v78-hero {
@@ -1228,7 +1227,7 @@ window.FloatingAiWidget = {
 };
 
 // =========================================================================
-// 3. RENDERER STRONY GŁÓWNEJ v78.0 (MARKETPLACE + FORUM + PRO SHOP)
+// 3. RENDERER STRONY GŁÓWNEJ v78.1 (MARKETPLACE + FORUM + PRO SHOP)
 // =========================================================================
 window.HomeComponent = {
   forumTab: 'NEW',
@@ -1691,7 +1690,7 @@ window.HomeComponent = {
         <!-- 4. DOLNA SEKCJA FLAGOWA: GIEŁDA GRACZY C2C + POLE MIESIĄCA -->
         <section class="tgn-v78-bottom-duo">
 
-          <!-- Giełda Graczy C2C (zamiast skupu CPO) -->
+          <!-- Giełda Graczy C2C -->
           <div class="tgn-v78-feature-card">
             <div>
               <span class="tgn-v78-feat-kicker">${_v78Icons.trade} ${_v78T('mkt_kicker')}</span>
@@ -1714,12 +1713,9 @@ window.HomeComponent = {
               </div>
             </div>
 
-            <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+            <div>
               <button type="button" class="tgn-v78-cta-gold sm" onclick="window.app.switchTab('marketplace')">
                 ${_v78T('mkt_btn')} ${_v78Icons.arrow}
-              </button>
-              <button type="button" class="tgn-v78-glass-pill" style="padding:0.48rem 1.02rem;" onclick="window.app.switchTab('forum')">
-                ${_v78T('forum_title')}
               </button>
             </div>
           </div>
