@@ -19,16 +19,38 @@
   <header id="tgnMainHeader" class="tgn-hdr-3d">
     <div class="tgn-hdr-inner">
 
-      <!-- 1. Logo 3D z emblematem golfisty -->
+      <!-- 1. Logo 3D TGN Global Golf -->
       <div class="tgn-hdr-logo" id="logoBtn" title="TGN Global Golf">
-        <div class="tgn-hdr-emblem" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <circle cx="13.5" cy="5.2" r="2" fill="#a3ff6e"/>
-            <path d="M12.2 8.2L9.4 13.4L11.6 15.2L10.4 20.5" stroke="#a3ff6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M12.2 8.8L15.8 11.4L14.2 15.6L16.5 20.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M9.6 10.6L5.5 4.8L8.4 3.4" stroke="#7ef249" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="18.2" cy="19.8" r="1.4" fill="#ffffff"/>
-          </svg>
+        <div class="tgn-hdr-emblem" aria-hidden="true" style="width:40px; height:40px; min-width:40px; padding:0; overflow:hidden; border-radius:11px; background:#04140e; border:1.5px solid rgba(204,164,84,0.72); box-shadow:0 4px 14px rgba(0,0,0,0.45), 0 0 14px rgba(204,164,84,0.22); display:flex; align-items:center; justify-content:center;">
+          <img
+            src="./logo.png"
+            alt="TGN Global Golf"
+            data-step="0"
+            style="width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.12);"
+            onerror="
+              const s = Number(this.dataset.step || 0);
+              if (s === 0) { this.dataset.step = '1'; this.src = './icon-192.png'; }
+              else if (s === 1) { this.dataset.step = '2'; this.src = './icon-512.png'; }
+              else {
+                this.style.display = 'none';
+                if (this.nextElementSibling) this.nextElementSibling.style.display = 'flex';
+              }
+            "
+          >
+          <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:radial-gradient(circle at 30% 25%, #0f4430, #04140e);">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+              <defs>
+                <linearGradient id="tgnGoldCrestGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f6e3ac"/>
+                  <stop offset="50%" stop-color="#cca454"/>
+                  <stop offset="100%" stop-color="#9b762d"/>
+                </linearGradient>
+              </defs>
+              <circle cx="20" cy="20" r="17.5" stroke="url(#tgnGoldCrestGrad)" stroke-width="1.6"/>
+              <path d="M13 27L27 13M27 27L13 13" stroke="url(#tgnGoldCrestGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+              <text x="20" y="23.5" text-anchor="middle" fill="url(#tgnGoldCrestGrad)" font-family="Georgia, serif" font-weight="700" font-size="11.5" letter-spacing="0.6">TGN</text>
+            </svg>
+          </div>
         </div>
         <div class="tgn-hdr-brand">
           <strong>TGN</strong>
@@ -213,7 +235,7 @@
   <div id="toast">Powiadomienie</div>
 
   <!-- Ładowanie modułów produkcyjnych TGN -->
-  <script src="./js/i18n.js?v=1.2"></script>
+  <script src="./js/i18n.js?v=1.3"></script>
   <script src="./js/data.js?v=43.0"></script>
   <script src="./js/profile.js?v=55.0"></script>
   <script src="./js/courses.js?v=43.0"></script>
