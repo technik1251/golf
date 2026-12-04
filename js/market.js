@@ -1,30 +1,35 @@
 /* =========================================================================
-   MODUŁ MARKETPLACE C2C v52.0 — ALLEGRO / VINTED / OLX / FB MARKETPLACE UX
-   - Zamiast darmowego wyróżniania: pełny system „Dodaj do obserwowanych” (♡ / ♥)
-     z dedykowaną zakładką „Obserwowane” i licznikiem na żywo
-   - Zakładki: Wszystkie oferty | ♥ Obserwowane | Moje ogłoszenia
-   - Filtry OLX/Allegro: wyszukiwarka, kategorie, cena Od–Do (zł), stan, sortowanie
-   - Karta ogłoszenia (Vinted / FB Marketplace): propozycja ceny na czat,
-     wiadomość 1:1, informacje o wysyłce/odbiorze oraz profil sprzedawcy
-   - Płatne wyróżnienie na Stronę Główną (19 zł / 7 dni) przy wystawianiu
-     lub w zakładce „Moje ogłoszenia”
+   MODUŁ MARKETPLACE C2C v53.0 — MATCHED ROYAL BOTTLE & SMOKED STUDIO EDITION
+   - 100% wizualnej spójności ze Stroną Główną (home.js v79.0):
+     * Przydymione studio szmaragdowo-platynowe za zdjęciami (zero białych kwadratów)
+     * Górny refleks świetlny (::before) i wielotonowy gradient butelkowej zieleni
+     * Animowany połysk (shimmer) na złotych przyciskach CTA
+     * Wyłącznie eleganckie ikony wektorowe SVG zamiast surowych emoji
+   - Zakładki Allegro/Vinted/OLX: Wszystkie oferty | ♥ Obserwowane | Moje ogłoszenia
+   - Dopracowana karta ogłoszenia (bez ucinania przycisków na telefonie)
    ========================================================================= */
 
-(function loadMarketStylesV52() {
+(function loadMarketStylesV53() {
   [
     'tgnMarketV50Styles',
     'tgnMarketV501Styles',
     'tgnMarketV51Styles',
-    'tgnMarketV52Styles'
+    'tgnMarketV52Styles',
+    'tgnMarketV53Styles'
   ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.remove();
   });
 
   const style = document.createElement('style');
-  style.id = 'tgnMarketV52Styles';
+  style.id = 'tgnMarketV53Styles';
   style.textContent = `
-    /* Aktywna zakładka Giełda w górnym menu — spójne złoto */
+    @keyframes tgnExGoldShimmer {
+      0% { transform: translateX(-150%) skewX(-22deg); }
+      48%, 100% { transform: translateX(270%) skewX(-22deg); }
+    }
+
+    /* Zharmonizowanie aktywnej zakładki Giełda w górnym menu */
     body:has(.tgn-ex-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active {
       background: linear-gradient(135deg, #f5df9e, #cca454) !important;
       color: #061d14 !important;
@@ -49,28 +54,35 @@
       box-sizing: border-box;
     }
 
-    /* 1. BANER GIEŁDY + ZAKŁADKI ALLEGRO/OLX */
+    /* =====================================================================
+       1. BANER GIEŁDY + ZAKŁADKI (SPÓJNY Z PANELAMI STRONY GŁÓWNEJ)
+       ===================================================================== */
     .tgn-ex-banner {
       position: relative;
       overflow: hidden;
       border-radius: 18px;
       padding: 1.25rem 1.5rem 1.1rem;
       background:
-        radial-gradient(ellipse 55% 90% at 92% 20%, rgba(204, 164, 84, 0.16), transparent 62%),
-        radial-gradient(ellipse 60% 80% at 8% 95%, rgba(18, 108, 76, 0.34), transparent 66%),
-        linear-gradient(162deg, rgba(11, 46, 33, 0.94) 0%, rgba(4, 20, 14, 0.98) 100%);
+        radial-gradient(ellipse 60% 50% at 0% 0%, rgba(24, 128, 90, 0.2), transparent 58%),
+        radial-gradient(ellipse 55% 85% at 94% 15%, rgba(204, 164, 84, 0.14), transparent 62%),
+        linear-gradient(166deg, rgba(11, 46, 33, 0.92) 0%, rgba(5, 24, 17, 0.98) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(204, 164, 84, 0.28);
-      border-top-color: rgba(245, 223, 158, 0.4);
-      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.72);
+      border-top-color: rgba(245, 223, 158, 0.38);
+      box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.68), 0 0 24px rgba(18, 108, 76, 0.14);
       display: flex;
       flex-direction: column;
       gap: 0.95rem;
     }
-    .tgn-ex-banner::before {
+    .tgn-ex-banner::before,
+    .tgn-ex-sidebar::before,
+    .tgn-ex-modal::before {
       content: "";
       position: absolute;
-      top: 0; left: 15%; right: 15%; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(204, 164, 84, 0.6), rgba(243, 246, 244, 0.7), rgba(204, 164, 84, 0.6), transparent);
+      top: 0; left: 16%; right: 16%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(204, 164, 84, 0.55), rgba(243, 246, 244, 0.65), rgba(204, 164, 84, 0.55), transparent);
+      z-index: 4;
       pointer-events: none;
     }
 
@@ -85,7 +97,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 0.65rem;
+      font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 2.3px;
       text-transform: uppercase;
@@ -96,7 +108,7 @@
       content: "";
       width: 16px;
       height: 1px;
-      background: #cca454;
+      background: linear-gradient(90deg, #9b762d, #f5df9e);
     }
     .tgn-ex-title {
       font-family: 'Playfair Display', Georgia, serif !important;
@@ -114,26 +126,39 @@
       line-height: 1.38;
     }
 
+    /* Złoty przycisk CTA z animowanym połyskiem (identyczny z home.js) */
     .tgn-ex-cta-gold {
-      background: linear-gradient(135deg, #f6e3ac 0%, #d3ab59 50%, #a37b2e 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f6e3ac 0%, #d3ab59 48%, #a37b2e 100%);
       color: #061d14;
-      border: 1px solid rgba(255, 245, 214, 0.82);
+      border: 1px solid rgba(255, 245, 214, 0.8);
       border-radius: 999px;
-      padding: 0.62rem 1.32rem;
-      font-size: 0.81rem;
+      padding: 0.64rem 1.35rem;
+      font-size: 0.82rem;
       font-weight: 800;
+      letter-spacing: 0.15px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       white-space: nowrap;
-      box-shadow: 0 0 22px rgba(211, 171, 89, 0.32), 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 250, 232, 0.78);
-      transition: transform 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 0 24px rgba(211, 171, 89, 0.34), 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 250, 232, 0.78);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
       flex-shrink: 0;
+    }
+    .tgn-ex-cta-gold::after {
+      content: "";
+      position: absolute;
+      top: -10%; bottom: -10%; left: 0; width: 44%;
+      background: linear-gradient(90deg, transparent, rgba(255, 252, 238, 0.56), transparent);
+      animation: tgnExGoldShimmer 4.8s infinite ease-in-out;
+      pointer-events: none;
     }
     .tgn-ex-cta-gold:hover {
       transform: translateY(-2px);
       filter: brightness(1.07);
+      box-shadow: 0 0 34px rgba(246, 227, 172, 0.52), 0 12px 24px rgba(0, 0, 0, 0.52);
     }
 
     /* Zakładki widoku: Wszystkie | Obserwowane | Moje ogłoszenia */
@@ -141,7 +166,7 @@
       display: flex;
       align-items: center;
       gap: 0.45rem;
-      border-top: 1px solid rgba(223, 232, 227, 0.12);
+      border-top: 1px solid rgba(223, 232, 227, 0.11);
       padding-top: 0.78rem;
       overflow-x: auto;
       scrollbar-width: none;
@@ -184,7 +209,9 @@
       color: #f5df9e;
     }
 
-    /* 2. UKŁAD 2-PANELOWY (LEWY PANEL FILTRÓW ALLEGRO/OLX + GALERIA) */
+    /* =====================================================================
+       2. UKŁAD 2-PANELOWY (LEWY PANEL FILTRÓW + GALERIA)
+       ===================================================================== */
     .tgn-ex-layout {
       display: grid;
       grid-template-columns: 272px minmax(0, 1fr);
@@ -195,7 +222,10 @@
     .tgn-ex-sidebar {
       position: sticky;
       top: 76px;
-      background: linear-gradient(166deg, rgba(11, 46, 33, 0.9) 0%, rgba(5, 24, 17, 0.97) 100%);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 50% at 0% 0%, rgba(24, 128, 90, 0.18), transparent 58%),
+        linear-gradient(166deg, rgba(11, 46, 33, 0.9) 0%, rgba(5, 24, 17, 0.97) 100%);
       border: 1px solid rgba(223, 232, 227, 0.16);
       border-top-color: rgba(223, 232, 227, 0.24);
       border-radius: 18px;
@@ -258,7 +288,6 @@
       border-color: rgba(204, 164, 84, 0.4);
     }
 
-    /* Zakres ceny Od - Do (OLX / Allegro) */
     .tgn-ex-price-inputs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -289,7 +318,7 @@
       display: flex;
       align-items: center;
       gap: 0.52rem;
-      background: rgba(11, 46, 33, 0.86);
+      background: linear-gradient(166deg, rgba(11, 46, 33, 0.88) 0%, rgba(5, 24, 17, 0.95) 100%);
       border: 1px solid rgba(223, 232, 227, 0.16);
       border-radius: 14px;
       padding: 0.52rem 0.68rem;
@@ -384,7 +413,9 @@
       font-weight: 800;
     }
 
-    /* 3. KARTY OGŁOSZEŃ C2C (STYL VINTED / ALLEGRO / OLX) */
+    /* =====================================================================
+       3. KARTY OGŁOSZEŃ C2C — SMOKED EMERALD STUDIO (IDENTYCZNE JAK HOME.JS)
+       ===================================================================== */
     .tgn-ex-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -401,12 +432,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.54);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
     }
     .tgn-ex-card.is-featured {
       border-color: rgba(204, 164, 84, 0.55);
+      border-top-color: rgba(245, 223, 158, 0.72);
       box-shadow: 0 16px 34px rgba(0, 0, 0, 0.6), 0 0 20px rgba(204, 164, 84, 0.14);
     }
     .tgn-ex-card:hover {
@@ -415,64 +447,69 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.66), 0 0 24px rgba(245, 223, 158, 0.2);
     }
 
+    /* Przydymione studio szmaragdowo-platynowe (spójne z home.js v79) */
     .tgn-ex-stage {
       position: relative;
       width: 100%;
       height: 196px;
-      padding: 10px;
-      box-sizing: border-box;
-      background: linear-gradient(180deg, rgba(16, 66, 47, 0.95) 0%, rgba(8, 36, 25, 0.98) 100%);
-      border-bottom: 1px solid rgba(204, 164, 84, 0.24);
+      background: radial-gradient(ellipse 72% 68% at 50% 45%, #b6c4bd 0%, #6f887c 56%, #1f3c30 100%);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(204, 164, 84, 0.3);
+      box-shadow: inset 0 0 28px rgba(4, 20, 14, 0.58);
     }
-    .tgn-ex-photo-mat {
+    .tgn-ex-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 20, 14, 0.14) 0%, transparent 32%, rgba(5, 24, 17, 0.36) 100%);
+      pointer-events: none;
+    }
+    .tgn-ex-stage img.studio-cutout {
       width: 100%;
       height: 100%;
-      border-radius: 11px;
-      background: radial-gradient(circle at 50% 45%, #f4f6f5 0%, #dfe6e2 100%);
-      border: 1px solid rgba(245, 223, 158, 0.35);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      object-fit: contain;
+      padding: 10px;
+      mix-blend-mode: multiply;
+      filter: contrast(1.13) brightness(1.05);
+      transition: transform 0.28s ease;
     }
-    .tgn-ex-photo-mat img {
+    .tgn-ex-stage img.photo-cover {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.28s ease;
     }
-    .tgn-ex-card:hover .tgn-ex-photo-mat img { transform: scale(1.06); }
+    .tgn-ex-card:hover .tgn-ex-stage img { transform: scale(1.07); }
 
     .tgn-ex-badge-feat {
       position: absolute;
-      top: 15px;
-      left: 15px;
+      top: 9px;
+      left: 9px;
       z-index: 2;
       background: linear-gradient(135deg, #f6e3ac 0%, #cca454 100%);
       color: #061d14;
       border: 1px solid rgba(255, 250, 232, 0.85);
-      font-size: 0.61rem;
+      font-size: 0.62rem;
       font-weight: 900;
       letter-spacing: 0.3px;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
-    /* Przycisk „Dodaj do obserwowanych” (♡ / ♥) na zdjęciu — jak w Vinted/OLX/Allegro */
     .tgn-ex-watch-fab {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 9px;
+      right: 9px;
       z-index: 3;
       width: 32px;
       height: 32px;
       border-radius: 50%;
       background: rgba(5, 24, 17, 0.88);
-      border: 1px solid rgba(223, 232, 227, 0.32);
+      border: 1px solid rgba(223, 232, 227, 0.3);
       color: #f3f6f4;
       display: flex;
       align-items: center;
@@ -494,21 +531,21 @@
 
     .tgn-ex-cond-chip {
       position: absolute;
-      bottom: 15px;
-      left: 15px;
+      bottom: 9px;
+      left: 9px;
       z-index: 2;
-      background: rgba(5, 24, 17, 0.9);
+      background: rgba(5, 24, 17, 0.92);
       color: #f5df9e;
-      border: 1px solid rgba(204, 164, 84, 0.55);
-      font-size: 0.64rem;
+      border: 1px solid rgba(204, 164, 84, 0.58);
+      font-size: 0.65rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       backdrop-filter: blur(6px);
     }
 
     .tgn-ex-body {
-      padding: 0.82rem 0.92rem 0.88rem;
+      padding: 0.84rem 0.94rem 0.9rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -520,12 +557,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.35rem;
-      font-size: 0.65rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.65px;
+      letter-spacing: 0.7px;
       color: #cca454;
-      margin-bottom: 0.18rem;
+      margin-bottom: 0.2rem;
     }
     .tgn-ex-kicker span:first-child {
       white-space: nowrap;
@@ -533,7 +570,7 @@
       text-overflow: ellipsis;
     }
     .tgn-ex-card-title {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: #ede7d8;
       line-height: 1.3;
@@ -547,14 +584,15 @@
     .tgn-ex-delivery-tag {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 0.67rem;
+      gap: 5px;
+      font-size: 0.68rem;
       color: #95ada1;
-      margin-top: 0.28rem;
+      margin-top: 0.3rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .tgn-ex-delivery-tag svg { color: #7fd1ae; flex-shrink: 0; }
 
     .tgn-ex-foot {
       padding-top: 0.58rem;
@@ -566,7 +604,7 @@
       margin-top: auto;
     }
     .tgn-ex-price {
-      font-size: 1.15rem;
+      font-size: 1.16rem;
       font-weight: 800;
       color: #f2da96;
       letter-spacing: -0.25px;
@@ -579,19 +617,29 @@
       flex-shrink: 0;
     }
     .tgn-ex-btn-msg {
-      background: linear-gradient(135deg, #f6e3ac 0%, #d3ab59 55%, #a37b2e 100%);
-      color: #061d14;
-      border: 1px solid rgba(255, 245, 214, 0.78);
+      background: rgba(204, 164, 84, 0.14);
+      border: 1px solid rgba(245, 223, 158, 0.48);
+      color: #ede7d8;
       border-radius: 999px;
-      padding: 0.36rem 0.78rem;
-      font-size: 0.72rem;
-      font-weight: 800;
+      padding: 0.38rem 0.82rem;
+      font-size: 0.73rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       white-space: nowrap;
+      transition: 0.18s;
     }
+    .tgn-ex-btn-msg svg { color: #f5df9e; transition: 0.18s; }
+    .tgn-ex-btn-msg:hover {
+      background: linear-gradient(135deg, #f5df9e, #cca454);
+      border-color: #f5df9e;
+      color: #061d14;
+      transform: translateY(-1px);
+    }
+    .tgn-ex-btn-msg:hover svg { color: #061d14; }
+
     .tgn-ex-btn-boost {
       background: rgba(204, 164, 84, 0.14);
       border: 1px solid rgba(204, 164, 84, 0.48);
@@ -603,117 +651,148 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .tgn-ex-btn-boost:hover {
-      background: rgba(204, 164, 84, 0.28);
-    }
+    .tgn-ex-btn-boost:hover { background: rgba(204, 164, 84, 0.28); }
 
-    /* 4. MODALE: KARTA OGŁOSZENIA (VINTED/OLX) + WYSTAWIANIE */
+    /* =====================================================================
+       4. KARTA OGŁOSZENIA (MODAL DOPASOWANY 1:1 DO STYLU PORTALU)
+       ===================================================================== */
     .tgn-ex-overlay {
       position: fixed;
       inset: 0;
       background: rgba(2, 12, 8, 0.86);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       z-index: 9995;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 0.85rem;
+      padding: 0.75rem;
     }
     .tgn-ex-modal {
+      position: relative;
       width: 100%;
-      max-width: 550px;
-      max-height: 90dvh;
+      max-width: 560px;
+      max-height: 92dvh;
       overflow-y: auto;
-      background: #07261b;
-      border: 1px solid rgba(204, 164, 84, 0.52);
-      border-radius: 18px;
-      padding: 1.25rem 1.35rem;
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.92);
+      background:
+        radial-gradient(ellipse 65% 45% at 0% 0%, rgba(24, 128, 90, 0.22), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 100% 0%, rgba(204, 164, 84, 0.14), transparent 60%),
+        linear-gradient(166deg, #0b3424 0%, #041710 100%);
+      border: 1px solid rgba(204, 164, 84, 0.44);
+      border-top-color: rgba(245, 223, 158, 0.65);
+      border-radius: 20px;
+      padding: 1.15rem 1.3rem 1.3rem;
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.92), 0 0 32px rgba(18, 108, 76, 0.22);
       color: #dce5e0;
+      box-sizing: border-box;
     }
-    .tgn-ex-detail-img {
+
+    .tgn-ex-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+    .tgn-ex-back-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(223, 232, 227, 0.22);
+      color: #ede7d8;
+      border-radius: 999px;
+      padding: 0.3rem 0.78rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .tgn-ex-back-pill:hover {
+      border-color: #f5df9e;
+      color: #f5df9e;
+    }
+    .tgn-ex-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(223, 232, 227, 0.24);
+      color: #f3f6f4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.16s;
+    }
+    .tgn-ex-close-btn:hover {
+      background: rgba(204, 164, 84, 0.24);
+      border-color: #f5df9e;
+      color: #f5df9e;
+    }
+
+    .tgn-ex-detail-title {
+      font-family: 'Playfair Display', Georgia, serif !important;
+      font-size: clamp(1.22rem, 2.3vw, 1.52rem);
+      font-weight: 700;
+      color: #f3f6f4;
+      margin: 0.2rem 0 0.75rem;
+      line-height: 1.22;
+    }
+
+    /* Przydymione studio szmaragdowe również w widoku szczegółów! */
+    .tgn-ex-detail-stage {
+      position: relative;
       width: 100%;
       height: 235px;
-      border-radius: 13px;
-      background: radial-gradient(circle at 50% 45%, #f4f6f5 0%, #dfe6e2 100%);
-      border: 1px solid rgba(204, 164, 84, 0.4);
+      border-radius: 15px;
+      background: radial-gradient(ellipse 72% 68% at 50% 45%, #b6c4bd 0%, #6f887c 56%, #1f3c30 100%);
+      border: 1px solid rgba(204, 164, 84, 0.42);
+      box-shadow: inset 0 0 32px rgba(4, 20, 14, 0.62), 0 12px 26px rgba(0, 0, 0, 0.45);
       overflow: hidden;
-      margin: 0.75rem 0 0.9rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .tgn-ex-detail-img img {
+    .tgn-ex-detail-stage img.studio-cutout {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 14px;
+      mix-blend-mode: multiply;
+      filter: contrast(1.13) brightness(1.05);
+    }
+    .tgn-ex-detail-stage img.photo-cover {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .tgn-ex-specs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.48rem;
-      margin: 0.75rem 0;
-    }
-    .tgn-ex-spec-box {
-      background: rgba(4, 20, 14, 0.68);
-      border: 1px solid rgba(223, 232, 227, 0.14);
-      border-radius: 10px;
-      padding: 0.48rem 0.65rem;
-    }
-    .tgn-ex-spec-box span {
-      display: block;
-      font-size: 0.63rem;
-      text-transform: uppercase;
-      color: #95ada1;
-      font-weight: 700;
-    }
-    .tgn-ex-spec-box strong {
-      display: block;
-      font-size: 0.82rem;
-      color: #f3f6f4;
-      margin-top: 2px;
-    }
 
-    /* Sekcja „Zaproponuj cenę” (jak w Vinted / FB Marketplace) */
-    .tgn-ex-offer-bar {
+    .tgn-ex-price-bar {
       display: flex;
-      gap: 0.45rem;
-      background: rgba(4, 20, 14, 0.72);
-      border: 1px solid rgba(223, 232, 227, 0.18);
-      border-radius: 12px;
-      padding: 0.45rem;
-      margin-bottom: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.78rem;
+      border-bottom: 1px solid rgba(223, 232, 227, 0.12);
     }
-    .tgn-ex-offer-bar input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: #f3f6f4;
-      font-size: 0.82rem;
-      padding: 0 0.5rem;
-      outline: none;
-      min-width: 0;
-    }
-    .tgn-ex-offer-bar button {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(245, 223, 158, 0.45);
-      color: #f5df9e;
-      border-radius: 9px;
-      padding: 0.44rem 0.85rem;
-      font-size: 0.75rem;
+    .tgn-ex-detail-price {
+      font-size: 1.62rem;
       font-weight: 800;
-      cursor: pointer;
+      color: #f2da96;
+      letter-spacing: -0.35px;
       white-space: nowrap;
-    }
-    .tgn-ex-offer-bar button:hover {
-      background: rgba(204, 164, 84, 0.22);
     }
 
     .tgn-ex-watch-outline {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(223, 232, 227, 0.25);
-      color: #f3f6f4;
+      color: #ede7d8;
       border-radius: 999px;
-      padding: 0.62rem 1rem;
-      font-size: 0.78rem;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -721,12 +800,90 @@
       justify-content: center;
       gap: 6px;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: 0.16s;
     }
-    .tgn-ex-watch-outline.watched {
-      background: rgba(24, 92, 64, 0.7);
+    .tgn-ex-watch-outline:hover {
       border-color: #f5df9e;
       color: #f5df9e;
+    }
+    .tgn-ex-watch-outline.watched {
+      background: rgba(18, 94, 66, 0.62);
+      border-color: #f5df9e;
+      color: #f5df9e;
+    }
+
+    .tgn-ex-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin: 0.82rem 0;
+    }
+    .tgn-ex-spec-box {
+      background: rgba(4, 20, 14, 0.66);
+      border: 1px solid rgba(223, 232, 227, 0.14);
+      border-radius: 11px;
+      padding: 0.52rem 0.68rem;
+    }
+    .tgn-ex-spec-box span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #95ada1;
+      font-weight: 700;
+    }
+    .tgn-ex-spec-box span svg { color: #cca454; }
+    .tgn-ex-spec-box strong {
+      display: block;
+      font-size: 0.81rem;
+      color: #f3f6f4;
+      margin-top: 3px;
+      line-height: 1.28;
+    }
+
+    /* Pasek propozycji ceny w stylistyce butelkowej zieleni ze złotem */
+    .tgn-ex-offer-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(4, 20, 14, 0.74);
+      border: 1px solid rgba(204, 164, 84, 0.28);
+      border-radius: 12px;
+      padding: 0.38rem 0.42rem 0.38rem 0.75rem;
+      margin-bottom: 0.72rem;
+    }
+    .tgn-ex-offer-bar:focus-within { border-color: #f5df9e; }
+    .tgn-ex-offer-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #f3f6f4;
+      font-size: 0.84rem;
+      font-weight: 700;
+      outline: none;
+      min-width: 0;
+    }
+    .tgn-ex-offer-btn {
+      background: rgba(204, 164, 84, 0.16);
+      border: 1px solid rgba(245, 223, 158, 0.48);
+      color: #f5df9e;
+      border-radius: 9px;
+      padding: 0.46rem 0.88rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: 0.16s;
+    }
+    .tgn-ex-offer-btn:hover {
+      background: rgba(204, 164, 84, 0.3);
+      border-color: #f5df9e;
     }
 
     .tgn-ex-tabs {
@@ -822,10 +979,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.62rem;
       }
-      .tgn-ex-grid.cols-2 .tgn-ex-stage { height: 132px; padding: 7px; }
-      .tgn-ex-grid.cols-2 .tgn-ex-badge-feat { top: 11px; left: 11px; font-size: 0.54rem; padding: 2px 6px; }
-      .tgn-ex-grid.cols-2 .tgn-ex-watch-fab { top: 10px; right: 10px; width: 27px; height: 27px; }
-      .tgn-ex-grid.cols-2 .tgn-ex-cond-chip { bottom: 11px; left: 11px; font-size: 0.56rem; padding: 2px 6px; }
+      .tgn-ex-grid.cols-2 .tgn-ex-stage { height: 136px; }
+      .tgn-ex-grid.cols-2 .tgn-ex-badge-feat { top: 7px; left: 7px; font-size: 0.54rem; padding: 2px 6px; }
+      .tgn-ex-grid.cols-2 .tgn-ex-watch-fab { top: 7px; right: 7px; width: 27px; height: 27px; }
+      .tgn-ex-grid.cols-2 .tgn-ex-cond-chip { bottom: 7px; left: 7px; font-size: 0.56rem; padding: 2px 6px; }
       .tgn-ex-grid.cols-2 .tgn-ex-body { padding: 0.62rem 0.66rem 0.68rem; gap: 0.42rem; }
       .tgn-ex-grid.cols-2 .tgn-ex-kicker { font-size: 0.56rem; }
       .tgn-ex-grid.cols-2 .tgn-ex-kicker span:last-child { display: none; }
@@ -837,6 +994,11 @@
 
       .tgn-ex-grid.cols-1 { grid-template-columns: 1fr; gap: 0.82rem; }
       .tgn-ex-grid.cols-1 .tgn-ex-stage { height: 195px; }
+
+      .tgn-ex-modal { padding: 0.95rem 1rem 1.1rem; border-radius: 16px; }
+      .tgn-ex-detail-stage { height: 195px; }
+      .tgn-ex-detail-price { font-size: 1.38rem; }
+      .tgn-ex-watch-outline { padding: 0.44rem 0.8rem; font-size: 0.72rem; }
       .tgn-ex-form-grid { grid-template-columns: 1fr; }
     }
   `;
@@ -861,6 +1023,27 @@ const _exFallback = (name) => {
   return 'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=600&q=80';
 };
 
+/* Zdjęcia z katalogu bez własnego URL blendujemy w studio; zdjęcia z pleneru/telefonu pokazujemy naturalnie */
+const _exImgClass = (item, resolvedUrl) => {
+  const custom = String(item.imgUrl || '').trim();
+  const url = String(resolvedUrl || '').toLowerCase();
+  if (custom || url.includes('unsplash.com') || url.startsWith('data:')) {
+    return 'photo-cover';
+  }
+  return 'studio-cutout';
+};
+
+const _exIcons = {
+  msg: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  handshake: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>`,
+  pkg: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg>`,
+  pin: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  shield: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  user: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  back: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+  close: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`
+};
+
 const _exHeartSvg = (filled) => filled
   ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`
   : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
@@ -871,7 +1054,7 @@ const _exTxt = (key) => {
     pl: {
       eyebrow: 'TGN PRIVATE EXCHANGE',
       title: 'Giełda Sprzętu C2C',
-      sub: 'Kupuj, sprzedawaj i negocjuj ceny bezpośrednio z golfistami — jak na Allegro, Vinted i OLX.',
+      sub: 'Kupuj, sprzedawaj i negocjuj ceny bezpośrednio z golfistami — bez prowizji pośredników.',
       add_btn: '+ Wystaw ogłoszenie',
       tab_all: 'Wszystkie oferty',
       tab_watch: 'Obserwowane',
@@ -897,18 +1080,18 @@ const _exTxt = (key) => {
       cond_90: '9/10 i wyżej',
       feat_badge: '★ WYRÓŻNIONE',
       delivery_tag: 'InPost / Kurier DPD • Odbiór',
-      watch_add: 'Dodaj do obserwowanych',
-      watch_added: 'W obserwowanych',
+      back_btn: 'Giełda C2C',
+      watch_short: 'Obserwuj',
+      watch_added: 'Obserwowane',
       msg_btn: 'Napisz',
       msg_full: 'Napisz wiadomość',
-      offer_ph: 'Zaproponuj swoją cenę (PLN)...',
+      offer_ph: 'Twoja propozycja (zł)...',
       offer_btn: 'Złóż ofertę',
-      boost_buy: 'Kup wyróżnienie (19 zł)',
+      boost_buy: 'Wyróżnij (19 zł)',
       boost_active: '★ Wyróżnione',
-      empty_watch: 'Nie masz jeszcze żadnych obserwowanych ogłoszeń. Kliknij serduszko ♡ przy wybranym kiju.',
+      empty_watch: 'Nie masz jeszcze żadnych obserwowanych ogłoszeń. Kliknij serduszko przy wybranym kiju.',
       empty_mine: 'Nie wystawiłeś jeszcze żadnego sprzętu. Kliknij „+ Wystaw ogłoszenie”.',
       empty: 'Brak ogłoszeń spełniających wybrane kryteria.',
-      d_cat: 'Kategoria',
       d_cond: 'Stan',
       d_city: 'Lokalizacja',
       d_seller: 'Sprzedawca',
@@ -930,7 +1113,7 @@ const _exTxt = (key) => {
     en: {
       eyebrow: 'TGN PRIVATE EXCHANGE',
       title: 'C2C Golf Marketplace',
-      sub: 'Buy, sell, and make price offers directly with fellow golfers.',
+      sub: 'Buy, sell, and negotiate prices directly with fellow golfers — 0% commission.',
       add_btn: '+ Post listing',
       tab_all: 'All listings',
       tab_watch: 'Watchlist',
@@ -956,18 +1139,18 @@ const _exTxt = (key) => {
       cond_90: '9/10 & up',
       feat_badge: '★ FEATURED',
       delivery_tag: 'Courier / Locker • Pickup',
-      watch_add: 'Add to watchlist',
+      back_btn: 'C2C Market',
+      watch_short: 'Watch',
       watch_added: 'Watching',
       msg_btn: 'Message',
       msg_full: 'Message seller',
-      offer_ph: 'Make an offer (PLN)...',
+      offer_ph: 'Your offer (PLN)...',
       offer_btn: 'Send offer',
-      boost_buy: 'Buy boost (19 PLN)',
+      boost_buy: 'Boost (19 PLN)',
       boost_active: '★ Featured',
-      empty_watch: 'Your watchlist is empty. Tap the heart ♡ on any listing to save it here.',
+      empty_watch: 'Your watchlist is empty. Tap the heart icon on any listing to save it here.',
       empty_mine: 'You have not posted any listings yet. Tap "+ Post listing".',
       empty: 'No listings match your selected filters.',
-      d_cat: 'Category',
       d_cond: 'Condition',
       d_city: 'Location',
       d_seller: 'Seller',
@@ -989,7 +1172,7 @@ const _exTxt = (key) => {
     de: {
       eyebrow: 'TGN PRIVATE EXCHANGE',
       title: 'C2C Golf-Börse',
-      sub: 'Kaufen, verkaufen und Preisvorschläge senden — direkt unter Golfern.',
+      sub: 'Kaufen, verkaufen und Preisvorschläge senden — 0% Provision unter Golfern.',
       add_btn: '+ Inserieren',
       tab_all: 'Alle Inserate',
       tab_watch: 'Merkliste',
@@ -1015,18 +1198,18 @@ const _exTxt = (key) => {
       cond_90: '9/10 & besser',
       feat_badge: '★ TOP',
       delivery_tag: 'Paketversand • Abholung',
-      watch_add: 'Auf die Merkliste',
+      back_btn: 'C2C-Börse',
+      watch_short: 'Merken',
       watch_added: 'Gemerkt',
       msg_btn: 'Nachricht',
       msg_full: 'Verkäufer kontaktieren',
       offer_ph: 'Preisvorschlag (PLN)...',
       offer_btn: 'Angebot senden',
-      boost_buy: 'Highlight kaufen (19 PLN)',
+      boost_buy: 'Highlight (19 PLN)',
       boost_active: '★ Hervorgehoben',
-      empty_watch: 'Deine Merkliste ist noch leer. Klicke auf das Herz ♡ bei einem Inserat.',
+      empty_watch: 'Deine Merkliste ist noch leer. Klicke auf das Herz bei einem Inserat.',
       empty_mine: 'Du hast noch keine eigenen Inserate erstellt.',
       empty: 'Keine Inserate für diese Filter gefunden.',
-      d_cat: 'Kategorie',
       d_cond: 'Zustand',
       d_city: 'Standort',
       d_seller: 'Verkäufer',
@@ -1052,7 +1235,7 @@ const _exTxt = (key) => {
 const _marketImpl = {
   storageKey: 'tgn_c2c_market_items_v50',
   watchKey: 'tgn_c2c_watchlist_v52',
-  viewMode: 'ALL', // 'ALL' | 'WATCHLIST' | 'MINE'
+  viewMode: 'ALL',
   category: 'ALL',
   condFilter: 'ALL',
   priceMin: '',
@@ -1168,7 +1351,6 @@ const _marketImpl = {
     try { localStorage.setItem(this.storageKey, JSON.stringify(items)); } catch (e) {}
   },
 
-  /* System Obserwowanych (Watchlist) */
   getWatchlist: function() {
     try {
       const raw = localStorage.getItem(this.watchKey);
@@ -1313,7 +1495,7 @@ const _marketImpl = {
     }
   },
 
-  /* Karta ogłoszenia w stylu Vinted / OLX / FB Marketplace */
+  /* Karta ogłoszenia dopasowana 1:1 do estetyki portalu TGN */
   openDetailModal: function(itemId) {
     const item = window.MarketComponent.getItems().find(i => Number(i.id) === Number(itemId));
     if (!item) return;
@@ -1329,61 +1511,67 @@ const _marketImpl = {
 
     const imgUrl = _exImg(item.title, item.imgUrl);
     const fallbackUrl = _exFallback(item.title);
+    const imgCls = _exImgClass(item, imgUrl);
     const watched = window.MarketComponent.isWatched(item.id);
     const safeSeller = String(item.seller || 'Gracz').replace(/['"\\]/g, '');
     const suggestedOffer = Math.max(50, Math.round((item.price * 0.9) / 10) * 10);
 
     ov.innerHTML = `
       <div class="tgn-ex-modal" onclick="event.stopPropagation()">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
-          <div>
-            <span style="font-size:0.65rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#cca454;">${_exEsc(item.category)} • ${_exEsc(item.city)}</span>
-            <h3 style="font-family:'Playfair Display',Georgia,serif; font-size:1.25rem; color:#f3f6f4; margin:0.2rem 0 0; line-height:1.2;">${_exEsc(item.title)}</h3>
-          </div>
-          <button type="button" style="background:rgba(223,232,227,0.12); border:none; color:#f3f6f4; width:30px; height:30px; border-radius:50%; cursor:pointer; flex-shrink:0;" onclick="window.MarketComponent.closeDetailModal()">✕</button>
+        <div class="tgn-ex-modal-top">
+          <button type="button" class="tgn-ex-back-pill" onclick="window.MarketComponent.closeDetailModal()">
+            ${_exIcons.back} <span>${_exTxt('back_btn')}</span>
+          </button>
+          <span style="font-size:0.65rem; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#cca454;">${_exEsc(item.category)} • ${_exEsc(item.city)}</span>
+          <button type="button" class="tgn-ex-close-btn" aria-label="Zamknij" onclick="window.MarketComponent.closeDetailModal()">
+            ${_exIcons.close}
+          </button>
         </div>
 
-        <div class="tgn-ex-detail-img">
-          <img src="${_exEsc(imgUrl)}" alt="${_exEsc(item.title)}" onerror="this.onerror=null; this.src='${_exEsc(fallbackUrl)}';">
+        <h3 class="tgn-ex-detail-title">${_exEsc(item.title)}</h3>
+
+        <div class="tgn-ex-detail-stage">
+          <img class="${imgCls}" src="${_exEsc(imgUrl)}" alt="${_exEsc(item.title)}" onerror="this.onerror=null; this.className='photo-cover'; this.src='${_exEsc(fallbackUrl)}';">
         </div>
 
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap;">
-          <strong style="font-size:1.55rem; font-weight:800; color:#f2da96;">${item.price} zł</strong>
+        <div class="tgn-ex-price-bar">
+          <strong class="tgn-ex-detail-price">${item.price} zł</strong>
           <button type="button" class="tgn-ex-watch-outline ${watched ? 'watched' : ''}" onclick="window.MarketComponent.toggleWatch(${Number(item.id)}); window.MarketComponent.openDetailModal(${Number(item.id)});">
             ${_exHeartSvg(watched)}
-            <span>${watched ? _exTxt('watch_added') : _exTxt('watch_add')}</span>
+            <span>${watched ? _exTxt('watch_added') : _exTxt('watch_short')}</span>
           </button>
         </div>
 
         <div class="tgn-ex-specs-grid">
           <div class="tgn-ex-spec-box">
-            <span>${_exTxt('d_cond')}</span>
+            <span>${_exIcons.shield} ${_exTxt('d_cond')}</span>
             <strong style="color:#f5df9e;">${_exEsc(item.cond)}</strong>
           </div>
           <div class="tgn-ex-spec-box">
-            <span>${_exTxt('d_city')}</span>
+            <span>${_exIcons.pin} ${_exTxt('d_city')}</span>
             <strong>${_exEsc(item.city)}</strong>
           </div>
           <div class="tgn-ex-spec-box">
-            <span>${_exTxt('d_seller')}</span>
+            <span>${_exIcons.user} ${_exTxt('d_seller')}</span>
             <strong>${_exEsc(item.seller)} • HCP ${_exEsc(item.hcp || '12.0')} ★ 4.9</strong>
           </div>
           <div class="tgn-ex-spec-box">
-            <span>${_exTxt('d_delivery')}</span>
+            <span>${_exIcons.pkg} ${_exTxt('d_delivery')}</span>
             <strong>${_exTxt('delivery_tag')}</strong>
           </div>
         </div>
 
-        <p style="font-size:0.83rem; color:#dce5e0; line-height:1.5; margin:0.5rem 0 0.85rem;">${_exEsc(item.desc)}</p>
+        <p style="font-size:0.82rem; color:#dce5e0; line-height:1.48; margin:0.45rem 0 0.85rem;">${_exEsc(item.desc)}</p>
 
-        <!-- Zaproponuj cenę (styl Vinted / FB Marketplace) -->
         <div class="tgn-ex-offer-bar">
           <input type="number" id="tgnExOfferInput" value="${suggestedOffer}" placeholder="${_exTxt('offer_ph')}">
-          <button type="button" onclick="window.MarketComponent.sendPriceOffer(${Number(item.id)})">🤝 ${_exTxt('offer_btn')}</button>
+          <button type="button" class="tgn-ex-offer-btn" onclick="window.MarketComponent.sendPriceOffer(${Number(item.id)})">
+            ${_exIcons.handshake} <span>${_exTxt('offer_btn')}</span>
+          </button>
         </div>
 
-        <button type="button" class="tgn-ex-cta-gold" style="width:100%; justify-content:center; padding:0.68rem 1.2rem;" onclick="window.MarketComponent.closeDetailModal(); window.app && window.app.openChat('${safeSeller}');">
-          💬 ${_exTxt('msg_full')}
+        <button type="button" class="tgn-ex-cta-gold" style="width:100%; justify-content:center; padding:0.7rem 1.2rem;" onclick="window.MarketComponent.closeDetailModal(); window.app && window.app.openChat('${safeSeller}');">
+          ${_exIcons.msg} <span>${_exTxt('msg_full')}</span>
         </button>
       </div>
     `;
@@ -1428,9 +1616,9 @@ const _marketImpl = {
 
     ov.innerHTML = `
       <div class="tgn-ex-modal" onclick="event.stopPropagation()">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem;">
           <strong style="color:#f3f6f4; font-size:0.98rem;">${_exTxt('modal_title')}</strong>
-          <button type="button" style="background:rgba(223,232,227,0.12); border:none; color:#f3f6f4; width:28px; height:28px; border-radius:50%; cursor:pointer;" onclick="window.MarketComponent.closeAddModal()">✕</button>
+          <button type="button" class="tgn-ex-close-btn" onclick="window.MarketComponent.closeAddModal()">${_exIcons.close}</button>
         </div>
 
         <div class="tgn-ex-tabs">
@@ -1652,6 +1840,7 @@ const _marketImpl = {
     return items.map(item => {
       const imgUrl = _exImg(item.title, item.imgUrl);
       const fallbackUrl = _exFallback(item.title);
+      const imgCls = _exImgClass(item, imgUrl);
       const isFeat = window.MarketComponent.isPromotedOnHome(item.title);
       const watched = window.MarketComponent.isWatched(item.id);
       const isMine = String(item.seller || '').toLowerCase().includes(myName);
@@ -1660,11 +1849,9 @@ const _marketImpl = {
       return `
         <article class="tgn-ex-card ${isFeat ? 'is-featured' : ''}" onclick="window.MarketComponent.openDetailModal(${Number(item.id)})">
           <div class="tgn-ex-stage">
-            <div class="tgn-ex-photo-mat">
-              <img src="${_exEsc(imgUrl)}" alt="${_exEsc(item.title)}" onerror="this.onerror=null; this.src='${_exEsc(fallbackUrl)}';">
-            </div>
+            <img class="${imgCls}" src="${_exEsc(imgUrl)}" alt="${_exEsc(item.title)}" onerror="this.onerror=null; this.className='photo-cover'; this.src='${_exEsc(fallbackUrl)}';">
             ${isFeat ? `<span class="tgn-ex-badge-feat">${_exTxt('feat_badge')}</span>` : ''}
-            <button type="button" class="tgn-ex-watch-fab ${watched ? 'watched' : ''}" title="${watched ? _exTxt('watch_added') : _exTxt('watch_add')}" onclick="event.stopPropagation(); window.MarketComponent.toggleWatch(${Number(item.id)});">
+            <button type="button" class="tgn-ex-watch-fab ${watched ? 'watched' : ''}" title="${watched ? _exTxt('watch_added') : _exTxt('watch_short')}" onclick="event.stopPropagation(); window.MarketComponent.toggleWatch(${Number(item.id)});">
               ${_exHeartSvg(watched)}
             </button>
             <span class="tgn-ex-cond-chip">${_exEsc(item.cond)}</span>
@@ -1677,7 +1864,7 @@ const _marketImpl = {
                 <span>${_exEsc(item.seller)}</span>
               </div>
               <h3 class="tgn-ex-card-title">${_exEsc(item.title)}</h3>
-              <div class="tgn-ex-delivery-tag">📦 ${_exTxt('delivery_tag')}</div>
+              <div class="tgn-ex-delivery-tag">${_exIcons.pkg} <span>${_exTxt('delivery_tag')}</span></div>
             </div>
 
             <div class="tgn-ex-foot">
@@ -1688,7 +1875,7 @@ const _marketImpl = {
                       ${isFeat ? _exTxt('boost_active') : _exTxt('boost_buy')}
                     </button>`
                   : `<button type="button" class="tgn-ex-btn-msg" onclick="event.stopPropagation(); window.app && window.app.openChat('${safeSeller}');">
-                      ${_exTxt('msg_btn')}
+                      ${_exIcons.msg} <span>${_exTxt('msg_btn')}</span>
                     </button>`
                 }
               </div>
