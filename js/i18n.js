@@ -1,15 +1,37 @@
 /* =========================================================================
-   MODUŁ WIELOJĘZYCZNOŚCI TGN v1.1 — POLSKI (PL) / ENGLISH (EN) / DEUTSCH (DE)
-   - Skupienie na: Marketplace C2C + Forum + Sklep Pro Shop (bez wyceny AI i skupu CPO)
+   MODUŁ WIELOJĘZYCZNOŚCI TGN v1.2 — PL / EN / DE + AUTO-TŁUMACZENIE FORUM
+   - Przełącznik PL | EN | DE w pasku nawigacji oraz na ekranie logowania
+   - Automatyczne tłumaczenie wątków i komentarzy użytkowników na Forum
+     (z pamięcią cache w localStorage i przełącznikiem oryginału)
    ========================================================================= */
 
 (function initTgnI18n() {
   const STORAGE_KEY = 'tgn_lang';
+  const TR_CACHE_KEY = 'tgn_auto_tr_cache_v1';
   const SUPPORTED = ['pl', 'en', 'de'];
+
+  let trCache = {};
+  try {
+    const raw = localStorage.getItem(TR_CACHE_KEY);
+    if (raw) trCache = JSON.parse(raw) || {};
+  } catch (e) {
+    trCache = {};
+  }
+
+  const saveTrCache = () => {
+    try {
+      const keys = Object.keys(trCache);
+      if (keys.length > 400) {
+        keys.slice(0, 100).forEach(k => delete trCache[k]);
+      }
+      localStorage.setItem(TR_CACHE_KEY, JSON.stringify(trCache));
+    } catch (e) {}
+  };
+
+  const inFlight = new Map();
 
   const DICT = {
     pl: {
-      // Nawigacja & Nagłówek
       nav_home: 'Start',
       nav_sklep: 'Sklep',
       nav_forum: 'Forum',
@@ -21,7 +43,6 @@
       hdr_guest_tag: 'Pro Shop & Społeczność',
       hdr_search_ph: 'Szukaj sprzętu, ogłoszeń, tematów...',
 
-      // Ekran logowania i rejestracji
       auth_sub: 'Zaloguj się do portalu, sklepu oraz swojej cyfrowej torby',
       auth_tab_login: 'Logowanie',
       auth_tab_reg: 'Załóż konto',
@@ -34,7 +55,6 @@
       auth_city: 'Miasto / Klub macierzysty',
       auth_btn_reg: 'Utwórz Konto Gracza',
 
-      // Strona Główna — Hero & Dock
       hero_eyebrow: 'TGN GLOBAL GOLF',
       hero_title: 'Pasja. Sprzęt. Społeczność.',
       hero_cta_guest: 'Dołącz do nas',
@@ -53,7 +73,6 @@
       dock_bag_title: 'Moja Torba 3D',
       dock_bag_sub: 'Twój sprzęt',
 
-      // Wyróżnione C2C & Sklep
       c2c_title: 'Wyróżnione',
       c2c_sub: '— Promowane oferty C2C',
       c2c_all_btn: 'Cała giełda',
@@ -75,7 +94,6 @@
       shop_cart_btn: 'Koszyk',
       shop_cart_tip: 'Dodaj do koszyka',
 
-      // Kalendarz 2027
       cal_title: 'Kalendarz 2027',
       cal_all_btn: 'Pełny',
       cal_dow_sat: 'SOB',
@@ -83,13 +101,11 @@
       cal_add_btn: 'Dodaj do kalendarza',
       cal_next_label: 'Następny turniej',
 
-      // Top Użytkownicy
       rank_title: 'Top Użytkownicy',
       rank_all_btn: 'Zobacz ranking',
       rank_you: '(Ty)',
       rank_pts: 'pkt',
 
-      // Forum Golfowe
       forum_title: 'Forum Golfowe',
       forum_all_btn: 'Zobacz wszystkie',
       forum_tab_new: 'Najnowsze',
@@ -100,8 +116,9 @@
       forum_badge_new: 'Nowy',
       forum_badge_std: 'Wątek',
       forum_by: 'przez',
+      forum_auto_badge: '🌐 Przetłumaczono (kliknij oryginał)',
+      forum_orig_badge: '🌐 Oryginał (kliknij tłumaczenie)',
 
-      // Dolne bloki: Giełda C2C & Pole Miesiąca
       mkt_kicker: 'GIEŁDA GRACZY C2C',
       mkt_title: 'Kupuj i sprzedawaj sprzęt bezpośrednio',
       mkt_desc: 'Wystaw swoje kije, torbę lub dalmierz w minutę i rozmawiaj bezpośrednio z innymi golfistami.',
@@ -118,7 +135,6 @@
       course_holes: '18 dołków • Par 72',
       course_btn: 'Otwórz Atlas Pól',
 
-      // Czat Live
       chat_btn: 'Czat Live',
       chat_head: 'Czat Graczy & Support',
       chat_welcome: 'Witamy na czacie TGN! Masz pytanie o ogłoszenie na giełdzie lub zamówienie ze sklepu?',
@@ -127,7 +143,6 @@
       chat_ph: 'Napisz wiadomość...',
       send_btn: 'Wyślij',
 
-      // Stopka
       foot_sub: 'Bezpieczne płatności: BLIK • Przelewy24 • Visa / Mastercard • Dostawa: Kurier DPD Dłużyca / InPost Paczkomaty',
       foot_terms: '📜 Regulamin Sklepu i Forum',
       foot_returns: '🔄 Zwroty i Reklamacje (14 dni)',
@@ -136,7 +151,6 @@
     },
 
     en: {
-      // Navigation & Header
       nav_home: 'Home',
       nav_sklep: 'Shop',
       nav_forum: 'Forum',
@@ -148,7 +162,6 @@
       hdr_guest_tag: 'Pro Shop & Community',
       hdr_search_ph: 'Search gear, listings, forum topics...',
 
-      // Auth Screen
       auth_sub: 'Sign in to the portal, Pro Shop, and your digital 3D golf bag',
       auth_tab_login: 'Sign In',
       auth_tab_reg: 'Create Account',
@@ -161,7 +174,6 @@
       auth_city: 'City / Home Club',
       auth_btn_reg: 'Create Player Account',
 
-      // Home — Hero & Dock
       hero_eyebrow: 'TGN GLOBAL GOLF',
       hero_title: 'Passion. Gear. Community.',
       hero_cta_guest: 'Join us',
@@ -180,7 +192,6 @@
       dock_bag_title: 'My 3D Bag',
       dock_bag_sub: 'Your golf gear',
 
-      // Featured C2C & Shop
       c2c_title: 'Featured',
       c2c_sub: '— Promoted C2C listings',
       c2c_all_btn: 'Full market',
@@ -202,7 +213,6 @@
       shop_cart_btn: 'Add',
       shop_cart_tip: 'Add to cart',
 
-      // Calendar 2027
       cal_title: 'Calendar 2027',
       cal_all_btn: 'Full',
       cal_dow_sat: 'SAT',
@@ -210,13 +220,11 @@
       cal_add_btn: 'Add to calendar',
       cal_next_label: 'Next tournament',
 
-      // Top Users
       rank_title: 'Top Players',
       rank_all_btn: 'Leaderboard',
       rank_you: '(You)',
       rank_pts: 'pts',
 
-      // Golf Forum
       forum_title: 'Golf Forum',
       forum_all_btn: 'View all',
       forum_tab_new: 'Latest',
@@ -227,8 +235,9 @@
       forum_badge_new: 'New',
       forum_badge_std: 'Thread',
       forum_by: 'by',
+      forum_auto_badge: '🌐 Auto-translated (show original)',
+      forum_orig_badge: '🌐 Original (show translation)',
 
-      // Bottom Duo: C2C Market & Course of the Month
       mkt_kicker: 'PLAYER MARKETPLACE C2C',
       mkt_title: 'Buy and sell golf gear directly',
       mkt_desc: 'List your clubs, bag, or rangefinder in a minute and chat directly with fellow golfers.',
@@ -245,7 +254,6 @@
       course_holes: '18 holes • Par 72',
       course_btn: 'Open Course Atlas',
 
-      // Live Chat
       chat_btn: 'Live Chat',
       chat_head: 'Players & Support Chat',
       chat_welcome: 'Welcome to TGN Live Chat! Have a question about a listing or shop order?',
@@ -254,7 +262,6 @@
       chat_ph: 'Write a message...',
       send_btn: 'Send',
 
-      // Footer
       foot_sub: 'Secure payments: BLIK • Przelewy24 • Visa / Mastercard • Delivery: DPD Oversize Courier / InPost Lockers',
       foot_terms: '📜 Terms & Conditions',
       foot_returns: '🔄 Returns & Claims (14 days)',
@@ -263,7 +270,6 @@
     },
 
     de: {
-      // Navigation & Header
       nav_home: 'Start',
       nav_sklep: 'Shop',
       nav_forum: 'Forum',
@@ -275,7 +281,6 @@
       hdr_guest_tag: 'Pro Shop & Community',
       hdr_search_ph: 'Ausrüstung, Inserate, Themen suchen...',
 
-      // Auth Screen
       auth_sub: 'Melde dich im Portal, Pro Shop und deinem digitalen 3D-Bag an',
       auth_tab_login: 'Anmelden',
       auth_tab_reg: 'Konto erstellen',
@@ -288,7 +293,6 @@
       auth_city: 'Stadt / Heimatclub',
       auth_btn_reg: 'Spielerkonto erstellen',
 
-      // Home — Hero & Dock
       hero_eyebrow: 'TGN GLOBAL GOLF',
       hero_title: 'Leidenschaft. Ausrüstung. Community.',
       hero_cta_guest: 'Jetzt beitreten',
@@ -307,7 +311,6 @@
       dock_bag_title: 'Mein 3D-Bag',
       dock_bag_sub: 'Deine Ausrüstung',
 
-      // Featured C2C & Shop
       c2c_title: 'Top-Angebote',
       c2c_sub: '— Hervorgehobene C2C-Inserate',
       c2c_all_btn: 'Zur Börse',
@@ -329,7 +332,6 @@
       shop_cart_btn: 'Warenkorb',
       shop_cart_tip: 'In den Warenkorb',
 
-      // Calendar 2027
       cal_title: 'Kalender 2027',
       cal_all_btn: 'Alle',
       cal_dow_sat: 'SA',
@@ -337,13 +339,11 @@
       cal_add_btn: 'Zum Kalender',
       cal_next_label: 'Nächstes Turnier',
 
-      // Top Users
       rank_title: 'Top-Spieler',
       rank_all_btn: 'Rangliste',
       rank_you: '(Du)',
       rank_pts: 'Pkt.',
 
-      // Golf Forum
       forum_title: 'Golf-Forum',
       forum_all_btn: 'Alle ansehen',
       forum_tab_new: 'Neueste',
@@ -354,8 +354,9 @@
       forum_badge_new: 'Neu',
       forum_badge_std: 'Beitrag',
       forum_by: 'von',
+      forum_auto_badge: '🌐 Automatisch übersetzt (Original)',
+      forum_orig_badge: '🌐 Original (Übersetzung zeigen)',
 
-      // Bottom Duo: C2C Market & Course of the Month
       mkt_kicker: 'SPIELER-BÖRSE C2C',
       mkt_title: 'Golfausrüstung direkt kaufen & verkaufen',
       mkt_desc: 'Inseriere Schläger, Bag oder Entfernungsmesser in einer Minute und schreibe direkt mit anderen Golfern.',
@@ -372,7 +373,6 @@
       course_holes: '18 Löcher • Par 72',
       course_btn: 'Platz-Atlas öffnen',
 
-      // Live Chat
       chat_btn: 'Live-Chat',
       chat_head: 'Spieler- & Support-Chat',
       chat_welcome: 'Willkommen im TGN Live-Chat! Fragen zu einem Inserat oder deiner Bestellung?',
@@ -381,7 +381,6 @@
       chat_ph: 'Nachricht schreiben...',
       send_btn: 'Senden',
 
-      // Footer
       foot_sub: 'Sichere Zahlung: BLIK • Przelewy24 • Visa / Mastercard • Versand: DPD Sperrgut-Kurier / InPost',
       foot_terms: '📜 AGB & Forenregeln',
       foot_returns: '🔄 Rückgabe & Reklamation (14 Tage)',
@@ -409,6 +408,109 @@
       return fallback !== undefined ? fallback : key;
     },
 
+    /* Automatyczne tłumaczenie dowolnego tekstu (wątków i komentarzy) przez API + cache */
+    translateText: async function(text, targetLang) {
+      const clean = String(text || '').trim();
+      const lang = targetLang || this.getLang();
+      if (!clean || clean.length < 2) return clean;
+
+      const cacheKey = `${lang}::${clean}`;
+      if (Object.prototype.hasOwnProperty.call(trCache, cacheKey)) {
+        return trCache[cacheKey];
+      }
+      if (inFlight.has(cacheKey)) {
+        return inFlight.get(cacheKey);
+      }
+
+      const promise = (async () => {
+        try {
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(lang)}&dt=t&q=${encodeURIComponent(clean)}`;
+          const res = await fetch(url);
+          if (!res.ok) return clean;
+          const data = await res.json();
+          if (Array.isArray(data) && Array.isArray(data[0])) {
+            const translated = data[0].map(part => (Array.isArray(part) && part[0]) ? part[0] : '').join('').trim();
+            if (translated) {
+              trCache[cacheKey] = translated;
+              saveTrCache();
+              return translated;
+            }
+          }
+        } catch (e) {}
+        return clean;
+      })();
+
+      inFlight.set(cacheKey, promise);
+      try {
+        return await promise;
+      } finally {
+        inFlight.delete(cacheKey);
+      }
+    },
+
+    /* Skanuje wyrenderowane treści Forum i automatycznie tłumaczy tytuły, opisy i komentarze */
+    autoTranslateForumDOM: function(rootEl) {
+      const lang = this.getLang();
+      const container = rootEl || document.getElementById('appContainer');
+      if (!container) return;
+
+      const selectors = [
+        '[data-tgn-auto-tr]',
+        '.forum-post-title',
+        '.forum-post-content',
+        '.forum-post-body',
+        '.forum-comment-text',
+        '.comment-body',
+        '.post-content',
+        '.tgn-v79-ftitle'
+      ].join(',');
+
+      const nodes = container.querySelectorAll(selectors);
+      nodes.forEach((el) => {
+        if (!el || el.children.length > 0) return;
+        const currentText = el.textContent.trim();
+        if (!currentText || currentText.length < 3) return;
+
+        if (!el.dataset.tgnOrigText) {
+          el.dataset.tgnOrigText = currentText;
+        }
+        const origText = el.dataset.tgnOrigText;
+        if (el.dataset.tgnLastLang === lang) return;
+        el.dataset.tgnLastLang = lang;
+
+        this.translateText(origText, lang).then((translated) => {
+          if (!el.isConnected) return;
+          if (this.getLang() !== lang) return;
+
+          if (translated && translated.toLowerCase() !== origText.toLowerCase()) {
+            el.textContent = translated;
+            el.dataset.tgnShowingTranslated = '1';
+
+            if (!el.classList.contains('tgn-v79-ftitle')) {
+              let pill = el.parentElement && el.parentElement.querySelector('.tgn-auto-tr-pill');
+              if (!pill && el.parentElement) {
+                pill = document.createElement('span');
+                pill.className = 'tgn-auto-tr-pill';
+                pill.onclick = (ev) => {
+                  ev.stopPropagation();
+                  const isTr = el.dataset.tgnShowingTranslated === '1';
+                  el.textContent = isTr ? origText : translated;
+                  el.dataset.tgnShowingTranslated = isTr ? '0' : '1';
+                  pill.textContent = isTr ? this.t('forum_orig_badge') : this.t('forum_auto_badge');
+                };
+                el.insertAdjacentElement('afterend', pill);
+              }
+              if (pill) pill.textContent = this.t('forum_auto_badge');
+            }
+          } else {
+            el.textContent = origText;
+            const oldPill = el.parentElement && el.parentElement.querySelector('.tgn-auto-tr-pill');
+            if (oldPill) oldPill.remove();
+          }
+        });
+      });
+    },
+
     setLang: function(lang) {
       const next = SUPPORTED.includes(lang) ? lang : 'pl';
       try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
@@ -427,6 +529,8 @@
         const currentTab = (window.app.currentTab) || (activeBtn ? activeBtn.getAttribute('data-tab') : 'home');
         window.app.switchTab(currentTab);
       }
+
+      setTimeout(() => this.autoTranslateForumDOM(), 80);
     },
 
     buildSwitcherHTML: function(idAttr) {
@@ -472,6 +576,22 @@
         .tgn-lang-btn.active {
           background: linear-gradient(135deg, #f5df9e, #cca454);
           color: #061d14;
+        }
+        .tgn-auto-tr-pill {
+          display: inline-block;
+          margin-top: 4px;
+          font-size: 0.66rem;
+          font-weight: 700;
+          color: #cca454;
+          background: rgba(204, 164, 84, 0.1);
+          border: 1px solid rgba(204, 164, 84, 0.28);
+          border-radius: 999px;
+          padding: 2px 8px;
+          cursor: pointer;
+        }
+        .tgn-auto-tr-pill:hover {
+          background: rgba(204, 164, 84, 0.22);
+          color: #f5df9e;
         }
         #tgnLangSwitcherAuth {
           position: absolute;
@@ -584,6 +704,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     window.TGN_I18N.applyToChrome();
+
     const hdrRight = document.getElementById('headerRightInfo');
     if (hdrRight && typeof MutationObserver !== 'undefined') {
       const obs = new MutationObserver(() => {
@@ -592,6 +713,17 @@
         }
       });
       obs.observe(hdrRight, { childList: true });
+    }
+
+    // Automatyczne tłumaczenie nowych wątków i komentarzy na Forum po dodaniu lub zmianie języka
+    const appCont = document.getElementById('appContainer');
+    if (appCont && typeof MutationObserver !== 'undefined') {
+      let trTimer = null;
+      const forumObs = new MutationObserver(() => {
+        clearTimeout(trTimer);
+        trTimer = setTimeout(() => window.TGN_I18N.autoTranslateForumDOM(appCont), 120);
+      });
+      forumObs.observe(appCont, { childList: true, subtree: true });
     }
   });
 })();
