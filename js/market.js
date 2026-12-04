@@ -1,34 +1,43 @@
 /* =========================================================================
-   MODUŁ MARKETPLACE C2C v50.1 — ROYAL BOTTLE & BRUSHED GOLD EDITION
-   - Kompatybilność z MarketComponent oraz MarketplaceComponent w app.js
-   - Spójna estetyka ze Stroną Główną: butelkowa zieleń, szczotkowane złoto,
-     satynowa kość słoniowa i przydymione studio za sprzętem
+   MODUŁ MARKETPLACE C2C v51.0 — PRIVATE EXCHANGE LUXURY EDITION
+   - Mobile: kompaktowy pasek filtrów + butikowa siatka 2-kolumnowa (z przełącznikiem
+     widoku 2-col / 1-col), pełne ceny i tytuły widoczne od razu na pierwszym ekranie
+   - Desktop: układ 2-panelowy (lewy panel filtrów z licznikami + 3-kolumnowa galeria)
+   - Naprawione ramki zdjęć (brak ciemnych kwadratów przy zdjęciach z ciemnym tłem)
+   - Pełny modal szczegółów ogłoszenia po kliknięciu + import z Mojej Torby 3D
    - Pełna obsługa języków PL / EN / DE oraz wyróżniania na Stronie Głównej
    ========================================================================= */
 
-(function loadMarketStylesV501() {
-  const old = document.getElementById('tgnMarketV50Styles') || document.getElementById('tgnMarketV501Styles');
-  if (old) old.remove();
+(function loadMarketStylesV51() {
+  [
+    'tgnMarketV50Styles',
+    'tgnMarketV501Styles',
+    'tgnMarketV51Styles'
+  ].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  });
 
   const style = document.createElement('style');
-  style.id = 'tgnMarketV501Styles';
+  style.id = 'tgnMarketV51Styles';
   style.textContent = `
-    body:has(.tgn-mkt-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active {
+    /* Zharmonizowanie aktywnej zakładki Giełda na mobile (szczotkowane złoto) */
+    body:has(.tgn-ex-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active {
       background: linear-gradient(135deg, #f5df9e, #cca454) !important;
       color: #061d14 !important;
       border-color: #f5df9e !important;
       box-shadow: 0 4px 14px rgba(204, 164, 84, 0.35) !important;
     }
-    body:has(.tgn-mkt-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active svg {
+    body:has(.tgn-ex-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active svg {
       color: #061d14 !important;
       filter: none !important;
     }
 
-    .tgn-mkt-wrap {
+    .tgn-ex-wrap {
       max-width: 1420px;
       width: 100%;
       margin: 0 auto;
-      padding: 0.4rem 0 2.5rem;
+      padding: 0.35rem 0 2.6rem;
       display: flex;
       flex-direction: column;
       gap: 1.05rem;
@@ -37,67 +46,108 @@
       box-sizing: border-box;
     }
 
-    .tgn-mkt-hero {
+    /* =====================================================================
+       1. ELEGANCKI NAGŁÓWEK REDAKCYJNY (KOMPAKTOWY I LUKSUSOWY)
+       ===================================================================== */
+    .tgn-ex-banner {
       position: relative;
-      background:
-        radial-gradient(ellipse 65% 80% at 95% 10%, rgba(204, 164, 84, 0.14), transparent 60%),
-        radial-gradient(ellipse 60% 70% at 5% 95%, rgba(18, 108, 76, 0.32), transparent 65%),
-        linear-gradient(164deg, rgba(11, 46, 33, 0.92) 0%, rgba(5, 24, 17, 0.98) 100%);
-      border: 1px solid rgba(204, 164, 84, 0.28);
-      border-top-color: rgba(245, 223, 158, 0.36);
+      overflow: hidden;
       border-radius: 18px;
-      padding: 1.25rem 1.4rem;
-      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.7);
+      padding: 1.3rem 1.55rem;
+      background:
+        radial-gradient(ellipse 55% 90% at 92% 20%, rgba(204, 164, 84, 0.16), transparent 62%),
+        radial-gradient(ellipse 60% 80% at 8% 95%, rgba(18, 108, 76, 0.34), transparent 66%),
+        linear-gradient(162deg, rgba(11, 46, 33, 0.94) 0%, rgba(4, 20, 14, 0.98) 100%);
+      border: 1px solid rgba(204, 164, 84, 0.28);
+      border-top-color: rgba(245, 223, 158, 0.4);
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.72);
       display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
     }
-    .tgn-mkt-hero::before {
+    .tgn-ex-banner::before {
       content: "";
       position: absolute;
-      top: 0; left: 16%; right: 16%; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(204, 164, 84, 0.55), rgba(243, 246, 244, 0.65), rgba(204, 164, 84, 0.55), transparent);
+      top: 0; left: 15%; right: 15%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(204, 164, 84, 0.6), rgba(243, 246, 244, 0.7), rgba(204, 164, 84, 0.6), transparent);
       pointer-events: none;
     }
 
-    .tgn-mkt-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-    }
-    .tgn-mkt-kicker {
+    .tgn-ex-banner-left { min-width: 0; flex: 1; }
+    .tgn-ex-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.66rem;
+      gap: 7px;
+      font-size: 0.65rem;
       font-weight: 800;
-      letter-spacing: 2px;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       color: #cca454;
-      margin-bottom: 0.22rem;
+      margin-bottom: 0.25rem;
     }
-    .tgn-mkt-h1 {
+    .tgn-ex-eyebrow::before {
+      content: "";
+      width: 16px;
+      height: 1px;
+      background: #cca454;
+    }
+    .tgn-ex-title {
       font-family: 'Playfair Display', Georgia, serif !important;
-      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-size: clamp(1.38rem, 2.5vw, 2.05rem);
       font-weight: 700;
       color: #f3f6f4;
       margin: 0;
-      line-height: 1.15;
+      line-height: 1.14;
+      letter-spacing: -0.3px;
     }
-    .tgn-mkt-sub {
+    .tgn-ex-sub {
       font-size: 0.8rem;
       color: #c2d4cb;
-      margin: 0.25rem 0 0;
+      margin: 0.3rem 0 0;
+      line-height: 1.38;
     }
 
-    .tgn-mkt-gold-btn {
-      position: relative;
-      overflow: hidden;
+    .tgn-ex-banner-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-shrink: 0;
+    }
+    .tgn-ex-stats {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      background: rgba(4, 20, 14, 0.66);
+      border: 1px solid rgba(223, 232, 227, 0.14);
+      border-radius: 13px;
+      padding: 0.52rem 0.9rem;
+    }
+    .tgn-ex-stat strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #f5df9e;
+      line-height: 1.1;
+    }
+    .tgn-ex-stat span {
+      display: block;
+      font-size: 0.64rem;
+      color: #95ada1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+    .tgn-ex-stat-div {
+      width: 1px;
+      height: 24px;
+      background: rgba(223, 232, 227, 0.14);
+    }
+
+    .tgn-ex-cta-gold {
       background: linear-gradient(135deg, #f6e3ac 0%, #d3ab59 50%, #a37b2e 100%);
       color: #061d14;
-      border: 1px solid rgba(255, 245, 214, 0.8);
+      border: 1px solid rgba(255, 245, 214, 0.82);
       border-radius: 999px;
       padding: 0.64rem 1.35rem;
       font-size: 0.82rem;
@@ -105,312 +155,429 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       white-space: nowrap;
-      box-shadow: 0 0 22px rgba(211, 171, 89, 0.3), 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 22px rgba(211, 171, 89, 0.32), 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 250, 232, 0.78);
       transition: transform 0.18s ease, filter 0.18s ease;
     }
-    .tgn-mkt-gold-btn:hover {
+    .tgn-ex-cta-gold:hover {
       transform: translateY(-2px);
       filter: brightness(1.07);
     }
 
-    .tgn-mkt-controls {
+    /* =====================================================================
+       2. UKŁAD GŁÓWNY: LEWY PANEL FILTRÓW (DESKTOP) + GALERIA OFERT
+       ===================================================================== */
+    .tgn-ex-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.8fr);
-      gap: 0.65rem;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 1.1rem;
+      align-items: start;
     }
-    .tgn-mkt-search {
+
+    /* Lewy panel filtrów na komputer */
+    .tgn-ex-sidebar {
+      position: sticky;
+      top: 76px;
+      background: linear-gradient(166deg, rgba(11, 46, 33, 0.9) 0%, rgba(5, 24, 17, 0.97) 100%);
+      border: 1px solid rgba(223, 232, 227, 0.16);
+      border-top-color: rgba(223, 232, 227, 0.24);
+      border-radius: 18px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.65);
+    }
+    .tgn-ex-side-sec h4 {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #cca454;
+      margin: 0 0 0.52rem;
+    }
+    .tgn-ex-side-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .tgn-ex-side-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 0.48rem 0.68rem;
+      color: #c2d4cb;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .tgn-ex-side-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #f3f6f4;
+    }
+    .tgn-ex-side-btn.active {
+      background: rgba(204, 164, 84, 0.14);
+      border-color: rgba(204, 164, 84, 0.42);
+      color: #f5df9e;
+      font-weight: 700;
+    }
+    .tgn-ex-side-cnt {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(4, 20, 14, 0.72);
+      border: 1px solid rgba(223, 232, 227, 0.14);
+      border-radius: 999px;
+      padding: 1px 7px;
+      color: #95ada1;
+    }
+    .tgn-ex-side-btn.active .tgn-ex-side-cnt {
+      color: #f5df9e;
+      border-color: rgba(204, 164, 84, 0.4);
+    }
+
+    .tgn-ex-promo-box {
+      background:
+        radial-gradient(ellipse 80% 70% at 90% 10%, rgba(204, 164, 84, 0.18), transparent 65%),
+        rgba(4, 20, 14, 0.72);
+      border: 1px solid rgba(204, 164, 84, 0.34);
+      border-radius: 13px;
+      padding: 0.85rem;
+    }
+    .tgn-ex-promo-box strong {
+      display: block;
+      font-size: 0.8rem;
+      color: #f5df9e;
+      margin-bottom: 0.25rem;
+    }
+    .tgn-ex-promo-box p {
+      font-size: 0.71rem;
+      color: #c2d4cb;
+      line-height: 1.38;
+      margin: 0 0 0.6rem;
+    }
+
+    /* Pasek narzędzi nad galerią (Search + Sort + Mobile Pills) */
+    .tgn-ex-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .tgn-ex-toolbar {
       display: flex;
       align-items: center;
       gap: 0.55rem;
-      background: rgba(4, 20, 14, 0.72);
-      border: 1px solid rgba(223, 232, 227, 0.2);
-      border-radius: 12px;
-      padding: 0.54rem 0.85rem;
-      transition: border-color 0.18s;
+      background: rgba(11, 46, 33, 0.86);
+      border: 1px solid rgba(223, 232, 227, 0.16);
+      border-radius: 14px;
+      padding: 0.55rem 0.7rem;
     }
-    .tgn-mkt-search:focus-within { border-color: #cca454; }
-    .tgn-mkt-search svg { color: #cca454; flex-shrink: 0; }
-    .tgn-mkt-search input {
+    .tgn-ex-search {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.48rem;
+      background: rgba(4, 20, 14, 0.74);
+      border: 1px solid rgba(223, 232, 227, 0.18);
+      border-radius: 10px;
+      padding: 0.44rem 0.72rem;
+      min-width: 0;
+    }
+    .tgn-ex-search:focus-within { border-color: #cca454; }
+    .tgn-ex-search svg { color: #cca454; flex-shrink: 0; }
+    .tgn-ex-search input {
       width: 100%;
       background: transparent;
       border: none;
       color: #f3f6f4;
-      font-size: 0.82rem;
-      outline: none;
-    }
-    .tgn-mkt-search input::placeholder { color: #95ada1; }
-
-    .tgn-mkt-select {
-      background: rgba(4, 20, 14, 0.78);
-      border: 1px solid rgba(223, 232, 227, 0.2);
-      border-radius: 12px;
-      padding: 0.54rem 0.85rem;
-      color: #f3f6f4;
       font-size: 0.8rem;
-      font-weight: 600;
+      outline: none;
+      min-width: 0;
+    }
+    .tgn-ex-search input::placeholder { color: #95ada1; }
+
+    .tgn-ex-sort {
+      background: rgba(4, 20, 14, 0.82);
+      border: 1px solid rgba(223, 232, 227, 0.2);
+      border-radius: 10px;
+      padding: 0.46rem 0.72rem;
+      color: #ede7d8;
+      font-size: 0.76rem;
+      font-weight: 700;
       outline: none;
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .tgn-mkt-select option { background: #07261b; color: #f3f6f4; }
+    .tgn-ex-sort option { background: #07261b; color: #f3f6f4; }
 
-    .tgn-mkt-cats {
+    .tgn-ex-view-toggle {
+      display: none;
+      background: rgba(4, 20, 14, 0.82);
+      border: 1px solid rgba(223, 232, 227, 0.2);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .tgn-ex-vt-btn {
+      background: transparent;
+      border: none;
+      color: #95ada1;
+      width: 30px;
+      height: 28px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
-      gap: 0.48rem;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .tgn-ex-vt-btn.active {
+      background: #ede7d8;
+      color: #061d14;
+    }
+
+    /* Poziomy pasek kategorii na mobile */
+    .tgn-ex-mob-cats {
+      display: none;
+      gap: 0.42rem;
       overflow-x: auto;
       scrollbar-width: none;
       padding-bottom: 2px;
     }
-    .tgn-mkt-cats::-webkit-scrollbar { display: none; }
-    .tgn-mkt-cat-pill {
-      background: rgba(255, 255, 255, 0.06);
+    .tgn-ex-mob-cats::-webkit-scrollbar { display: none; }
+    .tgn-ex-cat-chip {
+      background: rgba(11, 46, 33, 0.85);
       border: 1px solid rgba(223, 232, 227, 0.18);
       color: #c2d4cb;
       border-radius: 999px;
-      padding: 0.36rem 0.92rem;
-      font-size: 0.75rem;
+      padding: 0.34rem 0.82rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      cursor: pointer;
       white-space: nowrap;
-      transition: 0.16s;
+      cursor: pointer;
     }
-    .tgn-mkt-cat-pill:hover {
-      color: #f3f6f4;
-      border-color: rgba(245, 223, 158, 0.5);
-    }
-    .tgn-mkt-cat-pill.active {
+    .tgn-ex-cat-chip.active {
       background: #ede7d8;
       color: #061d14;
       border-color: #ede7d8;
       font-weight: 800;
     }
 
-    .tgn-mkt-grid {
+    /* =====================================================================
+       3. SIATKA KART OGŁOSZEŃ — PROPORCJONALNA, LUKSUSOWA, ZERO UCINANIA
+       ===================================================================== */
+    .tgn-ex-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.05rem;
+      gap: 0.95rem;
     }
 
-    .tgn-mkt-card {
+    .tgn-ex-card {
       background:
         radial-gradient(ellipse 90% 55% at 50% 0%, rgba(245, 223, 158, 0.08), transparent 70%),
         linear-gradient(180deg, #10422f 0%, #061f15 100%);
       border: 1px solid rgba(223, 232, 227, 0.18);
-      border-radius: 17px;
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.54);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.52);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
     }
-    .tgn-mkt-card.is-featured {
-      border-color: rgba(204, 164, 84, 0.58);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.62), 0 0 22px rgba(204, 164, 84, 0.16);
+    .tgn-ex-card.is-featured {
+      border-color: rgba(204, 164, 84, 0.55);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.6), 0 0 20px rgba(204, 164, 84, 0.14);
     }
-    .tgn-mkt-card:hover {
+    .tgn-ex-card:hover {
       transform: translateY(-4px);
       border-color: #f5df9e;
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.68), 0 0 26px rgba(245, 223, 158, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.66), 0 0 24px rgba(245, 223, 158, 0.2);
     }
 
-    .tgn-mkt-stage {
+    /* Ramka ekspozycyjna zdjęcia — bez mix-blend-mode:multiply, dzięki czemu ciemne
+       i jasne zdjęcia wyglądają równie czysto bez czarnych plam */
+    .tgn-ex-stage {
       position: relative;
       width: 100%;
-      height: 215px;
-      background: radial-gradient(ellipse 72% 68% at 50% 45%, #b6c4bd 0%, #6f887c 56%, #1f3c30 100%);
+      height: 196px;
+      padding: 10px;
+      box-sizing: border-box;
+      background: linear-gradient(180deg, rgba(16, 66, 47, 0.95) 0%, rgba(8, 36, 25, 0.98) 100%);
+      border-bottom: 1px solid rgba(204, 164, 84, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(204, 164, 84, 0.28);
-      box-shadow: inset 0 0 28px rgba(4, 20, 14, 0.56);
-      cursor: zoom-in;
     }
-    .tgn-mkt-stage img {
+    .tgn-ex-photo-mat {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      padding: 12px;
-      mix-blend-mode: multiply;
-      filter: contrast(1.12) brightness(1.04);
+      border-radius: 11px;
+      background: radial-gradient(circle at 50% 45%, #f4f6f5 0%, #dfe6e2 100%);
+      border: 1px solid rgba(245, 223, 158, 0.35);
+      box-shadow: inset 0 0 14px rgba(4, 20, 14, 0.12);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tgn-ex-photo-mat img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       transition: transform 0.28s ease;
     }
-    .tgn-mkt-card:hover .tgn-mkt-stage img { transform: scale(1.06); }
-
-    .tgn-mkt-badge-cond {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(5, 24, 17, 0.94);
-      color: #f5df9e;
-      border: 1px solid rgba(204, 164, 84, 0.62);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
+    .tgn-ex-card:hover .tgn-ex-photo-mat img {
+      transform: scale(1.06);
     }
-    .tgn-mkt-badge-feat {
+
+    .tgn-ex-badge-feat {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 15px;
+      left: 15px;
+      z-index: 2;
       background: linear-gradient(135deg, #f6e3ac 0%, #cca454 100%);
       color: #061d14;
-      border: 1px solid rgba(255, 250, 232, 0.8);
-      font-size: 0.68rem;
+      border: 1px solid rgba(255, 250, 232, 0.85);
+      font-size: 0.62rem;
       font-weight: 900;
-      padding: 4px 10px;
+      letter-spacing: 0.3px;
+      padding: 3px 8px;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
-    .tgn-mkt-zoom-hint {
+    .tgn-ex-badge-cond {
       position: absolute;
-      bottom: 9px;
-      right: 9px;
-      background: rgba(4, 20, 14, 0.78);
-      color: #ede7d8;
-      border: 1px solid rgba(223, 232, 227, 0.24);
-      border-radius: 999px;
-      padding: 3px 9px;
+      top: 15px;
+      right: 15px;
+      z-index: 2;
+      background: rgba(5, 24, 17, 0.92);
+      color: #f5df9e;
+      border: 1px solid rgba(204, 164, 84, 0.58);
       font-size: 0.65rem;
-      font-weight: 700;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
       backdrop-filter: blur(6px);
     }
 
-    .tgn-mkt-body {
-      padding: 1rem 1.08rem 1.05rem;
+    .tgn-ex-body {
+      padding: 0.82rem 0.92rem 0.88rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       flex: 1;
-      gap: 0.75rem;
+      gap: 0.55rem;
     }
-    .tgn-mkt-meta-top {
+    .tgn-ex-kicker {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      font-size: 0.71rem;
+      gap: 0.35rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.65px;
       color: #cca454;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
     }
-    .tgn-mkt-title {
-      font-size: 1.05rem;
+    .tgn-ex-kicker span:first-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tgn-ex-card-title {
+      font-size: 0.93rem;
       font-weight: 700;
       color: #ede7d8;
-      line-height: 1.32;
-      margin: 0 0 0.42rem;
-      word-break: break-word;
-    }
-    .tgn-mkt-desc {
-      font-size: 0.81rem;
-      color: #c2d4cb;
-      line-height: 1.44;
-      margin: 0 0 0.65rem;
+      line-height: 1.3;
+      margin: 0;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      min-height: 2.55em;
+    }
+    .tgn-ex-seller-line {
+      font-size: 0.7rem;
+      color: #95ada1;
+      margin-top: 0.28rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .tgn-mkt-pills {
+    .tgn-ex-foot {
+      padding-top: 0.58rem;
+      border-top: 1px solid rgba(223, 232, 227, 0.11);
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.38rem;
-    }
-    .tgn-mkt-pill {
-      font-size: 0.71rem;
-      font-weight: 600;
-      color: #dce5e0;
-      background: rgba(4, 20, 14, 0.66);
-      border: 1px solid rgba(223, 232, 227, 0.16);
-      border-radius: 7px;
-      padding: 3px 9px;
-    }
-    .tgn-mkt-pill.emerald {
-      background: rgba(18, 94, 66, 0.48);
-      border-color: rgba(127, 209, 174, 0.38);
-      color: #ede7d8;
-    }
-
-    .tgn-mkt-foot {
-      padding-top: 0.75rem;
-      border-top: 1px solid rgba(223, 232, 227, 0.12);
-      display: flex;
-      flex-direction: column;
-      gap: 0.62rem;
-    }
-    .tgn-mkt-price-row {
-      display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.4rem;
+      margin-top: auto;
     }
-    .tgn-mkt-price {
-      font-size: 1.32rem;
+    .tgn-ex-price {
+      font-size: 1.14rem;
       font-weight: 800;
       color: #f2da96;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.25px;
+      white-space: nowrap;
     }
-    .tgn-mkt-seller {
-      font-size: 0.75rem;
-      color: #95ada1;
-      font-weight: 600;
+    .tgn-ex-card-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
     }
-
-    .tgn-mkt-actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0.5rem;
-    }
-    .tgn-mkt-btn-chat {
+    .tgn-ex-btn-msg {
       background: linear-gradient(135deg, #f6e3ac 0%, #d3ab59 55%, #a37b2e 100%);
       color: #061d14;
       border: 1px solid rgba(255, 245, 214, 0.78);
       border-radius: 999px;
-      padding: 0.54rem 1rem;
-      font-size: 0.8rem;
+      padding: 0.36rem 0.76rem;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.16s, filter 0.16s;
+      gap: 4px;
+      white-space: nowrap;
     }
-    .tgn-mkt-btn-chat:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
-    .tgn-mkt-btn-prom {
+    .tgn-ex-btn-star {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
       background: rgba(255, 255, 255, 0.06);
-      color: #f5df9e;
-      border: 1px solid rgba(204, 164, 84, 0.45);
-      border-radius: 999px;
-      padding: 0.54rem 0.88rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1px solid rgba(204, 164, 84, 0.42);
+      color: #c2d4cb;
+      font-size: 0.78rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
-      transition: 0.16s;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.15s;
     }
-    .tgn-mkt-btn-prom:hover,
-    .tgn-mkt-btn-prom.active {
-      background: rgba(204, 164, 84, 0.22);
+    .tgn-ex-btn-star.active,
+    .tgn-ex-btn-star:hover {
+      background: rgba(204, 164, 84, 0.24);
       border-color: #f5df9e;
+      color: #f5df9e;
     }
 
-    #tgnMktAddModal {
+    /* =====================================================================
+       4. MODALE: SZCZEGÓŁY OGŁOSZENIA + WYSTAWIANIE SPRZĘTU
+       ===================================================================== */
+    .tgn-ex-overlay {
       position: fixed;
       inset: 0;
       background: rgba(2, 12, 8, 0.86);
@@ -422,192 +589,370 @@
       justify-content: center;
       padding: 0.85rem;
     }
-    .tgn-mkt-modal-card {
+    .tgn-ex-modal {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 90dvh;
       overflow-y: auto;
       background: #07261b;
-      border: 1px solid rgba(204, 164, 84, 0.5);
+      border: 1px solid rgba(204, 164, 84, 0.52);
       border-radius: 18px;
-      padding: 1.3rem 1.4rem;
+      padding: 1.25rem 1.35rem;
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.92);
+      color: #dce5e0;
     }
-    .tgn-mkt-form-grid {
+    .tgn-ex-detail-img {
+      width: 100%;
+      height: 240px;
+      border-radius: 13px;
+      background: radial-gradient(circle at 50% 45%, #f4f6f5 0%, #dfe6e2 100%);
+      border: 1px solid rgba(204, 164, 84, 0.4);
+      overflow: hidden;
+      margin: 0.75rem 0 0.9rem;
+    }
+    .tgn-ex-detail-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tgn-ex-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.48rem;
+      margin: 0.75rem 0;
+    }
+    .tgn-ex-spec-box {
+      background: rgba(4, 20, 14, 0.68);
+      border: 1px solid rgba(223, 232, 227, 0.14);
+      border-radius: 10px;
+      padding: 0.48rem 0.65rem;
+    }
+    .tgn-ex-spec-box span {
+      display: block;
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      color: #95ada1;
+      font-weight: 700;
+    }
+    .tgn-ex-spec-box strong {
+      display: block;
+      font-size: 0.82rem;
+      color: #f3f6f4;
+      margin-top: 2px;
+    }
+
+    .tgn-ex-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
-      margin: 0.9rem 0;
+      gap: 0.35rem;
+      background: rgba(4, 20, 14, 0.68);
+      padding: 0.25rem;
+      border-radius: 10px;
+      margin: 0.75rem 0 0.85rem;
     }
-    .tgn-mkt-form-grid label {
+    .tgn-ex-tab {
+      background: transparent;
+      border: none;
+      color: #95ada1;
+      padding: 0.46rem;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tgn-ex-tab.active {
+      background: linear-gradient(135deg, #f5df9e, #cca454);
+      color: #061d14;
+      font-weight: 800;
+    }
+    .tgn-ex-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+    .tgn-ex-form-grid label {
       display: block;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
       color: #95ada1;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
-    .tgn-mkt-form-grid input,
-    .tgn-mkt-form-grid select,
-    .tgn-mkt-form-grid textarea {
+    .tgn-ex-form-grid input,
+    .tgn-ex-form-grid select,
+    .tgn-ex-form-grid textarea {
       width: 100%;
       background: rgba(223, 232, 227, 0.08);
       border: 1px solid rgba(223, 232, 227, 0.22);
       border-radius: 9px;
-      padding: 0.52rem 0.68rem;
+      padding: 0.5rem 0.65rem;
       color: #f3f6f4;
       font-size: 0.8rem;
       outline: none;
       box-sizing: border-box;
     }
-    .tgn-mkt-form-grid select option { background: #07261b; color: #f3f6f4; }
-    .tgn-mkt-check-row {
+    .tgn-ex-form-grid select option { background: #07261b; color: #f3f6f4; }
+    .tgn-ex-check-row {
       display: flex;
       align-items: center;
       gap: 8px;
       background: rgba(204, 164, 84, 0.12);
       border: 1px solid rgba(204, 164, 84, 0.36);
       border-radius: 10px;
-      padding: 0.62rem 0.78rem;
-      margin-bottom: 0.95rem;
-      font-size: 0.78rem;
+      padding: 0.58rem 0.76rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.76rem;
       color: #f5df9e;
       font-weight: 700;
       cursor: pointer;
     }
 
-    @media (max-width: 1040px) {
-      .tgn-mkt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* =====================================================================
+       5. RESPONSYWNOŚĆ (TABLET + TELEFON)
+       ===================================================================== */
+    @media (max-width: 1120px) {
+      .tgn-ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tgn-ex-stats { display: none; }
     }
-    @media (max-width: 680px) {
-      .tgn-mkt-hero { padding: 1.05rem; border-radius: 15px; }
-      .tgn-mkt-controls { grid-template-columns: 1fr; }
-      .tgn-mkt-grid { grid-template-columns: 1fr; gap: 0.9rem; }
-      .tgn-mkt-stage { height: 205px; }
-      .tgn-mkt-form-grid { grid-template-columns: 1fr; }
+
+    @media (max-width: 860px) {
+      .tgn-ex-layout { grid-template-columns: 1fr; }
+      .tgn-ex-sidebar { display: none; }
+      .tgn-ex-mob-cats { display: flex; }
+      .tgn-ex-view-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 640px) {
+      .tgn-ex-wrap { gap: 0.72rem; padding: 0.2rem 0 4.8rem; }
+
+      /* Kompaktowy nagłówek mobilny — oferty od razu na pierwszym ekranie */
+      .tgn-ex-banner {
+        padding: 0.88rem 0.95rem;
+        border-radius: 14px;
+        gap: 0.6rem;
+      }
+      .tgn-ex-eyebrow { font-size: 0.56rem; letter-spacing: 1.8px; margin-bottom: 0.15rem; }
+      .tgn-ex-title { font-size: 1.24rem; }
+      .tgn-ex-sub { display: none; }
+      .tgn-ex-cta-gold { padding: 0.48rem 0.96rem; font-size: 0.74rem; }
+
+      .tgn-ex-toolbar { padding: 0.44rem 0.52rem; gap: 0.42rem; border-radius: 12px; }
+      .tgn-ex-search { padding: 0.38rem 0.58rem; }
+      .tgn-ex-search input { font-size: 0.75rem; }
+      .tgn-ex-sort { padding: 0.4rem 0.5rem; font-size: 0.7rem; max-width: 112px; }
+
+      /* 2-kolumnowa siatka butikowa na telefonie */
+      .tgn-ex-grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.62rem;
+      }
+      .tgn-ex-grid.cols-2 .tgn-ex-stage {
+        height: 132px;
+        padding: 7px;
+      }
+      .tgn-ex-grid.cols-2 .tgn-ex-badge-feat {
+        top: 11px; left: 11px;
+        font-size: 0.54rem;
+        padding: 2px 6px;
+      }
+      .tgn-ex-grid.cols-2 .tgn-ex-badge-cond {
+        top: 11px; right: 11px;
+        font-size: 0.56rem;
+        padding: 2px 6px;
+      }
+      .tgn-ex-grid.cols-2 .tgn-ex-body {
+        padding: 0.62rem 0.66rem 0.68rem;
+        gap: 0.42rem;
+      }
+      .tgn-ex-grid.cols-2 .tgn-ex-kicker { font-size: 0.56rem; }
+      .tgn-ex-grid.cols-2 .tgn-ex-kicker span:last-child { display: none; }
+      .tgn-ex-grid.cols-2 .tgn-ex-card-title { font-size: 0.8rem; min-height: 2.55em; }
+      .tgn-ex-grid.cols-2 .tgn-ex-seller-line { font-size: 0.62rem; margin-top: 0.18rem; }
+      .tgn-ex-grid.cols-2 .tgn-ex-foot { padding-top: 0.46rem; }
+      .tgn-ex-grid.cols-2 .tgn-ex-price { font-size: 0.94rem; }
+      .tgn-ex-grid.cols-2 .tgn-ex-btn-msg { padding: 0.3rem 0.56rem; font-size: 0.65rem; }
+      .tgn-ex-grid.cols-2 .tgn-ex-btn-star { width: 25px; height: 25px; font-size: 0.68rem; }
+
+      /* Wariant 1-kolumnowy po przełączeniu przez użytkownika */
+      .tgn-ex-grid.cols-1 {
+        grid-template-columns: 1fr;
+        gap: 0.82rem;
+      }
+      .tgn-ex-grid.cols-1 .tgn-ex-stage { height: 195px; }
+
+      .tgn-ex-form-grid { grid-template-columns: 1fr; }
     }
   `;
   document.head.appendChild(style);
 })();
 
-const _mktEsc = (s) => String(s || '')
+const _exEsc = (s) => String(s || '')
   .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
   .replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const _mktImg = (name, url) => {
+const _exImg = (name, url) => {
   if (typeof ClubImageEngine !== 'undefined' && typeof ClubImageEngine.getClubVisualUrl === 'function') {
     return ClubImageEngine.getClubVisualUrl(name || 'Golf Club', url);
   }
   return url || 'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=600&q=80';
 };
 
-const _mktFallback = (name) => {
+const _exFallback = (name) => {
   if (typeof ClubImageEngine !== 'undefined' && typeof ClubImageEngine.getFallbackPhoto === 'function') {
     return ClubImageEngine.getFallbackPhoto(name || 'Golf Club');
   }
   return 'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=600&q=80';
 };
 
-const _mktTxt = (key) => {
+const _exTxt = (key) => {
   const lang = (window.TGN_I18N && window.TGN_I18N.getLang) ? window.TGN_I18N.getLang() : 'pl';
   const map = {
     pl: {
-      kicker: 'GIEŁDA GRACZY C2C',
-      title: 'TGN Marketplace — Sprzęt od Golfistów',
-      sub: 'Kupuj i sprzedawaj kije bezpośrednio z innymi graczami bez prowizji pośredników.',
-      add_btn: '+ Wystaw kij',
-      search_ph: 'Szukaj modelu, marki, miasta lub sprzedawcy...',
-      sort_new: 'Sortuj: Najnowsze',
-      sort_asc: 'Cena: od najniższej',
-      sort_desc: 'Cena: od najwyższej',
+      eyebrow: 'TGN PRIVATE EXCHANGE',
+      title: 'Giełda Sprzętu C2C',
+      sub: 'Bezpośredni rynek golfistów — 0% prowizji, zweryfikowani gracze i natychmiastowy czat.',
+      stat_ads: 'Ofert',
+      stat_fee: 'Prowizji',
+      stat_chat: 'Czat 1:1',
+      add_btn: '+ Wystaw sprzęt',
+      sec_cat: 'Kategorie sprzętu',
+      sec_cond: 'Stan techniczny',
+      promo_title: '★ Wyróżnij na Stronie Głównej',
+      promo_desc: 'Kliknij gwiazdkę przy swoim ogłoszeniu, aby przypiąć je na samej górze portalu TGN.',
+      search_ph: 'Szukaj kija, marki, miasta...',
+      sort_new: 'Najnowsze',
+      sort_asc: 'Cena rosnąco',
+      sort_desc: 'Cena malejąco',
       cat_all: 'Wszystkie',
       cat_driver: 'Drivery i Wood',
-      cat_irons: 'Irony',
+      cat_irons: 'Zestawy Ironów',
       cat_wedge: 'Wedge',
       cat_putter: 'Puttery',
-      cat_bag: 'Torby i GPS',
-      cond: 'Stan',
-      feat_badge: '★ WYRÓŻNIONE',
-      zoom_hint: 'Powiększ HD',
-      msg_btn: 'Napisz do sprzedawcy',
-      prom_btn: '★ Wyróżnij',
-      prom_active: '★ Na głównej',
+      cat_bag: 'Torby i Dalmierze',
+      cond_all: 'Dowolny stan',
+      cond_mint: '10/10 (Mint)',
+      cond_95: '9.5/10 i wyżej',
+      cond_90: '9/10 i wyżej',
+      feat_badge: '★ TOP',
+      msg_btn: 'Napisz',
+      msg_full: 'Napisz do sprzedawcy',
+      prom_btn: '★ Wyróżnij na głównej',
+      prom_active: '★ Wyróżnione na głównej',
       empty: 'Brak ogłoszeń spełniających wybrane kryteria.',
-      modal_title: 'Wystaw ogłoszenie na Giełdzie C2C',
-      f_name: 'Nazwa sprzętu (marka, model, loft, shaft) *',
+      d_cat: 'Kategoria',
+      d_cond: 'Stan sprzętu',
+      d_city: 'Lokalizacja',
+      d_seller: 'Sprzedawca',
+      modal_title: 'Wystaw sprzęt na Giełdzie C2C',
+      tab_new: 'Nowe ogłoszenie',
+      tab_bag: 'Z Mojej Torby 3D',
+      f_name: 'Model (marka, model, loft, shaft) *',
       f_cat: 'Kategoria',
       f_price: 'Cena (PLN) *',
-      f_cond: 'Stan wizualny i techniczny',
-      f_city: 'Miasto odbioru / wysyłki',
-      f_desc: 'Krótki opis dla kupującego',
-      f_img: 'Link URL do zdjęcia (opcjonalnie)',
-      f_feat: '★ Wyróżnij ogłoszenie również na Stronie Głównej TGN',
+      f_cond: 'Stan',
+      f_city: 'Miasto',
+      f_desc: 'Opis sprzętu',
+      f_img: 'Link URL zdjęcia (opcjonalnie)',
+      f_feat: '★ Wyróżnij od razu na Stronie Głównej TGN',
       f_submit: 'Opublikuj ogłoszenie'
     },
     en: {
-      kicker: 'PLAYER MARKETPLACE C2C',
-      title: 'TGN Marketplace — Pre-Owned Golf Gear',
-      sub: 'Buy and sell golf clubs directly with fellow players with zero broker fees.',
-      add_btn: '+ List a club',
-      search_ph: 'Search model, brand, city, or seller...',
-      sort_new: 'Sort: Latest',
-      sort_asc: 'Price: Low to High',
-      sort_desc: 'Price: High to Low',
-      cat_all: 'All',
+      eyebrow: 'TGN PRIVATE EXCHANGE',
+      title: 'C2C Golf Marketplace',
+      sub: 'Direct player-to-player golf exchange — 0% commission, verified golfers, instant chat.',
+      stat_ads: 'Listings',
+      stat_fee: 'Fee',
+      stat_chat: 'Live Chat',
+      add_btn: '+ List gear',
+      sec_cat: 'Categories',
+      sec_cond: 'Condition',
+      promo_title: '★ Homepage Spotlight',
+      promo_desc: 'Tap the star icon on your listing to feature it right on the TGN Homepage.',
+      search_ph: 'Search club, brand, city...',
+      sort_new: 'Latest',
+      sort_asc: 'Price: Low–High',
+      sort_desc: 'Price: High–Low',
+      cat_all: 'All Gear',
       cat_driver: 'Drivers & Woods',
-      cat_irons: 'Irons',
+      cat_irons: 'Iron Sets',
       cat_wedge: 'Wedges',
       cat_putter: 'Putters',
       cat_bag: 'Bags & GPS',
-      cond: 'Cond.',
-      feat_badge: '★ FEATURED',
-      zoom_hint: 'Zoom HD',
-      msg_btn: 'Message seller',
-      prom_btn: '★ Feature',
-      prom_active: '★ On Home',
-      empty: 'No listings match your current filters.',
-      modal_title: 'Post a Listing on C2C Market',
-      f_name: 'Club name (brand, model, loft, shaft) *',
+      cond_all: 'Any condition',
+      cond_mint: '10/10 (Mint)',
+      cond_95: '9.5/10 & up',
+      cond_90: '9/10 & up',
+      feat_badge: '★ TOP',
+      msg_btn: 'Chat',
+      msg_full: 'Message seller',
+      prom_btn: '★ Feature on Home',
+      prom_active: '★ Featured on Home',
+      empty: 'No listings match your selected filters.',
+      d_cat: 'Category',
+      d_cond: 'Condition',
+      d_city: 'Location',
+      d_seller: 'Seller',
+      modal_title: 'List Gear on C2C Market',
+      tab_new: 'New Listing',
+      tab_bag: 'From My 3D Bag',
+      f_name: 'Club model (brand, loft, shaft) *',
       f_cat: 'Category',
       f_price: 'Price (PLN) *',
       f_cond: 'Condition',
       f_city: 'City',
-      f_desc: 'Short description for buyers',
-      f_img: 'Image URL (optional)',
-      f_feat: '★ Feature this listing on the TGN Homepage as well',
+      f_desc: 'Description',
+      f_img: 'Photo URL (optional)',
+      f_feat: '★ Feature immediately on TGN Homepage',
       f_submit: 'Publish Listing'
     },
     de: {
-      kicker: 'SPIELER-BÖRSE C2C',
-      title: 'TGN Marketplace — Golfausrüstung von Spielern',
-      sub: 'Kaufe und verkaufe Schläger direkt mit anderen Golfern ohne Vermittlungsgebühren.',
+      eyebrow: 'TGN PRIVATE EXCHANGE',
+      title: 'C2C Golf-Börse',
+      sub: 'Direkter Marktplatz unter Golfern — 0% Provision, verifizierte Spieler, Direkt-Chat.',
+      stat_ads: 'Inserate',
+      stat_fee: 'Provision',
+      stat_chat: 'Direkt-Chat',
       add_btn: '+ Inserieren',
-      search_ph: 'Modell, Marke, Stadt oder Verkäufer suchen...',
-      sort_new: 'Sortierung: Neueste',
-      sort_asc: 'Preis: aufsteigend',
-      sort_desc: 'Preis: absteigend',
+      sec_cat: 'Kategorien',
+      sec_cond: 'Zustand',
+      promo_title: '★ Startseiten-Spotlight',
+      promo_desc: 'Klicke auf den Stern bei deinem Inserat, um es auf der TGN-Startseite hervorzuheben.',
+      search_ph: 'Schläger, Marke, Stadt suchen...',
+      sort_new: 'Neueste',
+      sort_asc: 'Preis aufsteigend',
+      sort_desc: 'Preis absteigend',
       cat_all: 'Alle',
       cat_driver: 'Driver & Hölzer',
-      cat_irons: 'Eisen',
+      cat_irons: 'Eisensätze',
       cat_wedge: 'Wedges',
       cat_putter: 'Putter',
       cat_bag: 'Bags & GPS',
-      cond: 'Zust.',
-      feat_badge: '★ EMPFOHLEN',
-      zoom_hint: 'HD-Zoom',
-      msg_btn: 'Verkäufer kontaktieren',
-      prom_btn: '★ Hervorheben',
-      prom_active: '★ Startseite',
+      cond_all: 'Jeder Zustand',
+      cond_mint: '10/10 (Mint)',
+      cond_95: '9.5/10 & besser',
+      cond_90: '9/10 & besser',
+      feat_badge: '★ TOP',
+      msg_btn: 'Chat',
+      msg_full: 'Verkäufer kontaktieren',
+      prom_btn: '★ Auf Startseite zeigen',
+      prom_active: '★ Auf Startseite',
       empty: 'Keine Inserate für diese Filter gefunden.',
-      modal_title: 'Inserat auf der C2C-Börse erstellen',
-      f_name: 'Schlägerbezeichnung (Marke, Modell, Loft, Schaft) *',
+      d_cat: 'Kategorie',
+      d_cond: 'Zustand',
+      d_city: 'Standort',
+      d_seller: 'Verkäufer',
+      modal_title: 'Ausrüstung auf der C2C-Börse inserieren',
+      tab_new: 'Neues Inserat',
+      tab_bag: 'Aus meinem 3D-Bag',
+      f_name: 'Modell (Marke, Loft, Schaft) *',
       f_cat: 'Kategorie',
       f_price: 'Preis (PLN) *',
       f_cond: 'Zustand',
       f_city: 'Stadt',
-      f_desc: 'Kurze Beschreibung für Käufer',
+      f_desc: 'Beschreibung',
       f_img: 'Bild-URL (optional)',
-      f_feat: '★ Inserat zusätzlich auf der TGN-Startseite hervorheben',
+      f_feat: '★ Sofort auf der TGN-Startseite hervorheben',
       f_submit: 'Inserat veröffentlichen'
     }
   };
@@ -617,8 +962,11 @@ const _mktTxt = (key) => {
 const _marketImpl = {
   storageKey: 'tgn_c2c_market_items_v50',
   category: 'ALL',
+  condFilter: 'ALL',
   searchQuery: '',
   sortBy: 'NEW',
+  mobileCols: 2,
+  modalTab: 'NEW',
 
   defaultItems: [
     {
@@ -647,14 +995,14 @@ const _marketImpl = {
     },
     {
       id: 503,
-      title: 'Scotty Cameron Special Select Newport 2 Putter',
+      title: 'Scotty Cameron Phantom X 5.5 Putter (34")',
       category: 'PUTTER',
-      price: 1450,
+      price: 1550,
       cond: '9.5/10',
       seller: 'Bartek_W',
       hcp: '11.0',
       city: 'Wrocław',
-      desc: 'Długość 34 cale, oryginalny grip Pistolini Plus oraz czerwony pokrowiec kolekcjonerski w komplecie.',
+      desc: 'Długość 34 cale, oryginalny grip Pistolini Plus oraz oryginalny pokrowiec Scotty Cameron w komplecie.',
       imgUrl: ''
     },
     {
@@ -735,14 +1083,29 @@ const _marketImpl = {
     return 'DRIVER';
   },
 
+  parseCondScore: function(cond) {
+    const m = String(cond || '').match(/(\d+(?:\.\d+)?)/);
+    return m ? parseFloat(m[1]) : 9.0;
+  },
+
   setCategory: function(cat) {
     window.MarketComponent.category = cat;
     window.MarketComponent.refreshView();
   },
 
+  setCondFilter: function(cf) {
+    window.MarketComponent.condFilter = cf;
+    window.MarketComponent.refreshView();
+  },
+
+  setMobileCols: function(cols) {
+    window.MarketComponent.mobileCols = cols === 1 ? 1 : 2;
+    window.MarketComponent.refreshView();
+  },
+
   onSearch: function(val) {
     window.MarketComponent.searchQuery = String(val || '');
-    const grid = document.getElementById('tgnMktGridContainer');
+    const grid = document.getElementById('tgnExGridContainer');
     if (grid) {
       grid.innerHTML = window.MarketComponent.buildCardsHTML();
     }
@@ -797,92 +1160,213 @@ const _marketImpl = {
     window.MarketComponent.refreshView();
   },
 
-  zoomPhoto: function(itemId) {
+  /* Pełny modal szczegółów ogłoszenia po kliknięciu karty */
+  openDetailModal: function(itemId) {
     const item = window.MarketComponent.getItems().find(i => Number(i.id) === Number(itemId));
     if (!item) return;
-    const imgUrl = _mktImg(item.title, item.imgUrl);
-    if (window.app && typeof window.app.openPhotoZoom === 'function') {
-      window.app.openPhotoZoom(item.title, imgUrl, `${_mktTxt('cond')}: ${item.cond} • ${item.city} • ${item.price} PLN`);
-    }
-  },
 
-  openAddModal: function() {
-    let ov = document.getElementById('tgnMktAddModal');
+    let ov = document.getElementById('tgnExDetailOverlay');
     if (!ov) {
       ov = document.createElement('div');
-      ov.id = 'tgnMktAddModal';
+      ov.id = 'tgnExDetailOverlay';
+      ov.className = 'tgn-ex-overlay';
+      ov.onclick = () => window.MarketComponent.closeDetailModal();
+      document.body.appendChild(ov);
+    }
+
+    const imgUrl = _exImg(item.title, item.imgUrl);
+    const fallbackUrl = _exFallback(item.title);
+    const isFeat = window.MarketComponent.isPromotedOnHome(item.title);
+    const safeSeller = String(item.seller || 'Gracz').replace(/['"\\]/g, '');
+
+    ov.innerHTML = `
+      <div class="tgn-ex-modal" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+          <div>
+            <span style="font-size:0.65rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#cca454;">${_exEsc(item.category)} • ${_exEsc(item.city)}</span>
+            <h3 style="font-family:'Playfair Display',Georgia,serif; font-size:1.25rem; color:#f3f6f4; margin:0.2rem 0 0; line-height:1.2;">${_exEsc(item.title)}</h3>
+          </div>
+          <button type="button" style="background:rgba(223,232,227,0.12); border:none; color:#f3f6f4; width:30px; height:30px; border-radius:50%; cursor:pointer; flex-shrink:0;" onclick="window.MarketComponent.closeDetailModal()">✕</button>
+        </div>
+
+        <div class="tgn-ex-detail-img">
+          <img src="${_exEsc(imgUrl)}" alt="${_exEsc(item.title)}" onerror="this.onerror=null; this.src='${_exEsc(fallbackUrl)}';">
+        </div>
+
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:0.5rem;">
+          <strong style="font-size:1.55rem; font-weight:800; color:#f2da96;">${item.price} PLN</strong>
+          <span style="font-size:0.76rem; color:#95ada1; font-weight:600;">${_exTxt('d_seller')}: ${_exEsc(item.seller)} (HCP ${_exEsc(item.hcp || '12.0')})</span>
+        </div>
+
+        <div class="tgn-ex-specs-grid">
+          <div class="tgn-ex-spec-box">
+            <span>${_exTxt('d_cond')}</span>
+            <strong style="color:#f5df9e;">${_exEsc(item.cond)}</strong>
+          </div>
+          <div class="tgn-ex-spec-box">
+            <span>${_exTxt('d_city')}</span>
+            <strong>${_exEsc(item.city)}</strong>
+          </div>
+          <div class="tgn-ex-spec-box">
+            <span>${_exTxt('d_cat')}</span>
+            <strong>${_exEsc(item.category)}</strong>
+          </div>
+          <div class="tgn-ex-spec-box">
+            <span>${_exTxt('d_seller')}</span>
+            <strong>${_exEsc(item.seller)}</strong>
+          </div>
+        </div>
+
+        <p style="font-size:0.83rem; color:#dce5e0; line-height:1.5; margin:0.6rem 0 1rem;">${_exEsc(item.desc)}</p>
+
+        <div style="display:grid; grid-template-columns:1fr auto; gap:0.55rem;">
+          <button type="button" class="tgn-ex-cta-gold" style="justify-content:center; padding:0.65rem 1.2rem;" onclick="window.MarketComponent.closeDetailModal(); window.app && window.app.openChat('${safeSeller}');">
+            💬 ${_exTxt('msg_full')}
+          </button>
+          <button type="button" class="tgn-ex-sort" style="padding:0.6rem 0.95rem; border-color:${isFeat ? '#f5df9e' : 'rgba(204,164,84,0.45)'}; color:#f5df9e;" onclick="window.MarketComponent.togglePromoteOnHome(${Number(item.id)}); window.MarketComponent.openDetailModal(${Number(item.id)});">
+            ${isFeat ? _exTxt('prom_active') : _exTxt('prom_btn')}
+          </button>
+        </div>
+      </div>
+    `;
+    ov.style.display = 'flex';
+  },
+
+  closeDetailModal: function() {
+    const ov = document.getElementById('tgnExDetailOverlay');
+    if (ov) ov.style.display = 'none';
+  },
+
+  openAddModal: function(tab = 'NEW') {
+    window.MarketComponent.modalTab = tab;
+    if (typeof ProfileAndBagComponent !== 'undefined' && ProfileAndBagComponent.initSavedBag) {
+      ProfileAndBagComponent.initSavedBag();
+    }
+
+    let ov = document.getElementById('tgnExAddOverlay');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'tgnExAddOverlay';
+      ov.className = 'tgn-ex-overlay';
       ov.onclick = () => window.MarketComponent.closeAddModal();
       document.body.appendChild(ov);
     }
 
     const u = (window.AppData && window.AppData.user) ? window.AppData.user : (window.DefaultUser || {});
+    const bag = (window.AppData && Array.isArray(window.AppData.bag)) ? window.AppData.bag : [];
+    const isNew = tab === 'NEW';
+
+    const bagHTML = bag.length === 0
+      ? `<p style="font-size:0.8rem; color:#95ada1; text-align:center; padding:1.2rem 0;">Brak kijów w Mojej Torbie 3D.</p>`
+      : bag.map(c => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; background:rgba(223,232,227,0.06); border:1px solid rgba(223,232,227,0.14); border-radius:11px; padding:0.62rem 0.78rem; margin-bottom:0.48rem;">
+            <div style="min-width:0;">
+              <strong style="font-size:0.82rem; color:#f3f6f4; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${_exEsc(c.name)}</strong>
+              <span style="font-size:0.68rem; color:#95ada1;">${_exEsc(c.loft || '')} • ${_exEsc(c.cond || '9/10')} • ${_exEsc(c.val || '1200 zł')}</span>
+            </div>
+            <button type="button" class="tgn-ex-btn-msg" onclick="window.MarketComponent.listFromBag(${Number(c.id)})">+ Wystaw</button>
+          </div>
+        `).join('');
 
     ov.innerHTML = `
-      <div class="tgn-mkt-modal-card" onclick="event.stopPropagation()">
+      <div class="tgn-ex-modal" onclick="event.stopPropagation()">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="color:#f3f6f4; font-size:1rem;">${_mktTxt('modal_title')}</strong>
+          <strong style="color:#f3f6f4; font-size:0.98rem;">${_exTxt('modal_title')}</strong>
           <button type="button" style="background:rgba(223,232,227,0.12); border:none; color:#f3f6f4; width:28px; height:28px; border-radius:50%; cursor:pointer;" onclick="window.MarketComponent.closeAddModal()">✕</button>
         </div>
 
-        <div class="tgn-mkt-form-grid">
-          <div style="grid-column:span 2;">
-            <label>${_mktTxt('f_name')}</label>
-            <input type="text" id="mktNewTitle" placeholder="np. Titleist TSR2 10° Tensei Blue 55 Stiff">
-          </div>
-          <div>
-            <label>${_mktTxt('f_cat')}</label>
-            <select id="mktNewCat">
-              <option value="DRIVER">${_mktTxt('cat_driver')}</option>
-              <option value="IRONS">${_mktTxt('cat_irons')}</option>
-              <option value="WEDGE">${_mktTxt('cat_wedge')}</option>
-              <option value="PUTTER">${_mktTxt('cat_putter')}</option>
-              <option value="BAG">${_mktTxt('cat_bag')}</option>
-            </select>
-          </div>
-          <div>
-            <label>${_mktTxt('f_price')}</label>
-            <input type="number" id="mktNewPrice" placeholder="np. 1350">
-          </div>
-          <div>
-            <label>${_mktTxt('f_cond')}</label>
-            <select id="mktNewCond">
-              <option value="10/10 (Mint)">10/10 (Mint)</option>
-              <option value="9.5/10" selected>9.5/10</option>
-              <option value="9/10">9/10</option>
-              <option value="8.5/10">8.5/10</option>
-              <option value="8/10">8/10</option>
-            </select>
-          </div>
-          <div>
-            <label>${_mktTxt('f_city')}</label>
-            <input type="text" id="mktNewCity" value="${_mktEsc(u.city || 'Warszawa')}">
-          </div>
-          <div style="grid-column:span 2;">
-            <label>${_mktTxt('f_desc')}</label>
-            <textarea id="mktNewDesc" rows="2" placeholder="Stan główki, gripu, czy w zestawie jest headcover..."></textarea>
-          </div>
-          <div style="grid-column:span 2;">
-            <label>${_mktTxt('f_img')}</label>
-            <input type="text" id="mktNewImg" placeholder="https://...">
-          </div>
+        <div class="tgn-ex-tabs">
+          <button type="button" class="tgn-ex-tab ${isNew ? 'active' : ''}" onclick="window.MarketComponent.openAddModal('NEW')">${_exTxt('tab_new')}</button>
+          <button type="button" class="tgn-ex-tab ${!isNew ? 'active' : ''}" onclick="window.MarketComponent.openAddModal('BAG')">${_exTxt('tab_bag')} (${bag.length})</button>
         </div>
 
-        <label class="tgn-mkt-check-row">
-          <input type="checkbox" id="mktNewFeatureHome" checked style="accent-color:#cca454; width:16px; height:16px;">
-          <span>${_mktTxt('f_feat')}</span>
-        </label>
+        ${isNew ? `
+          <div class="tgn-ex-form-grid">
+            <div style="grid-column:span 2;">
+              <label>${_exTxt('f_name')}</label>
+              <input type="text" id="mktNewTitle" placeholder="np. Titleist TSR2 10° Tensei Blue 55 Stiff">
+            </div>
+            <div>
+              <label>${_exTxt('f_cat')}</label>
+              <select id="mktNewCat">
+                <option value="DRIVER">${_exTxt('cat_driver')}</option>
+                <option value="IRONS">${_exTxt('cat_irons')}</option>
+                <option value="WEDGE">${_exTxt('cat_wedge')}</option>
+                <option value="PUTTER">${_exTxt('cat_putter')}</option>
+                <option value="BAG">${_exTxt('cat_bag')}</option>
+              </select>
+            </div>
+            <div>
+              <label>${_exTxt('f_price')}</label>
+              <input type="number" id="mktNewPrice" placeholder="np. 1350">
+            </div>
+            <div>
+              <label>${_exTxt('f_cond')}</label>
+              <select id="mktNewCond">
+                <option value="10/10 (Mint)">10/10 (Mint)</option>
+                <option value="9.5/10" selected>9.5/10</option>
+                <option value="9/10">9/10</option>
+                <option value="8.5/10">8.5/10</option>
+                <option value="8/10">8/10</option>
+              </select>
+            </div>
+            <div>
+              <label>${_exTxt('f_city')}</label>
+              <input type="text" id="mktNewCity" value="${_exEsc(u.city || 'Warszawa')}">
+            </div>
+            <div style="grid-column:span 2;">
+              <label>${_exTxt('f_desc')}</label>
+              <textarea id="mktNewDesc" rows="2" placeholder="Stan główki, gripu, czy w zestawie jest headcover..."></textarea>
+            </div>
+            <div style="grid-column:span 2;">
+              <label>${_exTxt('f_img')}</label>
+              <input type="text" id="mktNewImg" placeholder="https://...">
+            </div>
+          </div>
 
-        <button type="button" class="tgn-mkt-gold-btn" style="width:100%; justify-content:center; padding:0.72rem;" onclick="window.MarketComponent.submitNewListing()">
-          ${_mktTxt('f_submit')} →
-        </button>
+          <label class="tgn-ex-check-row">
+            <input type="checkbox" id="mktNewFeatureHome" checked style="accent-color:#cca454; width:16px; height:16px;">
+            <span>${_exTxt('f_feat')}</span>
+          </label>
+
+          <button type="button" class="tgn-ex-cta-gold" style="width:100%; justify-content:center; padding:0.7rem;" onclick="window.MarketComponent.submitNewListing()">
+            ${_exTxt('f_submit')} →
+          </button>
+        ` : bagHTML}
       </div>
     `;
     ov.style.display = 'flex';
   },
 
   closeAddModal: function() {
-    const ov = document.getElementById('tgnMktAddModal');
+    const ov = document.getElementById('tgnExAddOverlay');
     if (ov) ov.style.display = 'none';
+  },
+
+  listFromBag: function(clubId) {
+    const club = (window.AppData && window.AppData.bag ? window.AppData.bag : []).find(c => Number(c.id) === Number(clubId));
+    if (!club) return;
+    const u = (window.AppData && window.AppData.user) ? window.AppData.user : (window.DefaultUser || {});
+    const price = parseInt(String(club.val || '1200').replace(/\D/g, ''), 10) || 1200;
+    const title = `${club.name}${club.loft ? ` (${club.loft})` : ''}`;
+
+    const list = window.MarketComponent.getItems();
+    list.unshift({
+      id: Date.now(),
+      title,
+      category: window.MarketComponent.detectCategory(title),
+      price,
+      cond: club.cond || '9/10',
+      seller: u.name || 'Marek',
+      hcp: String(u.hcp || '12.4'),
+      city: u.city || 'Polska',
+      desc: `Sprzęt z torby gracza ${u.name || 'TGN'}. Parametry: ${club.loft || 'Standard'}.`,
+      imgUrl: club.imgUrl || ''
+    });
+    window.MarketComponent.saveItems(list);
+    window.MarketComponent.closeAddModal();
+    if (window.app && window.app.showToast) window.app.showToast(`Wystawiono z Torby 3D: ${title}`);
+    window.MarketComponent.refreshView();
   },
 
   submitNewListing: function() {
@@ -947,6 +1431,14 @@ const _marketImpl = {
       items = items.filter(i => i.category === window.MarketComponent.category);
     }
 
+    if (window.MarketComponent.condFilter === 'MINT') {
+      items = items.filter(i => window.MarketComponent.parseCondScore(i.cond) >= 9.9);
+    } else if (window.MarketComponent.condFilter === '95') {
+      items = items.filter(i => window.MarketComponent.parseCondScore(i.cond) >= 9.5);
+    } else if (window.MarketComponent.condFilter === '90') {
+      items = items.filter(i => window.MarketComponent.parseCondScore(i.cond) >= 9.0);
+    }
+
     if (window.MarketComponent.searchQuery.trim()) {
       const q = window.MarketComponent.searchQuery.trim().toLowerCase();
       items = items.filter(i =>
@@ -961,53 +1453,44 @@ const _marketImpl = {
     else if (window.MarketComponent.sortBy === 'PRICE_DESC') items.sort((a, b) => b.price - a.price);
 
     if (items.length === 0) {
-      return `<div style="grid-column:1/-1; text-align:center; padding:2.5rem 1rem; color:#95ada1; background:rgba(5,24,17,0.7); border-radius:16px; border:1px solid rgba(223,232,227,0.14);">${_mktTxt('empty')}</div>`;
+      return `<div style="grid-column:1/-1; text-align:center; padding:2.5rem 1rem; color:#95ada1; background:rgba(5,24,17,0.72); border-radius:16px; border:1px solid rgba(223,232,227,0.14);">${_exTxt('empty')}</div>`;
     }
 
     return items.map(item => {
-      const imgUrl = _mktImg(item.title, item.imgUrl);
-      const fallbackUrl = _mktFallback(item.title);
+      const imgUrl = _exImg(item.title, item.imgUrl);
+      const fallbackUrl = _exFallback(item.title);
       const isFeat = window.MarketComponent.isPromotedOnHome(item.title);
       const safeSeller = String(item.seller || 'Gracz').replace(/['"\\]/g, '');
 
       return `
-        <article class="tgn-mkt-card ${isFeat ? 'is-featured' : ''}">
-          <div>
-            <div class="tgn-mkt-stage" onclick="window.MarketComponent.zoomPhoto(${Number(item.id)})">
-              <img src="${_mktEsc(imgUrl)}" alt="${_mktEsc(item.title)}" onerror="this.onerror=null; this.src='${_mktEsc(fallbackUrl)}';">
-              ${isFeat ? `<span class="tgn-mkt-badge-feat">${_mktTxt('feat_badge')}</span>` : ''}
-              <span class="tgn-mkt-badge-cond">${_mktTxt('cond')}: ${_mktEsc(item.cond)}</span>
-              <span class="tgn-mkt-zoom-hint">🔍 ${_mktTxt('zoom_hint')}</span>
+        <article class="tgn-ex-card ${isFeat ? 'is-featured' : ''}" onclick="window.MarketComponent.openDetailModal(${Number(item.id)})">
+          <div class="tgn-ex-stage">
+            <div class="tgn-ex-photo-mat">
+              <img src="${_exEsc(imgUrl)}" alt="${_exEsc(item.title)}" onerror="this.onerror=null; this.src='${_exEsc(fallbackUrl)}';">
+            </div>
+            ${isFeat ? `<span class="tgn-ex-badge-feat">${_exTxt('feat_badge')}</span>` : ''}
+            <span class="tgn-ex-badge-cond">${_exEsc(item.cond)}</span>
+          </div>
+
+          <div class="tgn-ex-body">
+            <div>
+              <div class="tgn-ex-kicker">
+                <span>${_exEsc(item.category)} • ${_exEsc(item.city)}</span>
+                <span>HCP ${_exEsc(item.hcp || '12.0')}</span>
+              </div>
+              <h3 class="tgn-ex-card-title">${_exEsc(item.title)}</h3>
+              <div class="tgn-ex-seller-line">${_exEsc(item.seller)} • ${_exEsc(item.city)}</div>
             </div>
 
-            <div class="tgn-mkt-body">
-              <div>
-                <div class="tgn-mkt-meta-top">
-                  <span>${_mktEsc(item.category)} • ${_mktEsc(item.city)}</span>
-                  <span>HCP ${_mktEsc(item.hcp || '12.0')}</span>
-                </div>
-                <h3 class="tgn-mkt-title">${_mktEsc(item.title)}</h3>
-                <p class="tgn-mkt-desc">${_mktEsc(item.desc)}</p>
-                <div class="tgn-mkt-pills">
-                  <span class="tgn-mkt-pill emerald">${_mktTxt('cond')}: ${_mktEsc(item.cond)}</span>
-                  <span class="tgn-mkt-pill">${_mktEsc(item.city)}</span>
-                </div>
-              </div>
-
-              <div class="tgn-mkt-foot">
-                <div class="tgn-mkt-price-row">
-                  <span class="tgn-mkt-price">${item.price} PLN</span>
-                  <span class="tgn-mkt-seller">${_mktEsc(item.seller)}</span>
-                </div>
-
-                <div class="tgn-mkt-actions">
-                  <button type="button" class="tgn-mkt-btn-chat" onclick="window.app && window.app.openChat('${safeSeller}')">
-                    💬 ${_mktTxt('msg_btn')}
-                  </button>
-                  <button type="button" class="tgn-mkt-btn-prom ${isFeat ? 'active' : ''}" onclick="window.MarketComponent.togglePromoteOnHome(${Number(item.id)})">
-                    ${isFeat ? _mktTxt('prom_active') : _mktTxt('prom_btn')}
-                  </button>
-                </div>
+            <div class="tgn-ex-foot">
+              <span class="tgn-ex-price">${item.price} zł</span>
+              <div class="tgn-ex-card-btns">
+                <button type="button" class="tgn-ex-btn-msg" onclick="event.stopPropagation(); window.app && window.app.openChat('${safeSeller}');">
+                  ${_exTxt('msg_btn')}
+                </button>
+                <button type="button" class="tgn-ex-btn-star ${isFeat ? 'active' : ''}" title="${_exTxt('prom_btn')}" onclick="event.stopPropagation(); window.MarketComponent.togglePromoteOnHome(${Number(item.id)});">
+                  ★
+                </button>
               </div>
             </div>
           </div>
@@ -1024,55 +1507,138 @@ const _marketImpl = {
       window.TGN_I18N.applyToChrome();
     }
 
+    const allItems = window.MarketComponent.getItems();
+    const countByCat = (id) => id === 'ALL' ? allItems.length : allItems.filter(i => i.category === id).length;
+
     const cats = [
-      { id: 'ALL', label: _mktTxt('cat_all') },
-      { id: 'DRIVER', label: _mktTxt('cat_driver') },
-      { id: 'IRONS', label: _mktTxt('cat_irons') },
-      { id: 'WEDGE', label: _mktTxt('cat_wedge') },
-      { id: 'PUTTER', label: _mktTxt('cat_putter') },
-      { id: 'BAG', label: _mktTxt('cat_bag') }
+      { id: 'ALL', label: _exTxt('cat_all') },
+      { id: 'DRIVER', label: _exTxt('cat_driver') },
+      { id: 'IRONS', label: _exTxt('cat_irons') },
+      { id: 'WEDGE', label: _exTxt('cat_wedge') },
+      { id: 'PUTTER', label: _exTxt('cat_putter') },
+      { id: 'BAG', label: _exTxt('cat_bag') }
     ];
 
-    const catsHTML = cats.map(c => `
-      <button type="button" class="tgn-mkt-cat-pill ${window.MarketComponent.category === c.id ? 'active' : ''}" onclick="window.MarketComponent.setCategory('${c.id}')">${c.label}</button>
+    const conds = [
+      { id: 'ALL', label: _exTxt('cond_all') },
+      { id: 'MINT', label: _exTxt('cond_mint') },
+      { id: '95', label: _exTxt('cond_95') },
+      { id: '90', label: _exTxt('cond_90') }
+    ];
+
+    const sideCatsHTML = cats.map(c => `
+      <button type="button" class="tgn-ex-side-btn ${window.MarketComponent.category === c.id ? 'active' : ''}" onclick="window.MarketComponent.setCategory('${c.id}')">
+        <span>${c.label}</span>
+        <span class="tgn-ex-side-cnt">${countByCat(c.id)}</span>
+      </button>
     `).join('');
 
-    return `
-      <div class="tgn-mkt-wrap">
+    const sideCondsHTML = conds.map(cf => `
+      <button type="button" class="tgn-ex-side-btn ${window.MarketComponent.condFilter === cf.id ? 'active' : ''}" onclick="window.MarketComponent.setCondFilter('${cf.id}')">
+        <span>${cf.label}</span>
+      </button>
+    `).join('');
 
-        <section class="tgn-mkt-hero">
-          <div class="tgn-mkt-top-row">
-            <div>
-              <span class="tgn-mkt-kicker">${_mktTxt('kicker')}</span>
-              <h1 class="tgn-mkt-h1">${_mktTxt('title')}</h1>
-              <p class="tgn-mkt-sub">${_mktTxt('sub')}</p>
+    const mobCatsHTML = cats.map(c => `
+      <button type="button" class="tgn-ex-cat-chip ${window.MarketComponent.category === c.id ? 'active' : ''}" onclick="window.MarketComponent.setCategory('${c.id}')">${c.label} (${countByCat(c.id)})</button>
+    `).join('');
+
+    const colsClass = window.MarketComponent.mobileCols === 1 ? 'cols-1' : 'cols-2';
+
+    return `
+      <div class="tgn-ex-wrap">
+
+        <!-- 1. KOMPAKTOWY BANER REDAKCYJNY -->
+        <section class="tgn-ex-banner">
+          <div class="tgn-ex-banner-left">
+            <span class="tgn-ex-eyebrow">${_exTxt('eyebrow')}</span>
+            <h1 class="tgn-ex-title">${_exTxt('title')}</h1>
+            <p class="tgn-ex-sub">${_exTxt('sub')}</p>
+          </div>
+
+          <div class="tgn-ex-banner-right">
+            <div class="tgn-ex-stats">
+              <div class="tgn-ex-stat">
+                <strong>${allItems.length}</strong>
+                <span>${_exTxt('stat_ads')}</span>
+              </div>
+              <div class="tgn-ex-stat-div"></div>
+              <div class="tgn-ex-stat">
+                <strong>0%</strong>
+                <span>${_exTxt('stat_fee')}</span>
+              </div>
+              <div class="tgn-ex-stat-div"></div>
+              <div class="tgn-ex-stat">
+                <strong>24/7</strong>
+                <span>${_exTxt('stat_chat')}</span>
+              </div>
             </div>
-            <button type="button" class="tgn-mkt-gold-btn" onclick="window.MarketComponent.openAddModal()">
-              ${_mktTxt('add_btn')}
+
+            <button type="button" class="tgn-ex-cta-gold" onclick="window.MarketComponent.openAddModal('NEW')">
+              ${_exTxt('add_btn')}
             </button>
           </div>
+        </section>
 
-          <div class="tgn-mkt-controls">
-            <div class="tgn-mkt-search">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="text" value="${_mktEsc(window.MarketComponent.searchQuery)}" placeholder="${_mktTxt('search_ph')}" oninput="window.MarketComponent.onSearch(this.value)">
+        <!-- 2. UKŁAD 2-PANELOWY (LEWY PANEL FILTRÓW + GALERIA) -->
+        <div class="tgn-ex-layout">
+
+          <!-- Lewy panel filtrów (Desktop) -->
+          <aside class="tgn-ex-sidebar">
+            <div class="tgn-ex-side-sec">
+              <h4>${_exTxt('sec_cat')}</h4>
+              <div class="tgn-ex-side-list">${sideCatsHTML}</div>
             </div>
 
-            <select class="tgn-mkt-select" onchange="window.MarketComponent.setSort(this.value)">
-              <option value="NEW" ${window.MarketComponent.sortBy === 'NEW' ? 'selected' : ''}>${_mktTxt('sort_new')}</option>
-              <option value="PRICE_ASC" ${window.MarketComponent.sortBy === 'PRICE_ASC' ? 'selected' : ''}>${_mktTxt('sort_asc')}</option>
-              <option value="PRICE_DESC" ${window.MarketComponent.sortBy === 'PRICE_DESC' ? 'selected' : ''}>${_mktTxt('sort_desc')}</option>
-            </select>
+            <div class="tgn-ex-side-sec">
+              <h4>${_exTxt('sec_cond')}</h4>
+              <div class="tgn-ex-side-list">${sideCondsHTML}</div>
+            </div>
+
+            <div class="tgn-ex-promo-box">
+              <strong>${_exTxt('promo_title')}</strong>
+              <p>${_exTxt('promo_desc')}</p>
+              <button type="button" class="tgn-ex-cta-gold" style="width:100%; justify-content:center; padding:0.46rem 0.9rem; font-size:0.74rem;" onclick="window.MarketComponent.openAddModal('BAG')">
+                ${_exTxt('tab_bag')} →
+              </button>
+            </div>
+          </aside>
+
+          <!-- Prawa kolumna: Toolbar + Siatka ofert -->
+          <div class="tgn-ex-main">
+            <div class="tgn-ex-toolbar">
+              <div class="tgn-ex-search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" value="${_exEsc(window.MarketComponent.searchQuery)}" placeholder="${_exTxt('search_ph')}" oninput="window.MarketComponent.onSearch(this.value)">
+              </div>
+
+              <select class="tgn-ex-sort" onchange="window.MarketComponent.setSort(this.value)">
+                <option value="NEW" ${window.MarketComponent.sortBy === 'NEW' ? 'selected' : ''}>${_exTxt('sort_new')}</option>
+                <option value="PRICE_ASC" ${window.MarketComponent.sortBy === 'PRICE_ASC' ? 'selected' : ''}>${_exTxt('sort_asc')}</option>
+                <option value="PRICE_DESC" ${window.MarketComponent.sortBy === 'PRICE_DESC' ? 'selected' : ''}>${_exTxt('sort_desc')}</option>
+              </select>
+
+              <!-- Przełącznik 2 kolumny / 1 kolumna na mobile -->
+              <div class="tgn-ex-view-toggle">
+                <button type="button" class="tgn-ex-vt-btn ${window.MarketComponent.mobileCols === 2 ? 'active' : ''}" title="2 kolumny" onclick="window.MarketComponent.setMobileCols(2)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                </button>
+                <button type="button" class="tgn-ex-vt-btn ${window.MarketComponent.mobileCols === 1 ? 'active' : ''}" title="1 kolumna" onclick="window.MarketComponent.setMobileCols(1)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="tgn-ex-mob-cats">
+              ${mobCatsHTML}
+            </div>
+
+            <section class="tgn-ex-grid ${colsClass}" id="tgnExGridContainer">
+              ${window.MarketComponent.buildCardsHTML()}
+            </section>
           </div>
 
-          <div class="tgn-mkt-cats">
-            ${catsHTML}
-          </div>
-        </section>
-
-        <section class="tgn-mkt-grid" id="tgnMktGridContainer">
-          ${window.MarketComponent.buildCardsHTML()}
-        </section>
+        </div>
 
       </div>
     `;
