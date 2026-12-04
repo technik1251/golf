@@ -1,21 +1,18 @@
 /* =========================================================================
-   MODUŁ MARKETPLACE C2C v50.0 — ROYAL BOTTLE & BRUSHED GOLD EDITION
-   - Spójna estetyka ze Stroną Główną: głęboka butelkowa zieleń, szczotkowane złoto,
-     satynowa kość słoniowa i przydymione studio za sprzętem (zero ucinania tekstów)
-   - Pełna obsługa języków PL / EN / DE
-   - Wyszukiwarka na żywo, filtry kategorii, sortowanie oraz płatne wyróżnianie
-     ogłoszeń bezpośrednio na Stronę Główną (integracja z HomeFeaturedC2C)
-   - Formularz wystawiania sprzętu (nowe ogłoszenie lub szybki import z Torby 3D)
+   MODUŁ MARKETPLACE C2C v50.1 — ROYAL BOTTLE & BRUSHED GOLD EDITION
+   - Kompatybilność z MarketComponent oraz MarketplaceComponent w app.js
+   - Spójna estetyka ze Stroną Główną: butelkowa zieleń, szczotkowane złoto,
+     satynowa kość słoniowa i przydymione studio za sprzętem
+   - Pełna obsługa języków PL / EN / DE oraz wyróżniania na Stronie Głównej
    ========================================================================= */
 
-(function loadMarketStylesV50() {
-  const old = document.getElementById('tgnMarketV50Styles');
+(function loadMarketStylesV501() {
+  const old = document.getElementById('tgnMarketV50Styles') || document.getElementById('tgnMarketV501Styles');
   if (old) old.remove();
 
   const style = document.createElement('style');
-  style.id = 'tgnMarketV50Styles';
+  style.id = 'tgnMarketV501Styles';
   style.textContent = `
-    /* Zharmonizowanie aktywnego przycisku nawigacji na mobile (złoto zamiast limonki) */
     body:has(.tgn-mkt-wrap) #mainNav.tgn-hdr-nav .tgn-nav-btn.active {
       background: linear-gradient(135deg, #f5df9e, #cca454) !important;
       color: #061d14 !important;
@@ -40,7 +37,6 @@
       box-sizing: border-box;
     }
 
-    /* 1. NAGŁÓWEK GIEŁDY C2C + PASEK FILTRÓW */
     .tgn-mkt-hero {
       position: relative;
       background:
@@ -119,7 +115,6 @@
       filter: brightness(1.07);
     }
 
-    /* Pasek wyszukiwania i sortowania */
     .tgn-mkt-controls {
       display: grid;
       grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.8fr);
@@ -135,9 +130,7 @@
       padding: 0.54rem 0.85rem;
       transition: border-color 0.18s;
     }
-    .tgn-mkt-search:focus-within {
-      border-color: #cca454;
-    }
+    .tgn-mkt-search:focus-within { border-color: #cca454; }
     .tgn-mkt-search svg { color: #cca454; flex-shrink: 0; }
     .tgn-mkt-search input {
       width: 100%;
@@ -162,7 +155,6 @@
     }
     .tgn-mkt-select option { background: #07261b; color: #f3f6f4; }
 
-    /* Pigułki kategorii */
     .tgn-mkt-cats {
       display: flex;
       align-items: center;
@@ -195,7 +187,6 @@
       font-weight: 800;
     }
 
-    /* 2. SIATKA OGŁOSZEŃ C2C — ZERO UCINANIA TEKSTU */
     .tgn-mkt-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -225,7 +216,6 @@
       box-shadow: 0 22px 44px rgba(0, 0, 0, 0.68), 0 0 26px rgba(245, 223, 158, 0.2);
     }
 
-    /* Przydymione studio za sprzętem (bez białych ramek!) */
     .tgn-mkt-stage {
       position: relative;
       width: 100%;
@@ -248,9 +238,7 @@
       filter: contrast(1.12) brightness(1.04);
       transition: transform 0.28s ease;
     }
-    .tgn-mkt-card:hover .tgn-mkt-stage img {
-      transform: scale(1.06);
-    }
+    .tgn-mkt-card:hover .tgn-mkt-stage img { transform: scale(1.06); }
 
     .tgn-mkt-badge-cond {
       position: absolute;
@@ -422,7 +410,6 @@
       border-color: #f5df9e;
     }
 
-    /* 3. MODAL DODAWANIA OGŁOSZENIA */
     #tgnMktAddModal {
       position: fixed;
       inset: 0;
@@ -627,7 +614,7 @@ const _mktTxt = (key) => {
   return (map[lang] && map[lang][key]) || map.pl[key] || key;
 };
 
-window.MarketComponent = {
+const _marketImpl = {
   storageKey: 'tgn_c2c_market_items_v50',
   category: 'ALL',
   searchQuery: '',
@@ -717,13 +704,12 @@ window.MarketComponent = {
       }
     } catch (e) {}
 
-    // Jeśli w AppData istnieją starsze dane giełdy, połącz je bez duplikatów
     const legacy = (window.AppData && Array.isArray(window.AppData.marketItems)) ? window.AppData.marketItems : [];
     if (legacy.length > 0) {
-      const mapped = legacy.map((it, idx) => ({
+      return legacy.map((it, idx) => ({
         id: it.id || (700 + idx),
         title: it.name || it.title || 'Sprzęt golfowy',
-        category: this.detectCategory(it.name || it.title || ''),
+        category: window.MarketComponent.detectCategory(it.name || it.title || ''),
         price: parseInt(String(it.price || '990').replace(/\D/g, ''), 10) || 990,
         cond: String(it.cond || '9/10').replace(/^Stan:\s*/i, ''),
         seller: String(it.seller || 'Gracz_TGN').replace(/\s*\(HCP.*\)$/i, ''),
@@ -732,7 +718,6 @@ window.MarketComponent = {
         desc: it.desc || 'Sprzęt zadbany, gotowy do gry na sezon.',
         imgUrl: it.imgUrl || ''
       }));
-      return mapped;
     }
     return [...this.defaultItems];
   },
@@ -751,26 +736,31 @@ window.MarketComponent = {
   },
 
   setCategory: function(cat) {
-    this.category = cat;
-    this.refreshView();
+    window.MarketComponent.category = cat;
+    window.MarketComponent.refreshView();
   },
 
   onSearch: function(val) {
-    this.searchQuery = String(val || '');
+    window.MarketComponent.searchQuery = String(val || '');
     const grid = document.getElementById('tgnMktGridContainer');
     if (grid) {
-      grid.innerHTML = this.buildCardsHTML();
+      grid.innerHTML = window.MarketComponent.buildCardsHTML();
     }
   },
 
   setSort: function(val) {
-    this.sortBy = val;
-    this.refreshView();
+    window.MarketComponent.sortBy = val;
+    window.MarketComponent.refreshView();
   },
 
   refreshView: function() {
     if (window.app && typeof window.app.switchTab === 'function') {
       window.app.switchTab('marketplace');
+      return;
+    }
+    const appCont = document.getElementById('appContainer');
+    if (appCont) {
+      appCont.innerHTML = window.MarketComponent.render();
     }
   },
 
@@ -781,7 +771,7 @@ window.MarketComponent = {
   },
 
   togglePromoteOnHome: function(itemId) {
-    const item = this.getItems().find(i => Number(i.id) === Number(itemId));
+    const item = window.MarketComponent.getItems().find(i => Number(i.id) === Number(itemId));
     if (!item || !window.HomeFeaturedC2C) return;
 
     const ads = window.HomeFeaturedC2C.getAds();
@@ -789,7 +779,7 @@ window.MarketComponent = {
     if (exists) {
       const next = ads.filter(a => String(a.title).toLowerCase() !== String(item.title).toLowerCase());
       window.HomeFeaturedC2C.saveAds(next.length > 0 ? next : window.HomeFeaturedC2C.defaultAds);
-      if (window.app) window.app.showToast('Usunięto wyróżnienie ze Strony Głównej.');
+      if (window.app && window.app.showToast) window.app.showToast('Usunięto wyróżnienie ze Strony Głównej.');
     } else {
       ads.unshift({
         id: Date.now(),
@@ -802,13 +792,13 @@ window.MarketComponent = {
         imgUrl: item.imgUrl || ''
       });
       window.HomeFeaturedC2C.saveAds(ads);
-      if (window.app) window.app.showToast(`Wyróżniono na Stronie Głównej: ${item.title}`);
+      if (window.app && window.app.showToast) window.app.showToast(`Wyróżniono na Stronie Głównej: ${item.title}`);
     }
-    this.refreshView();
+    window.MarketComponent.refreshView();
   },
 
   zoomPhoto: function(itemId) {
-    const item = this.getItems().find(i => Number(i.id) === Number(itemId));
+    const item = window.MarketComponent.getItems().find(i => Number(i.id) === Number(itemId));
     if (!item) return;
     const imgUrl = _mktImg(item.title, item.imgUrl);
     if (window.app && typeof window.app.openPhotoZoom === 'function') {
@@ -821,7 +811,7 @@ window.MarketComponent = {
     if (!ov) {
       ov = document.createElement('div');
       ov.id = 'tgnMktAddModal';
-      ov.onclick = () => this.closeAddModal();
+      ov.onclick = () => window.MarketComponent.closeAddModal();
       document.body.appendChild(ov);
     }
 
@@ -906,7 +896,7 @@ window.MarketComponent = {
     const featureHome = Boolean(document.getElementById('mktNewFeatureHome')?.checked);
 
     if (!title || !price) {
-      if (window.app) window.app.showToast('Uzupełnij nazwę sprzętu oraz cenę!');
+      if (window.app && window.app.showToast) window.app.showToast('Uzupełnij nazwę sprzętu oraz cenę!');
       return;
     }
 
@@ -914,7 +904,7 @@ window.MarketComponent = {
     const sellerName = u.name || 'Marek';
     const hcpVal = u.hcp || '12.4';
 
-    const list = this.getItems();
+    const list = window.MarketComponent.getItems();
     const newItem = {
       id: Date.now(),
       title,
@@ -928,7 +918,7 @@ window.MarketComponent = {
       imgUrl
     };
     list.unshift(newItem);
-    this.saveItems(list);
+    window.MarketComponent.saveItems(list);
 
     if (featureHome && window.HomeFeaturedC2C) {
       const ads = window.HomeFeaturedC2C.getAds();
@@ -945,20 +935,20 @@ window.MarketComponent = {
       window.HomeFeaturedC2C.saveAds(ads);
     }
 
-    this.closeAddModal();
-    if (window.app) window.app.showToast(`Dodano ogłoszenie: ${title}`);
-    this.refreshView();
+    window.MarketComponent.closeAddModal();
+    if (window.app && window.app.showToast) window.app.showToast(`Dodano ogłoszenie: ${title}`);
+    window.MarketComponent.refreshView();
   },
 
   buildCardsHTML: function() {
-    let items = [...this.getItems()];
+    let items = [...window.MarketComponent.getItems()];
 
-    if (this.category !== 'ALL') {
-      items = items.filter(i => i.category === this.category);
+    if (window.MarketComponent.category !== 'ALL') {
+      items = items.filter(i => i.category === window.MarketComponent.category);
     }
 
-    if (this.searchQuery.trim()) {
-      const q = this.searchQuery.trim().toLowerCase();
+    if (window.MarketComponent.searchQuery.trim()) {
+      const q = window.MarketComponent.searchQuery.trim().toLowerCase();
       items = items.filter(i =>
         String(i.title).toLowerCase().includes(q) ||
         String(i.desc).toLowerCase().includes(q) ||
@@ -967,8 +957,8 @@ window.MarketComponent = {
       );
     }
 
-    if (this.sortBy === 'PRICE_ASC') items.sort((a, b) => a.price - b.price);
-    else if (this.sortBy === 'PRICE_DESC') items.sort((a, b) => b.price - a.price);
+    if (window.MarketComponent.sortBy === 'PRICE_ASC') items.sort((a, b) => a.price - b.price);
+    else if (window.MarketComponent.sortBy === 'PRICE_DESC') items.sort((a, b) => b.price - a.price);
 
     if (items.length === 0) {
       return `<div style="grid-column:1/-1; text-align:center; padding:2.5rem 1rem; color:#95ada1; background:rgba(5,24,17,0.7); border-radius:16px; border:1px solid rgba(223,232,227,0.14);">${_mktTxt('empty')}</div>`;
@@ -977,7 +967,7 @@ window.MarketComponent = {
     return items.map(item => {
       const imgUrl = _mktImg(item.title, item.imgUrl);
       const fallbackUrl = _mktFallback(item.title);
-      const isFeat = this.isPromotedOnHome(item.title);
+      const isFeat = window.MarketComponent.isPromotedOnHome(item.title);
       const safeSeller = String(item.seller || 'Gracz').replace(/['"\\]/g, '');
 
       return `
@@ -1044,7 +1034,7 @@ window.MarketComponent = {
     ];
 
     const catsHTML = cats.map(c => `
-      <button type="button" class="tgn-mkt-cat-pill ${this.category === c.id ? 'active' : ''}" onclick="window.MarketComponent.setCategory('${c.id}')">${c.label}</button>
+      <button type="button" class="tgn-mkt-cat-pill ${window.MarketComponent.category === c.id ? 'active' : ''}" onclick="window.MarketComponent.setCategory('${c.id}')">${c.label}</button>
     `).join('');
 
     return `
@@ -1065,13 +1055,13 @@ window.MarketComponent = {
           <div class="tgn-mkt-controls">
             <div class="tgn-mkt-search">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="text" value="${_mktEsc(this.searchQuery)}" placeholder="${_mktTxt('search_ph')}" oninput="window.MarketComponent.onSearch(this.value)">
+              <input type="text" value="${_mktEsc(window.MarketComponent.searchQuery)}" placeholder="${_mktTxt('search_ph')}" oninput="window.MarketComponent.onSearch(this.value)">
             </div>
 
             <select class="tgn-mkt-select" onchange="window.MarketComponent.setSort(this.value)">
-              <option value="NEW" ${this.sortBy === 'NEW' ? 'selected' : ''}>${_mktTxt('sort_new')}</option>
-              <option value="PRICE_ASC" ${this.sortBy === 'PRICE_ASC' ? 'selected' : ''}>${_mktTxt('sort_asc')}</option>
-              <option value="PRICE_DESC" ${this.sortBy === 'PRICE_DESC' ? 'selected' : ''}>${_mktTxt('sort_desc')}</option>
+              <option value="NEW" ${window.MarketComponent.sortBy === 'NEW' ? 'selected' : ''}>${_mktTxt('sort_new')}</option>
+              <option value="PRICE_ASC" ${window.MarketComponent.sortBy === 'PRICE_ASC' ? 'selected' : ''}>${_mktTxt('sort_asc')}</option>
+              <option value="PRICE_DESC" ${window.MarketComponent.sortBy === 'PRICE_DESC' ? 'selected' : ''}>${_mktTxt('sort_desc')}</option>
             </select>
           </div>
 
@@ -1081,10 +1071,13 @@ window.MarketComponent = {
         </section>
 
         <section class="tgn-mkt-grid" id="tgnMktGridContainer">
-          ${this.buildCardsHTML()}
+          ${window.MarketComponent.buildCardsHTML()}
         </section>
 
       </div>
     `;
   }
 };
+
+window.MarketComponent = _marketImpl;
+window.MarketplaceComponent = _marketImpl;
